@@ -1,0 +1,125 @@
+name: Deploy LiwaFlow to GitHub Pages
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/deploy.yml']
+  repository_dispatch:
+    types: [liwaflow-source-updated]
+
+permissions: {}
+
+concurrency:
+  group: liwaflow-github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'icymust/liwaflow' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.source.outputs.changed }}
+      source_sha: ${{ steps.source.outputs.source_sha }}
+    steps:
+      - name: Read publication workflow
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          path: publication
+          sparse-checkout: .github/workflows/deploy.yml
+          sparse-checkout-cone-mode: false
+
+      - name: Resolve approved source and check published revision
+        id: source
+        env:
+          PINNED_SHA: ${{ vars.LIWAFLOW_SOURCE_SHA }}
+        run: |
+          git init source
+          fetch_options=(--no-tags)
+          if [[ -z "$PINNED_SHA" ]]; then
+            fetch_options+=(--depth=1)
+          fi
+          git -C source fetch "${fetch_options[@]}" https://github.com/m4hdhi/liwaflow.git +refs/heads/main:refs/remotes/source/main
+          source_sha=$(git -C source rev-parse refs/remotes/source/main)
+          if [[ -n "$PINNED_SHA" ]]; then
+            if [[ ! "$PINNED_SHA" =~ ^[0-9a-f]{40}$ ]] ||
+               ! git -C source merge-base --is-ancestor "$PINNED_SHA" "$source_sha"; then
+              echo "::error::LIWAFLOW_SOURCE_SHA must be a full commit SHA reachable from source main."
+              exit 1
+            fi
+            source_sha="$PINNED_SHA"
+          fi
+
+          config_sha=$(sha256sum publication/.github/workflows/deploy.yml | cut -d' ' -f1)
+          revision=$(jq -cn --arg source "$source_sha" --arg config "$config_sha" '{source_sha: $source, config_sha: $config}')
+          echo "source_sha=$source_sha" >> "$GITHUB_OUTPUT"
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          echo "Source commit: https://github.com/m4hdhi/liwaflow/commit/$source_sha" >> "$GITHUB_STEP_SUMMARY"
+
+          published=$(curl --fail --silent --show-error --max-time 10 \
+            "https://liwaflow.pagik.eu/deployment-revision.json?run=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" || true)
+          if jq -e --argjson expected "$revision" '. == $expected' <<< "$published" >/dev/null 2>&1; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "The production site already serves this source and workflow." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          git -C source checkout --detach "$source_sha"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v7.2.0
+        if: steps.source.outputs.changed == 'true'
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      - name: Install, check and build
+        if: steps.source.outputs.changed == 'true'
+        working-directory: source
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: |
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm test
+          npm run build
+
+      - name: Validate static output and record revision
+        if: steps.source.outputs.changed == 'true'
+        working-directory: source
+        env:
+          REVISION: ${{ steps.source.outputs.revision }}
+        run: |
+          test -s out/index.html
+          grep -qi '<!doctype html>' out/index.html
+          grep -qi '</html>' out/index.html
+          printf '%s\n' "$REVISION" > out/deployment-revision.json
+
+      - name: Upload website
+        if: steps.source.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: source/out
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Deploy source ${{ needs.build.outputs.source_sha }}
+        id: pages
+        uses: actions/deploy-pages@v5.0.1
