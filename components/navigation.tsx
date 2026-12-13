@@ -5,7 +5,7 @@ import { useState } from "react";
 import Image from "next/image";
 
 const links = [
-  ["Home", "#home"], ["Solutions", "#solutions"], ["Technology", "#technology"],
+  ["Why LiwaFlow", "#why-liwaflow"], ["Technology", "#technology"], ["Intelligence", "#intelligence"],
   ["Impact", "#impact"], ["Ecosystem", "#ecosystem"],
 ];
 

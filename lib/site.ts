@@ -1,1 +1,1 @@
-export const productionUrl = "https://liwaflow.pagik.eu";
+export const productionUrl = "https://liwa-system.pagik.eu";

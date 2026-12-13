@@ -63,3 +63,9 @@ Future impact reporting must avoid duplicate counting of repairs and distinguish
 
 ## Non-goals
 No payments, marketplace, member sponsorships, complex auth, real AI, automatic physical irrigation control or live telemetry in Phase 1. Future AI/predictive maintenance requires validated data and evaluation. Do not prescribe irrigation changes based on illustrative moisture or EC readings alone.
+
+## Phase 1.1 public intelligence previews
+
+The public story follows Monitor → Understand → Predict → Act → Verify → Learn. Existing farm equipment and manual reporting provide an entry point. The intelligence preview demonstrates six explainable scenarios and navigation to seven Farm Twin layers. Unavailable readings remain unknown. Zone assumptions vary by crop, plant age, soil and operating conditions. The asset and impact passports, water budget and soil profile illustrate how field evidence could inform future decisions. An environmental report counts each verified intervention once.
+
+Liwa Systems is the umbrella for LiwaFlow and Liwa Roots. The proposed regional network uses informed participation and governed aggregation. Farms can progress from Essential to Connected to Intelligent as their infrastructure and data mature. Phase 1.1 includes no operational data sharing or trained model.

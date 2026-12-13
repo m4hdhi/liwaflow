@@ -1,7 +1,7 @@
 # Technology and candidate integrations
 
 ## Phase 1 architecture
-Use a self-contained public web application. Preferred stack if the repo has no existing app: Next.js App Router, TypeScript, Tailwind CSS, Lucide, custom SVG and CSS/limited motion. Use locally stored typed demonstration data and pure calculation utilities. Keep data and UI separate. Do not add a database, account system, live IoT connection or secrets. The site runs without external IoT access. Next.js exports static HTML and assets to `out/` for GitHub Pages at the root of `https://liwaflow.pagik.eu`. Images are pre-optimized locally and served directly. See [Deployment](DEPLOYMENT.md).
+Use a self-contained public web application. Preferred stack if the repo has no existing app: Next.js App Router, TypeScript, Tailwind CSS, Lucide, custom SVG and CSS/limited motion. Use locally stored typed demonstration data and pure calculation utilities. Keep data and UI separate. Do not add a database, account system, live IoT connection or secrets. The site runs without external IoT access. Next.js exports static HTML and assets to `out/` for GitHub Pages at the root of the configured Pages domain. Images are pre-optimized locally and served directly. See [Deployment](DEPLOYMENT.md).
 
 ## Future architecture
 Compatible equipment -> appropriate connectivity/gateway/network server -> telemetry platform (candidate: ThingsBoard) -> LiwaFlow server-side adapter -> LiwaFlow's own farmer and worker interfaces.
@@ -37,3 +37,7 @@ Do not describe water-flow or pressure anomalies as proof of a leak. Use an appr
 
 ## Future optional physical prototype
 A small low-voltage pump, tubing, removable fitting, container, measuring cup, timer and optionally ESP32 plus suitable flow sensor may demonstrate the detect/measure/repair/verify loop. Select a calibrated sensor whose operating range includes the expected flow; manually measure small leaks below sensor range. No purchases or hardware commitments are required for Phase 1. Physical deployment requires appropriate electrical and hydraulic safety review.
+
+## Phase 1.1 simulation and validation
+
+Typed local inputs drive deterministic scenarios and an example water budget. The frontend makes no model service or telemetry calls. Candidate methods include Isolation Forest, Random Forest or XGBoost, time-series forecasting and computer vision. Validate against simple rules on chronological or farm-separated holdouts, with calibrated sensors and representative normal and fault examples. Use worker-confirmed measurements to build reliable labels. A future backend would control permissions and consent for regional aggregation.

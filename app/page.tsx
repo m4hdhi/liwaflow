@@ -1,7 +1,7 @@
 import Image from "next/image";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, ChartNoAxesCombined, ClipboardCheck,
-  Droplets, MapPin, Radio, ScanLine, Sprout, Wrench,
+  MapPin, Radio, ScanLine, Wrench,
 } from "lucide-react";
 import { Calculator } from "../components/calculator";
 import { EquipmentArt } from "../components/equipment-art";
@@ -9,11 +9,15 @@ import { FarmDiagram } from "../components/farm-diagram";
 import { FarmTwin } from "../components/farm-twin";
 import { FieldPreview } from "../components/field-preview";
 import { Brand, Navigation } from "../components/navigation";
+import {
+  AdaptiveBaselines, Advantage, EcosystemFlow, FieldWorkflow, ImpactPassport,
+  IntelligenceVision, MaintenancePassport, PilotRoadmap, RegionalVision, WaterAndSoil, WaterVision,
+} from "../components/vision-sections";
 import { equipment, sources } from "../lib/farm";
 
 const workflow = [
-  { Icon: ScanLine, title: "Find the problem", verbs: "Monitor · Detect · Investigate", text: "Start with a worker’s observation or a change in readings. Confirm what’s happening at the fitting." },
-  { Icon: Wrench, title: "Act in the field", verbs: "Prioritize · Repair", text: "Compare issues by their impact, then record where the repair took place and what was changed." },
+  { Icon: ScanLine, title: "Find the problem", verbs: "Monitor · Understand", text: "Start with a worker’s observation or a change in readings. Confirm what’s happening at the fitting." },
+  { Icon: Wrench, title: "Act in the field", verbs: "Predict · Act", text: "Use the available evidence to prioritize an inspection. Record where the repair took place and what changed." },
   { Icon: ClipboardCheck, title: "Verify the repair", verbs: "Verify · Learn", text: "Repeat the measurement under comparable conditions. Keep a history so recurring problems are visible." },
   { Icon: ChartNoAxesCombined, title: "Track the impact", verbs: "Measure impact", text: "Use the measured difference and irrigation schedule to estimate how much leakage could be avoided." },
 ];
@@ -28,12 +32,12 @@ export default function Home() {
       <div className="hero-content wrap">
         <p className="hero-kicker"><span /> FARM WATER INTELLIGENCE</p>
         <h1>Protect every drop.<br /><em>Empower every farm.</em></h1>
-        <p className="hero-copy">Intelligent water management connecting agricultural technology, people and sustainable farming in Liwa.</p>
+        <p className="hero-copy">Connect irrigation technology, field teams and water-saving verification on farms in Liwa.</p>
         <div className="actions">
           <a className="button primary" href="#farm-twin">Explore the Platform <ArrowUpRight size={19} /></a>
-          <a className="button secondary" href="#technology">Discover Our Technology <ArrowDown size={17} /></a>
+          <a className="button secondary" href="#intelligence">Try the Intelligence Lab <ArrowDown size={17} /></a>
         </div>
-        <a className="hero-ecosystem" href="#ecosystem">Part of the Liwa Roots ecosystem <ArrowRight size={15} /></a>
+        <a className="hero-ecosystem" href="#ecosystem">Part of Liwa Systems <ArrowRight size={15} /></a>
       </div>
       <div className="hero-foot wrap"><span><MapPin size={15} /> Liwa, Al Dhafra · UAE</span><span>Illustrative landscape</span></div>
     </div>
@@ -50,6 +54,8 @@ export default function Home() {
           <figcaption>Illustrative field scene</figcaption>
         </figure>
       </section>
+      <WaterVision />
+      <Advantage />
       <section className="workflow-band">
         <div className="section wrap">
           <p className="eyebrow">The LiwaFlow approach</p>
@@ -89,13 +95,15 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <IntelligenceVision />
       <section className="section wrap" id="farm-twin">
         <div className="section-heading">
           <p className="eyebrow">Farmer Portal preview</p>
           <h2>Understand your farm.<br />Not just your sensors.</h2>
-          <p className="lede">Explore a fictional plantation zone by zone. Switch between issues, water and soil to see what a farm manager could inspect next.</p>
+          <p className="lede">Explore a fictional plantation zone by zone. Switch layers to inspect water, soil, infrastructure, issue history and data quality.</p>
         </div>
         <FarmTwin />
+        <AdaptiveBaselines />
       </section>
       <section className="field-band" id="field-assistant">
         <div className="section wrap field-layout">
@@ -103,15 +111,18 @@ export default function Home() {
             <p className="eyebrow">Field Assistant preview</p>
             <h2>Empowering the people who care for our farms.</h2>
             <p>Pick a zone or fitting, add an optional photo and record what you measured. Complete the task, then return for a follow-up reading. A field report can start with a measuring cup and a timer.</p>
-            <p>QR asset labels, multilingual support and offline reporting are proposed extensions.</p>
+            <p>Worker confirmations and repeat measurements can improve future training data. The proposed field interface includes QR scanning, multilingual and offline reporting, and high-contrast controls for outdoor use.</p>
           </div>
           <figure className="image-panel field-image">
             <Image src="/images/technician.webp" alt="Illustration of a farm technician inspecting tubing beneath date palms" fill sizes="(max-width: 760px) 100vw, 35vw" />
             <figcaption>Illustrative field scene</figcaption>
           </figure>
           <FieldPreview />
+          <FieldWorkflow />
         </div>
       </section>
+      <MaintenancePassport />
+      <WaterAndSoil />
       <section className="section wrap" id="impact">
         <div className="section-heading">
           <p className="eyebrow">Environmental impact</p>
@@ -119,21 +130,20 @@ export default function Home() {
           <p className="lede">A follow-up measurement shows what changed at the fitting. Try the example to see how the difference adds up over a typical schedule.</p>
         </div>
         <Calculator />
+        <ImpactPassport />
       </section>
+      <RegionalVision />
       <section className="ecosystem-band" id="ecosystem">
         <div className="section wrap">
-          <p className="eyebrow">The Liwa ecosystem</p>
+          <p className="eyebrow">Liwa Systems ecosystem</p>
           <h2>Two platforms.<br />One sustainable future.</h2>
           <p className="lede">Designed to work alongside Liwa Roots. Farm owners can choose to reinvest existing income in irrigation improvements and use LiwaFlow to evaluate the result.</p>
-          <div className="ecosystem-flow">
-            <div><Sprout /><h3>Liwa Roots</h3><p>Farm income through memberships, agrotourism and local products.</p></div>
-            <ArrowRight className="ecosystem-arrow" aria-hidden="true" />
-            <div><Wrench /><h3>Farm improvements</h3><p>Owners decide how to allocate existing farm income.</p></div>
-            <ArrowRight className="ecosystem-arrow" aria-hidden="true" />
-            <div><Droplets /><h3>LiwaFlow</h3><p>Track maintenance and measure changes in water loss.</p></div>
-          </div>
+          <EcosystemFlow />
+          <p className="fine ecosystem-note">Technical synchronization is planned. Farm improvements can use existing farm income.</p>
+          <a className="ecosystem-link" href="https://github.com/m4hdhi/liwaroots">Explore Liwa Roots <ArrowUpRight size={16} /></a>
         </div>
       </section>
+      <PilotRoadmap />
       <section className="section wrap">
         <p className="eyebrow">Experience LiwaFlow</p>
         <h2>From the map to the field.</h2>

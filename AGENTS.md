@@ -31,5 +31,8 @@ Phase 1: Public Website and project foundation. Build the public-facing site and
 
 ## GitHub Pages publication
 - Develop in `m4hdhi/liwaflow`. The publication repository `icymust/liwaflow` owns the deployment workflow. Keep the source-side workflow template in sync when making approved publication changes.
-- Keep Phase 1 compatible with a static export in `out/`, using the origin root at `https://liwaflow.pagik.eu`. Keep ThingsBoard credentials and future server-side integrations outside the Pages site and its build.
+- Keep Phase 1 compatible with a static export in `out/`, using the origin root of the configured Pages domain. Keep ThingsBoard credentials and future server-side integrations outside the Pages site and its build.
 - Follow `docs/DEPLOYMENT.md` for publication, domain configuration, validation and rollback.
+
+## Phase 1.1 public demonstrations
+Follow `docs/tasks/PHASE-01-1-INTELLIGENCE.md` for the rule-based Intelligence Lab, Farm Twin layers and the research, maintenance and validation sections. Mark simulated readings, missing values and future models near the feature. Treat government targets and historical observations as distinct from LiwaFlow metrics. The canonical URL follows the active Pages configuration.

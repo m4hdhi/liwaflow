@@ -35,3 +35,20 @@ Generated or original diagrams should be identified as conceptual where appropri
 | Lucide icons | `lucide-react` | Bundled dependency under the ISC licence. |
 
 Official reports and product references reviewed on 13–14 December 2026. The equipment list shows candidate examples.
+
+## Phase 1.1 sources
+
+Accessed 14 December 2026. Publication dates below identify the reference; the policy years identify future targets and the two farm counts describe reported scope at announcement.
+
+| Reference | Publication date | Claim and scope |
+|---|---|---|
+| [ADAFSA Water-Smart Agriculture Programme, WAM](https://www.wam.ae/en/article/c3nydl9-adafsa-launches-water-smart-agriculture-programme) | 9 Dec 2026 | Targets: 50% lower per-hectare irrigation water use against strategy baseline by 2040, 358 million m³ annual savings by 2033 and approximately 23% lower annual date palm water use by 2032. Collective irrigation services reportedly reached over 6,500 farms at announcement. |
+| [DoE and ADAFSA Smart Meter Project](https://www.doe.gov.ae/en/Media-Centre/News/Abu-Dhabi-Department-of-Energy-and-Abu-Dhabi-Agriculture-and-Food-Safety-Authority-Launch) | 15 Dec 2025 | The initiative covered 80 farms in Al Wathba at announcement. |
+| [EAD groundwater well preservation campaign, WAM](https://www.wam.ae/en/article/bmt9o2g-ead-launches-groundwater-well-preservation) | 20 Nov 2025 | Emirate-wide campaign starting in Al Dhafra, with the first phase in Zayed City. |
+| [ADAFSA World Water Day statement, WAM](https://www.wam.ae/en/article/bzbytmm-abu-dhabi-drives-water-sustainability-through) | 22 Mar 2026 | Abu Dhabi context on water scarcity, groundwater decline and rising salinity. |
+| [Netafim GrowSphere](https://www.netafim.com/en/digital-farming/), [WiseConn integrations](https://wiseconn.com/integrations/), [ThingsBoard Smart Irrigation](https://thingsboard.io/iot-hub/solution-templates/smart-irrigation/) | Undated product pages | Vendor-described precision irrigation and fertigation, third-party integrations alongside monitoring and control, and irrigation digital twin with automated scheduling and alerts, respectively. |
+| [HydroNeuro, Sensors 26(10), 3010](https://www.mdpi.com/1424-8220/26/10/3010) | 10 May 2026 | Research example of sensor-based hydraulic anomaly detection. No performance numbers are transferred to LiwaFlow. |
+
+The historical EAD assessment cited on the homepage is the 2024 report edition. Its groundwater time series includes observations through 2023. The new wave, network and soil illustrations and charts are project-created conceptual figures. The requested LiwaFlow and Liwa Roots `.ae` vanity addresses were unavailable on the access date. The homepage links to the [public Liwa Roots project](https://github.com/m4hdhi/liwaroots).
+
+The maintenance passport image at `public/images/maintenance-joint.webp` was generated with OpenAI ImageGen for Phase 1.1. It depicts a representative irrigation fitting and has no verified field location.

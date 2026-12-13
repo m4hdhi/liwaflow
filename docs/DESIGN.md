@@ -36,3 +36,7 @@ Farmer Portal: map-first; clear zone selection, issue badges, readings, source a
 
 ## Review
 Inspect the rendered desktop and mobile site if browser tooling is available. Assess visual rhythm, asset quality, brand coherence, contrast, interaction clarity and factual labels. Report unresolved design or asset limitations rather than claiming they have been fixed.
+
+## Phase 1.1 content and previews
+
+Use dated editorial figures for regional targets, comparison rows for the competitive landscape, and a dark technical workspace for simulated time series. Highlight expected baselines with a dashed line and make missing observations visible as gaps. Label Farm Twin quality and repair states with text, give each zone an accessible timeline and keep asset records and charts usable at phone widths. The soil and regional diagrams are conceptual illustrations.

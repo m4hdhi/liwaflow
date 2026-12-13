@@ -1,6 +1,6 @@
 # LiwaFlow deployment
 
-LiwaFlow is a product in the Liwa Systems ecosystem. The proposed ecosystem domains are `liwa-system.pagik.eu`, `liwaroots.pagik.eu` and `liwaflow.pagik.eu`. This runbook configures LiwaFlow’s domain.
+LiwaFlow is a product in the Liwa Systems ecosystem. The proposed ecosystem domains are `liwa-system.pagik.eu`, `liwaroots.pagik.eu` and `liwaflow.pagik.eu`. The active Pages origin is `liwa-system.pagik.eu`. Phase 1.1 uses it as the canonical origin while the proposed `liwaflow.pagik.ae` is unavailable. The `.eu` product-domain DNS example below describes the earlier requested domain setup.
 
 | Responsibility | Repository and branch |
 |---|---|

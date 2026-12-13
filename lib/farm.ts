@@ -23,3 +23,14 @@ export const equipment = [
   { key: "tank", purpose: "Tank level", model: "Milesight EM500-SWL", description: "Observe changes in a tank’s water level.", url: "https://www.milesight.com/iot/product/lorawan-sensor/em500-swl" },
   { key: "gateway", purpose: "Equipment connection", model: "Milesight UC300", description: "Connect compatible equipment inputs. Select connectivity and a network server appropriate to the device variant.", url: "https://www.milesight.com/iot/product/iot-controller/uc300" },
 ] as const;
+
+export const zoneHistory = {
+  A: { state: "Within example baseline", asset: "Flow meter A-01", quality: "Complete example cycle", entries: ["Previous cycle · routine field walk completed", "Current cycle · flow and pressure within the example baseline"], action: "Continue routine observation." },
+  B: { state: "Inspection suggested", asset: "Filter B-02", quality: "Complete example cycle", entries: ["Previous cycle · filter inspected", "Current cycle · simulated flow decline and upstream pressure rise"], action: "Check the filter, valves and downstream pressure." },
+  C: { state: "Recurring possible leak", asset: "Irrigation joint J-04", quality: "Complete example cycle", entries: ["Previous visit · joint inspected after a pressure drop", "Current cycle · repeat anomaly suggests a field check"], action: "Inspect J-04 and measure local leakage under comparable conditions." },
+  D: { state: "Example repair verified", asset: "Valve D-01", quality: "Comparable manual follow-up", entries: ["Previous visit · valve seal replaced", "Follow-up · worker repeated the measurement at comparable pressure"], action: "Retain both measurements and recheck on the next maintenance round." },
+  E: { state: "Low moisture example", asset: "Soil probe E-03", quality: "Placement check pending", entries: ["Previous cycle · uneven wetting noted at row edge", "Current cycle · probe reading below zone baseline"], action: "Check emitter coverage and confirm moisture in the field." },
+  F: { state: "Within example baseline", asset: "Drip branch F-01", quality: "Complete example cycle", entries: ["Previous cycle · drip branch checked", "Current cycle · no unusual readings in this example"], action: "Continue routine checks for vegetable rows." },
+  G: { state: "Elevated soil EC flag", asset: "Soil probe G-02", quality: "EC calibration review pending", entries: ["Previous cycle · elevated EC flagged", "Current cycle · soil and water sampling requested"], action: "Review soil and water measurements with an agronomist." },
+  H: { state: "Insufficient data", asset: "Flow meter H-01", quality: "Current flow unavailable", entries: ["Previous cycle · meter reported 15 L/min", "Current cycle · missing flow samples"], action: "Check the meter and verify flow independently." },
+} as const;

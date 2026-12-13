@@ -18,7 +18,7 @@ LiwaFlow is designed to work alongside Liwa Roots. Liwa Roots supports farm inco
 - **IoT infrastructure:** proposed support for compatible sensors and existing equipment, with ThingsBoard as a candidate telemetry platform.
 
 ## Status
-Phase 1 is implemented as a public website. It includes the interactive farm illustration, eight-zone Digital Farm Twin, Field Assistant walkthrough, and water savings calculator. The previews use a fictional plantation, simulated readings and projected savings.
+Phase 1.1 extends the public website with the six-scenario Intelligence Lab, a seven-layer Farm Twin, regional research, maintenance and environmental passports, water budgeting, a regional intelligence concept and a validation roadmap. It includes the interactive farm illustration, eight-zone Digital Farm Twin, Field Assistant walkthrough, and water savings calculator. The previews use a fictional plantation, simulated readings and projected savings.
 
 ## Run locally
 
@@ -44,15 +44,16 @@ The site uses Next.js App Router, TypeScript, Tailwind CSS and Lucide. Page comp
 
 `npm run build` exports the site to `out/`. Preview the export with `python3 -m http.server 4173 --bind 127.0.0.1 --directory out`.
 
-The Liwa Systems publication repository, `icymust/liwaflow`, pulls the approved source from `m4hdhi/liwaflow` and publishes it through GitHub Pages for `liwaflow.pagik.eu`. See the [deployment runbook](docs/DEPLOYMENT.md) for first-time setup, DNS and rollback.
+The Liwa Systems publication repository, `icymust/liwaflow`, pulls the approved source from `m4hdhi/liwaflow` and publishes it through GitHub Pages at [liwa-system.pagik.eu](https://liwa-system.pagik.eu/). See the [deployment runbook](docs/DEPLOYMENT.md) for first-time setup, DNS and rollback.
 
-Photography-style imagery is generated and labelled as illustrative. The site uses locally bundled Geist. See the sources register for provenance and official references. A public Liwa Roots link can be added to the ecosystem section once verified.
+Photography-style imagery is generated and labelled as illustrative. The site uses locally bundled Geist. See the sources register for provenance and official references. The ecosystem section links to the public Liwa Roots project while its proposed `.ae` website is unavailable.
 
 ## Documentation
 - [Product specification](docs/PRODUCT.md)
 - [Design direction](docs/DESIGN.md)
 - [Technology and candidate hardware](docs/TECHNOLOGY.md)
 - [Sources and asset register](docs/SOURCES.md)
+- [Phase 1.1 brief](docs/tasks/PHASE-01-1-INTELLIGENCE.md)
 - [GitHub Pages deployment](docs/DEPLOYMENT.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Phase 1 implementation brief](docs/tasks/PHASE-01-PUBLIC-WEBSITE.md)
