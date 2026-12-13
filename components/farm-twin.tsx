@@ -57,11 +57,13 @@ export function FarmTwin() {
             <div><dt><Gauge size={15} /> Pressure</dt><dd>{zone.pressure} bar</dd></div>
             <div><dt><Sprout size={15} /> Moisture</dt><dd>{zone.moisture}% VWC</dd></div>
           </dl>
-          {"cause" in zone && <p className="fine"><strong>Possible cause</strong><br />{zone.cause}</p>}
           <p className="fine"><strong>Suggested inspection</strong><br />{history.action}</p>
-          <p className="fine"><strong>{history.asset}</strong> · {history.quality}</p>
-          <p className="fine"><strong>Example maintenance timeline</strong></p>
-          <ol className="zone-timeline">{history.entries.map(entry => <li key={entry}>{entry}</li>)}</ol>
+          <details className="technical-note">
+            <summary>Asset, data quality and history</summary>
+            {"cause" in zone && <p className="fine">{zone.cause}</p>}
+            <p className="fine"><strong>{history.asset}</strong> · {history.quality}</p>
+            <ol className="zone-timeline">{history.entries.map(entry => <li key={entry}>{entry}</li>)}</ol>
+          </details>
         </div>
       </div>
     </div>

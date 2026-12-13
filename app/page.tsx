@@ -80,7 +80,7 @@ export default function Home() {
         <div className="section wrap">
           <p className="eyebrow">Connected technology</p>
           <h2>Your existing infrastructure.<br />New possibilities.</h2>
-          <p className="lede">Candidate equipment spans the source, pipes and soil. Compatibility depends on the specific meter, device variant, power and connectivity at the farm.</p>
+          <p className="lede">Compatible meters, probes and gateways can connect across the farm.</p>
           <div className="equipment-list">
             {equipment.map(item => <article key={item.model}>
               <EquipmentArt kind={item.key} /><div><p className="eyebrow">{item.purpose}</p><h3>{item.model}</h3><p>{item.description}</p>
@@ -92,7 +92,7 @@ export default function Home() {
             <Radio size={26} />
             <div><p className="eyebrow">Proposed data path</p>
               <p className="connection-path">Equipment <ArrowRight /> Connectivity <ArrowRight /> Telemetry platform <ArrowRight /> LiwaFlow <ArrowRight /> Farm teams</p>
-              <p className="fine"><a className="inline-link" href={sources.thingsboard}>ThingsBoard’s Smart Irrigation reference <ArrowUpRight size={14} /></a> informs the proposed telemetry layer. A compatible LoRaWAN gateway, such as the <a className="inline-link" href="https://www.milesight.com/iot/product/lorawan-gateway/ug65">Milesight UG65</a>, can relay device data from a sheltered installation. Device integration remains a future phase.</p>
+              <details className="technical-note"><summary>Connectivity and compatibility</summary><p className="fine"><a className="inline-link" href={sources.thingsboard}>ThingsBoard’s Smart Irrigation reference <ArrowUpRight size={14} /></a> informs the proposed telemetry layer. A compatible LoRaWAN gateway, such as the <a className="inline-link" href="https://www.milesight.com/iot/product/lorawan-gateway/ug65">Milesight UG65</a>, can relay device data from a sheltered installation. Check the meter and device variant, power and connectivity for each farm. Device integration remains a future phase.</p></details>
             </div>
           </div>
         </div>
@@ -102,7 +102,7 @@ export default function Home() {
         <div className="section-heading">
           <p className="eyebrow">Farmer Portal preview</p>
           <h2>Understand your farm.<br />Not just your sensors.</h2>
-          <p className="lede">Explore a fictional plantation zone by zone. Switch layers to inspect water, soil, infrastructure, issue history and data quality.</p>
+          <p className="lede">Choose a zone or map layer to see its simulated readings and suggested inspection.</p>
         </div>
         <FarmTwin />
         <AdaptiveBaselines />
@@ -112,8 +112,8 @@ export default function Home() {
           <div className="section-copy">
             <p className="eyebrow">Field Assistant preview</p>
             <h2>Empowering the people who care for our farms.</h2>
-            <p>Pick a zone or fitting, add an optional photo and record what you measured. Complete the task, then return for a follow-up reading. A field report can start with a measuring cup and a timer.</p>
-            <p>Worker confirmations and repeat measurements can improve future training data. The proposed field interface includes QR scanning, multilingual and offline reporting, and high-contrast controls for outdoor use.</p>
+            <p>Record what you find, attach evidence and return for a follow-up reading.</p>
+            <details className="technical-note"><summary>Field tools and future capabilities</summary><p>A report can start with a measuring cup and timer. Field confirmations could support future training data. QR scanning, multilingual offline reporting and outdoor-friendly controls are planned.</p></details>
           </div>
           <figure className="image-panel field-image">
             <Image src="/images/technician.webp" alt="Illustration of a farm technician inspecting tubing beneath date palms" fill sizes="(max-width: 760px) 100vw, 35vw" />
@@ -139,9 +139,9 @@ export default function Home() {
         <div className="section wrap">
           <p className="eyebrow">Liwa Systems ecosystem</p>
           <h2>Two platforms.<br />One sustainable future.</h2>
-          <p className="lede">Designed to work alongside Liwa Roots. Farm owners can choose to reinvest existing income in irrigation improvements and use LiwaFlow to evaluate the result.</p>
+          <p className="lede">Farm owners can reinvest existing Liwa Roots income and use LiwaFlow to verify the results.</p>
           <EcosystemFlow />
-          <p className="fine ecosystem-note">Technical synchronization is planned. Farm improvements can use existing farm income.</p>
+          <p className="fine ecosystem-note">Technical synchronization is planned.</p>
           <a className="ecosystem-link" href="https://tatweer.pagik.eu">Explore Liwa Roots <ArrowUpRight size={16} /></a>
         </div>
       </section>
