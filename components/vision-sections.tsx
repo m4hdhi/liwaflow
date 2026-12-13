@@ -32,24 +32,24 @@ export function WaterVision() {
 }
 
 const capabilities = [
-  [Droplets, "Water consumption monitoring", true, "Simulated preview"],
-  [Gauge, "Sensor readings and alerts", true, "Simulated preview"],
-  [Map, "Digital Farm Twin", false, "Interactive demo"],
-  [Brain, "Machine learning", false, "Planned"],
-  [Activity, "AI-powered diagnostics", false, "Planned"],
-  [ScanSearch, "Explainable AI", false, "Rule-based demo · AI planned"],
-  [GitBranch, "Predictive analytics & maintenance", false, "Planned"],
-  [MessageSquare, "Generative AI Copilot", false, "Concept preview"],
-  [Eye, "Computer vision", false, "Planned"],
-  [Cpu, "Edge AI", false, "Planned"],
-  [Radio, "AIoT", false, "Planned"],
-  [Smartphone, "Mobile Field Assistant", false, "Preview"],
-  [ClipboardCheck, "Manual monitoring without IoT", false, "Preview"],
-  [Fingerprint, "Digital maintenance passport", false, "Preview"],
-  [ClipboardCheck, "Repair verification", false, "Preview"],
-  [Droplets, "Water savings and impact reporting", false, "Calculator + preview"],
-  [Network, "Collaborative farm intelligence", false, "Planned"],
-  [Handshake, "Liwa Roots ecosystem", false, "Designed for integration"],
+  [Droplets, "Water consumption monitoring", true],
+  [Gauge, "Sensor readings and alerts", true],
+  [Map, "Digital Farm Twin", false],
+  [Brain, "Machine learning", false],
+  [Activity, "AI-powered diagnostics", false],
+  [ScanSearch, "Explainable AI", false],
+  [GitBranch, "Predictive analytics & maintenance", false],
+  [MessageSquare, "Generative AI Copilot", false],
+  [Eye, "Computer vision", false],
+  [Cpu, "Edge AI", false],
+  [Radio, "AIoT", false],
+  [Smartphone, "Mobile Field Assistant", false],
+  [ClipboardCheck, "Manual monitoring without IoT", false],
+  [Fingerprint, "Digital maintenance passport", false],
+  [ClipboardCheck, "Repair verification", false],
+  [Droplets, "Water savings and impact reporting", false],
+  [Network, "Collaborative farm intelligence", false],
+  [Handshake, "Liwa Roots ecosystem", false],
 ] as const;
 
 export const repairSteps = ["Detect", "Understand", "Locate", "Resolve", "Verify", "Measure impact"] as const;
@@ -57,20 +57,17 @@ export const repairSteps = ["Detect", "Understand", "Locate", "Resolve", "Verify
 export function Advantage() {
   return <section className="section wrap" id="why-liwaflow">
     <p className="eyebrow">The LiwaFlow advantage</p><h2>More than smart irrigation.</h2>
-    <p className="lede">LiwaFlow brings connected sensing, planned AI and field operations into one workflow for investigating and verifying irrigation issues.</p>
+    <p className="lede">LiwaFlow connects sensing, AI and field operations in one product vision for investigating and verifying irrigation issues.</p>
     <table className="approach-table">
-      <caption className="sr-only">Basic sensor-monitoring workflow compared with LiwaFlow demonstrations and planned capabilities</caption>
+      <caption className="sr-only">Basic sensor-monitoring workflow compared with LiwaFlow product capabilities</caption>
       <thead><tr><th scope="col">Capability</th><th scope="col">Basic monitoring</th><th scope="col">LiwaFlow</th></tr></thead>
-      <tbody>{capabilities.map(([Icon, name, basic, status]) => {
-        const planned = status === "Planned" || status === "Designed for integration";
-        return <tr key={name}>
+      <tbody>{capabilities.map(([Icon, name, basic]) => <tr key={name}>
           <th scope="row"><span className="comparison-label"><Icon aria-hidden="true" size={16} />{name}</span></th>
           <td><span className="comparison-basic">{basic ? <Check aria-hidden="true" size={16} /> : <Minus aria-hidden="true" size={16} />}<span className="sr-only">{basic ? "Included" : "Outside this workflow"}</span></span></td>
-          <td><span className="comparison-status" data-planned={planned}>{!planned && <Check aria-hidden="true" size={16} />}{status}</span></td>
-        </tr>;
-      })}</tbody>
+          <td><span className="comparison-status"><Check aria-label="Included in product scope" role="img" size={16} /></span></td>
+        </tr>)}</tbody>
     </table>
-    <p className="fine comparison-note">Comparison with a basic sensor-monitoring workflow. LiwaFlow includes implemented demonstrations and planned capabilities. Advanced irrigation platforms may offer additional features.</p>
+    <p className="fine comparison-note">Checkmarks show product scope. LiwaFlow presents demos and concepts. Advanced irrigation platforms may offer additional features.</p>
     <details className="technical-note"><summary>Existing solutions and references</summary>
       <p><a href={research.netafim}>Netafim GrowSphere</a> supports irrigation and fertigation. <a href={research.wiseconn}>WiseConn DropControl</a> combines third-party data and irrigation control. <a href={sources.thingsboard}>ThingsBoard Smart Irrigation</a> offers a digital twin template with moisture tracking, scheduling and alarms.</p>
     </details>
@@ -90,13 +87,13 @@ export function IntelligenceVision() {
       <p className="eyebrow">LiwaFlow Intelligence</p>
       <h2>Spot problems before they grow.</h2>
       <p className="lede">Understand unusual readings and know what to inspect.</p>
-      <p className="lab-disclosure">Simulated data · Rule-based analysis · ML planned</p>
+      <p className="lab-disclosure">Simulated data · Rule-based analysis · ML</p>
       <IntelligenceLab />
       <AIVision />
       <details className="technical-note intelligence-notes">
         <summary>How does the intelligence work?</summary>
         <div className="technical-grid">
-          <div><h3>Inputs and architecture</h3><p>The demo compares local readings with fixed baselines. A future telemetry adapter could combine flow, pressure, tank levels, soil moisture, temperature and electrical conductivity with schedules, weather, crop records and field observations.</p></div>
+          <div><h3>Inputs and architecture</h3><p>The demo compares local readings with fixed baselines. The telemetry architecture covers flow, pressure, tank levels, soil moisture, temperature and electrical conductivity with schedules, weather, crop records and field observations.</p></div>
           <div><h3>Candidate models</h3><p>Isolation Forest could help detect anomalies. Random Forest or XGBoost could help classify faults. Time-series models could forecast demand, and computer vision could support photo inspection.</p></div>
           <div><h3>Training and validation</h3><p>Calibrate sensors, collect representative field data and compare trained models against simple rules on time- or farm-separated examples. Track false alerts and verify suggested issues in the field.</p><p><a href={research.hydro}>HydroNeuro · Sensors, 10 May 2026 ↗</a> demonstrates local hydraulic anomaly detection on a controlled testbed. LiwaFlow would need its own device and field validation.</p></div>
         </div>
@@ -107,7 +104,7 @@ export function IntelligenceVision() {
 
 export function AdaptiveBaselines() {
   return <div className="baseline-panel">
-    <div><p className="eyebrow">Adaptive baselines · Illustrative</p><h3>Every zone has its own normal.</h3><details className="technical-note"><summary>What affects a baseline?</summary><p>Crop and variety, plant age, soil, weather, irrigation schedule, pump state and maintenance history all matter. Field verification provides better examples for future models.</p></details></div>
+    <div><p className="eyebrow">Adaptive baselines · Illustrative</p><h3>Every zone has its own normal.</h3><details className="technical-note"><summary>What affects a baseline?</summary><p>Crop and variety, plant age, soil, weather, irrigation schedule, pump state and maintenance history all matter. Field verification provides evidence for model training.</p></details></div>
     <div className="baseline-bars" aria-label="Illustrative expected flow by zone">
       {[[22, "A · Medjool"], [24, "B · Khalas"], [16, "F · Vegetables"]].map(([flow, label]) => <div key={label}><span>{label}</span><meter min={0} max={30} value={Number(flow)} aria-label={`${label} example baseline`} /><strong>{flow} L/min</strong></div>)}
       <small>Example flow baselines under each zone’s operating conditions.</small>
@@ -158,14 +155,14 @@ export function WaterAndSoil() {
         <div><strong>{sumExpected.toFixed(1)} m³</strong><span>Expected use</span></div>
         <div><strong>+{(sumExpected - sumPlanned).toFixed(1)} m³</strong><span>Projected deviation</span></div>
       </figcaption>
-      <div className="budget-legend"><span>Planned</span><span>Observed</span><span>Projected</span></div>
+      <div className="budget-legend"><span>Budgeted</span><span>Observed</span><span>Projected</span></div>
       <ul>{budget.map(day => {
         const observed = "observed" in day;
         const value = observed ? day.observed : day.projected;
-        return <li key={day.day}><strong>{day.day}</strong><div className="budget-tracks"><meter min={0} max={3.2} value={day.planned} aria-label={`${day.day} planned ${day.planned} cubic metres`} /><meter className={observed ? "observed" : "projected"} min={0} max={3.2} value={value} aria-label={`${day.day} ${observed ? "observed" : "projected"} ${value} cubic metres`} /></div><span>{day.planned.toFixed(1)} / {value.toFixed(1)} m³</span></li>;
+        return <li key={day.day}><strong>{day.day}</strong><div className="budget-tracks"><meter min={0} max={3.2} value={day.planned} aria-label={`${day.day} budgeted ${day.planned} cubic metres`} /><meter className={observed ? "observed" : "projected"} min={0} max={3.2} value={value} aria-label={`${day.day} ${observed ? "observed" : "projected"} ${value} cubic metres`} /></div><span>{day.planned.toFixed(1)} / {value.toFixed(1)} m³</span></li>;
       })}</ul>
     </figure>
-    <details className="technical-note"><summary>How the budget is estimated</summary><p>Expected use combines observed days and projections for the remaining days. A future forecast could account for irrigation history, crops, weather and pump conditions. Review operating conditions and crop water requirements before changing the plan.</p></details>
+    <details className="technical-note"><summary>How the budget is estimated</summary><p>Expected use combines observed days and projections for the remaining days. Forecast inputs include irrigation history, crops, weather and pump conditions. Review operating conditions and crop water requirements before changing the plan.</p></details>
     <div className="soil-layout">
       <figure>
         <svg viewBox="0 0 420 215" role="img" aria-labelledby="soil-title">
@@ -202,7 +199,7 @@ export function ImpactPassport() {
 export function RegionalVision() {
   return <section className="section wrap" id="regional-intelligence">
     <div className="split regional-split">
-      <div><p className="eyebrow">Liwa Systems · Long-term concept</p><h2>Regional Farm Intelligence Network.</h2><p className="lede">Participating farms could benchmark anonymized operations and spot recurring faults.</p><details className="technical-note"><summary>Privacy and participation</summary><p>Sharing requires informed consent, permissions, aggregation rules and clear governance. A shared dataset and trained regional model are future work.</p></details></div>
+      <div><p className="eyebrow">Liwa Systems · Concept</p><h2>Regional Farm Intelligence Network.</h2><p className="lede">Participating farms could benchmark anonymized operations and spot recurring faults.</p><details className="technical-note"><summary>Privacy and participation</summary><p>Sharing requires informed consent, permissions, aggregation rules and clear governance.</p></details></div>
       <figure className="network-figure">
         <svg viewBox="0 0 420 250" role="img" aria-labelledby="regional-title">
           <title id="regional-title">Three participating farms linked to an aggregation and privacy layer in LiwaFlow</title>

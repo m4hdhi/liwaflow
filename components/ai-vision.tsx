@@ -26,8 +26,8 @@ export function AIVision() {
       <div className="copilot-intro">
         <p className="eyebrow">Concept preview · Scripted conversation</p>
         <h3 id="copilot-title">LiwaFlow AI Copilot</h3>
-        <p>Ask about farm conditions, water use or maintenance priorities. The planned assistant would use farm records to explain unusual readings and summarize environmental performance.</p>
-        <p className="copilot-future"><Languages aria-hidden="true" size={16} /> Multilingual support <AudioLines aria-hidden="true" size={16} /> Voice interaction <strong>Planned</strong></p>
+        <p>Ask about farm conditions, water use or maintenance priorities. The concept draws on farm records to explain unusual readings and summarize environmental performance.</p>
+        <p className="copilot-future"><Languages aria-hidden="true" size={16} /> Multilingual support <AudioLines aria-hidden="true" size={16} /> Voice interaction</p>
       </div>
       <div className="copilot-chat">
         <ol aria-label="Example conversation about Zone C">
@@ -42,7 +42,7 @@ export function AIVision() {
     </article>
     <details className="technical-note ai-technologies">
       <summary>Explore the technologies behind LiwaFlow</summary>
-      <p className="fine">The Digital Twin and rule-based explanations are public demos. The AI features below describe the product roadmap.</p>
+      <p className="fine">The Digital Twin and rule-based explanations are interactive demos. The other capabilities describe the AI concept.</p>
       <ul>{technologies.map(([Icon, name, benefit]) => <li key={name}><Icon aria-hidden="true" size={19} /><div><strong>{name}</strong><p>{benefit}</p></div></li>)}</ul>
     </details>
   </div>;

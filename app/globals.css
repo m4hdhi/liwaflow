@@ -249,7 +249,6 @@ footer { background: #112f2f; color: white; padding-block: 45px; }
 .comparison-label svg,.comparison-status svg { flex: none; color: #237465; }
 .comparison-basic { color: #697a75; }
 .comparison-status { color: #176052; font-weight: 780; }
-.comparison-status[data-planned="true"] { color: #485d54; font-weight: 650; }
 .comparison-note { margin-top: 8px; }
 .workflow-comparison { display: grid; gap: 6px; margin-top: 15px; padding-block: 10px; border-block: 1px solid var(--line); }
 .workflow-comparison div { display: grid; grid-template-columns: 118px 1fr; gap: 6px; }
@@ -520,14 +519,13 @@ footer { background: #112f2f; color: white; padding-block: 45px; }
 .hero-technologies { display: flex; flex-wrap: wrap; gap: 7px 15px; padding: 0; margin: 14px 0 0; list-style: none; color: #dcf0e6; }
 .hero-technologies li { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 780; }
 .hero-technologies svg { color: var(--aqua); }
-.hero-development { margin-top: 6px; color: #dcf0e6; font-size: .78rem; }
-.hero-development + .actions { margin-top: 21px; }
+.hero-technologies + .actions { margin-top: 21px; }
 .ai-vision { margin-top: 22px; }
 .copilot-preview { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 18px; align-items: center; padding: 16px 0; border-block: 1px solid #57766e; }
 .copilot-intro h3 { margin: 6px 0 8px; font-size: clamp(1.27rem, 2.6vw, 1.75rem); }
 .copilot-intro p:not(.eyebrow), .copilot-chat p { color: #d7e8de; font-size: .84rem; }
 .copilot-intro .copilot-future { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 7px; margin-top: 9px; font-size: .73rem; }
-.copilot-future svg, .copilot-future strong, .copilot-answer svg { color: var(--aqua); }
+.copilot-future svg, .copilot-answer svg { color: var(--aqua); }
 .copilot-chat { background: #0c2927; border-radius: 10px; padding: 10px; }
 .copilot-chat ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
 .copilot-chat li { padding: 8px 10px; border-radius: 7px; }
@@ -547,3 +545,8 @@ footer { background: #112f2f; color: white; padding-block: 45px; }
   .hero-technologies { gap: 4px 12px; }
   .ai-technologies > ul { grid-template-columns: 1fr; }
 }
+
+.phone-conversation { display: grid; gap: 6px; list-style: none; margin: 9px 0; padding: 0; font-size: .75rem; }
+.phone .phone-conversation li { padding: 6px 8px; border: 0; border-radius: 6px; background: #dce9df; }
+.phone .phone-conversation li:first-child { justify-self: end; background: #eef0e6; }
+.phone-conversation p { margin-top: 2px; }

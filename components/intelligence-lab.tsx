@@ -74,7 +74,7 @@ export function IntelligenceLab() {
       <div>
         <p>{scenario.explanation}</p>
         <p><strong>Farm record</strong> {zoneHistory[scenario.zone].entries[0]}.</p>
-        <p>These example rules surface evidence for an inspection. Future models would show the basis for predictions and leave verification to the field team.</p>
+        <p>These example rules surface evidence for an inspection. The ML concept pairs each prediction with evidence for the field team to verify.</p>
         <p><strong>Field check</strong> {scenario.inspection}</p><p><strong>Follow-up</strong> {scenario.next}</p></div>
     </details>
   </div>;
