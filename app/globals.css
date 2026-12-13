@@ -516,3 +516,34 @@ footer { background: #112f2f; color: white; padding-block: 45px; }
   .leak-workflow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .lab-shared-legend { margin-bottom: 7px; }
+
+.hero-technologies { display: flex; flex-wrap: wrap; gap: 7px 15px; padding: 0; margin: 14px 0 0; list-style: none; color: #dcf0e6; }
+.hero-technologies li { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 780; }
+.hero-technologies svg { color: var(--aqua); }
+.hero-development { margin-top: 6px; color: #dcf0e6; font-size: .78rem; }
+.hero-development + .actions { margin-top: 21px; }
+.ai-vision { margin-top: 22px; }
+.copilot-preview { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 18px; align-items: center; padding: 16px 0; border-block: 1px solid #57766e; }
+.copilot-intro h3 { margin: 6px 0 8px; font-size: clamp(1.27rem, 2.6vw, 1.75rem); }
+.copilot-intro p:not(.eyebrow), .copilot-chat p { color: #d7e8de; font-size: .84rem; }
+.copilot-intro .copilot-future { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 7px; margin-top: 9px; font-size: .73rem; }
+.copilot-future svg, .copilot-future strong, .copilot-answer svg { color: var(--aqua); }
+.copilot-chat { background: #0c2927; border-radius: 10px; padding: 10px; }
+.copilot-chat ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.copilot-chat li { padding: 8px 10px; border-radius: 7px; }
+.copilot-chat strong { display: inline-flex; align-items: center; gap: 5px; color: #f1f8f3; font-size: .8rem; }
+.copilot-chat p + p { margin-top: 5px; }
+.copilot-question { justify-self: end; background: #29544b; }
+.copilot-answer { background: #1a413b; }
+.ai-technologies > ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 14px; margin-top: 9px; }
+.ai-technologies li { display: flex; gap: 8px; padding-block: 6px; border-top: 1px solid #57766e; }
+.ai-technologies svg { flex: none; color: var(--aqua); }
+.ai-technologies li p { margin-top: 2px; font-size: .8rem; }
+@media (max-width: 760px) {
+  .copilot-preview { grid-template-columns: 1fr; gap: 10px; }
+  .ai-technologies > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 430px) {
+  .hero-technologies { gap: 4px 12px; }
+  .ai-technologies > ul { grid-template-columns: 1fr; }
+}

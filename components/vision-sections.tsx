@@ -1,8 +1,9 @@
 import Image from "next/image";
 import {
-  Activity, ArrowRight, ArrowUpRight, Check, ClipboardCheck, Droplets, Fingerprint, Gauge, Map, Minus, Smartphone,
+  Activity, ArrowRight, ArrowUpRight, Brain, Check, ClipboardCheck, Cpu, Droplets, Eye, Fingerprint, Gauge, Map, MessageSquare, Minus, Radio, ScanSearch, Smartphone,
   GitBranch, Handshake, Network, QrCode, Sprout, Waves,
 } from "lucide-react";
+import { AIVision } from "./ai-vision";
 import { IntelligenceLab } from "./intelligence-lab";
 import { budget, research } from "../lib/intelligence";
 import { sources } from "../lib/farm";
@@ -33,15 +34,21 @@ export function WaterVision() {
 const capabilities = [
   [Droplets, "Water consumption monitoring", true, "Simulated preview"],
   [Gauge, "Sensor readings and alerts", true, "Simulated preview"],
-  [Map, "Interactive farm map", false, "Interactive demo"],
-  [Activity, "Machine learning diagnostics", false, "Planned"],
-  [GitBranch, "Predictive maintenance", false, "Planned"],
+  [Map, "Digital Farm Twin", false, "Interactive demo"],
+  [Brain, "Machine learning", false, "Planned"],
+  [Activity, "AI-powered diagnostics", false, "Planned"],
+  [ScanSearch, "Explainable AI", false, "Rule-based demo · AI planned"],
+  [GitBranch, "Predictive analytics & maintenance", false, "Planned"],
+  [MessageSquare, "Generative AI Copilot", false, "Concept preview"],
+  [Eye, "Computer vision", false, "Planned"],
+  [Cpu, "Edge AI", false, "Planned"],
+  [Radio, "AIoT", false, "Planned"],
   [Smartphone, "Mobile Field Assistant", false, "Preview"],
   [ClipboardCheck, "Manual monitoring without IoT", false, "Preview"],
   [Fingerprint, "Digital maintenance passport", false, "Preview"],
   [ClipboardCheck, "Repair verification", false, "Preview"],
   [Droplets, "Water savings and impact reporting", false, "Calculator + preview"],
-  [Network, "Shared intelligence across farms", false, "Planned"],
+  [Network, "Collaborative farm intelligence", false, "Planned"],
   [Handshake, "Liwa Roots ecosystem", false, "Designed for integration"],
 ] as const;
 
@@ -50,7 +57,7 @@ export const repairSteps = ["Detect", "Understand", "Locate", "Resolve", "Verify
 export function Advantage() {
   return <section className="section wrap" id="why-liwaflow">
     <p className="eyebrow">The LiwaFlow advantage</p><h2>More than smart irrigation.</h2>
-    <p className="lede">Basic monitoring shows what is happening. LiwaFlow is designed to help farmers understand, act and improve.</p>
+    <p className="lede">LiwaFlow brings connected sensing, planned AI and field operations into one workflow for investigating and verifying irrigation issues.</p>
     <table className="approach-table">
       <caption className="sr-only">Basic sensor-monitoring workflow compared with LiwaFlow demonstrations and planned capabilities</caption>
       <thead><tr><th scope="col">Capability</th><th scope="col">Basic monitoring</th><th scope="col">LiwaFlow</th></tr></thead>
@@ -85,12 +92,13 @@ export function IntelligenceVision() {
       <p className="lede">Understand unusual readings and know what to inspect.</p>
       <p className="lab-disclosure">Simulated data · Rule-based analysis · ML planned</p>
       <IntelligenceLab />
+      <AIVision />
       <details className="technical-note intelligence-notes">
         <summary>How does the intelligence work?</summary>
         <div className="technical-grid">
           <div><h3>Inputs and architecture</h3><p>The demo compares local readings with fixed baselines. A future telemetry adapter could combine flow, pressure, tank levels, soil moisture, temperature and electrical conductivity with schedules, weather, crop records and field observations.</p></div>
           <div><h3>Candidate models</h3><p>Isolation Forest could help detect anomalies. Random Forest or XGBoost could help classify faults. Time-series models could forecast demand, and computer vision could support photo inspection.</p></div>
-          <div><h3>Training and validation</h3><p>Calibrate sensors, collect representative field data and compare trained models against simple rules on time- or farm-separated examples. Track false alerts and verify suggested issues in the field.</p><p><a href={research.hydro}>HydroNeuro · Sensors, 10 May 2026 ↗</a></p></div>
+          <div><h3>Training and validation</h3><p>Calibrate sensors, collect representative field data and compare trained models against simple rules on time- or farm-separated examples. Track false alerts and verify suggested issues in the field.</p><p><a href={research.hydro}>HydroNeuro · Sensors, 10 May 2026 ↗</a> demonstrates local hydraulic anomaly detection on a controlled testbed. LiwaFlow would need its own device and field validation.</p></div>
         </div>
       </details>
     </div>

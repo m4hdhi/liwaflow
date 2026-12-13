@@ -69,3 +69,9 @@ No payments, marketplace, member sponsorships, complex auth, real AI, automatic 
 The public story follows Monitor → Understand → Predict → Act → Verify → Learn. Existing farm equipment and manual reporting provide an entry point. The intelligence preview demonstrates six explainable scenarios and navigation to seven Farm Twin layers. Unavailable readings remain unknown. Zone assumptions vary by crop, plant age, soil and operating conditions. The asset and impact passports, water budget and soil profile illustrate how field evidence could inform future decisions. An environmental report counts each verified intervention once.
 
 Liwa Systems is the umbrella for LiwaFlow and Liwa Roots. The proposed regional network uses informed participation and governed aggregation. Farms can progress from Essential to Connected to Intelligent as their infrastructure and data mature. Phase 1.1 includes no operational data sharing or trained model.
+
+## AI-assisted farm operations
+
+LiwaFlow’s AI vision combines the digital farm twin, connected environmental readings, farm records and field work. The public Intelligence Lab explains simulated anomalies using rules, observed values and zone baselines. A suggestion starts an inspection. A field observation or measurement establishes what happened.
+
+The AI Copilot concept illustrates how a future assistant could retrieve authorized farm records, explain unusual readings, review water consumption, prioritize maintenance and summarize environmental results. The public conversation is scripted against the same Zone C fixture as the Intelligence Lab. Conversational generation, multilingual support and voice input are planned.

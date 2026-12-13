@@ -1,7 +1,7 @@
 import Image from "next/image";
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, ChartNoAxesCombined, ClipboardCheck,
-  Droplets, Gauge, Map, MapPin, Plug, Radio, ScanLine, Wrench,
+  ArrowDown, ArrowRight, ArrowUpRight, Box, Brain, ChartNoAxesCombined, ClipboardCheck,
+  Droplets, Gauge, Map, MapPin, Plug, Radio, ScanLine, Sparkles, Wrench,
 } from "lucide-react";
 import { Calculator } from "../components/calculator";
 import { EquipmentArt } from "../components/equipment-art";
@@ -33,9 +33,16 @@ export default function Home() {
       <div className="hero-shade" />
       <Navigation />
       <div className="hero-content wrap">
-        <p className="hero-kicker"><span /> FARM WATER INTELLIGENCE</p>
+        <p className="hero-kicker"><span /> AI-POWERED SUSTAINABLE AGRICULTURE</p>
         <h1>Protect every drop.<br /><em>Empower every farm.</em></h1>
-        <p className="hero-copy">LiwaFlow helps farms in Liwa find irrigation leaks, fix them and check how much water they could save.</p>
+        <p className="hero-copy">LiwaFlow is a farm management platform designed to combine AI, connected sensors and field operations to protect water and build more resilient farms.</p>
+        <ul className="hero-technologies" aria-label="Core technologies">
+          <li><Sparkles aria-hidden="true" size={15} />Artificial Intelligence</li>
+          <li><Brain aria-hidden="true" size={15} />Machine Learning</li>
+          <li><Radio aria-hidden="true" size={15} />IoT</li>
+          <li><Box aria-hidden="true" size={15} />Digital Twin</li>
+        </ul>
+        <p className="hero-development">Interactive prototype · Advanced AI and ML in development</p>
         <div className="actions">
           <a className="button primary" href="#platform">Explore the Platform <ArrowUpRight size={19} /></a>
           <a className="button secondary" href="#intelligence">Try the Intelligence Lab <ArrowDown size={17} /></a>

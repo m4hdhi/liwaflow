@@ -4,7 +4,7 @@ import "./globals.css";
 import { productionUrl } from "../lib/site";
 
 const title = "LiwaFlow — Protect every drop. Empower every farm.";
-const description = "Explore a manual-first approach to irrigation maintenance and water conservation for farms in Liwa, Al Dhafra.";
+const description = "Explore LiwaFlow’s vision for AI-powered farm management, combining connected sensors, a digital farm twin and field operations to conserve water in Liwa.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(productionUrl),

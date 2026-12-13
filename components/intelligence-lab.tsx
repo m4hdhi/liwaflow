@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { zoneHistory } from "../lib/farm";
 import { readingTicks, scenarios } from "../lib/intelligence";
 
 type Reading = (typeof scenarios)[number]["readings"][number];
@@ -60,7 +61,7 @@ export function IntelligenceLab() {
     <div className="chart-legend lab-shared-legend"><span><i className="observed-key" />Observed</span><span><i className="baseline-key" />Expected baseline</span></div>
     <div className="lab-charts">{scenario.readings.map(reading => <ReadingChart key={reading.label} reading={reading} />)}</div>
     <div className="lab-interpretation" aria-live="polite">
-      <div><p className="eyebrow">Zone {scenario.zone}</p><h3>{scenario.title}</h3><p>{scenario.summary}</p></div>
+      <div><p className="eyebrow">Zone {scenario.zone}</p><h3>{scenario.title}</h3><p><strong>What the rules found:</strong> {scenario.summary}</p></div>
       <div><strong>Recommended action</strong><p>{scenario.action}</p>
         <a className="lab-zone-link" href="#farm-twin" onClick={() => {
           const section = document.getElementById("farm-twin");
@@ -70,7 +71,11 @@ export function IntelligenceLab() {
     </div>
     <details className="technical-note lab-scenario-note">
       <summary>Scenario details</summary>
-      <div><p>{scenario.explanation}</p><p><strong>Field check</strong> {scenario.inspection}</p><p><strong>Follow-up</strong> {scenario.next}</p></div>
+      <div>
+        <p>{scenario.explanation}</p>
+        <p><strong>Farm record</strong> {zoneHistory[scenario.zone].entries[0]}.</p>
+        <p>These example rules surface evidence for an inspection. Future models would show the basis for predictions and leave verification to the field team.</p>
+        <p><strong>Field check</strong> {scenario.inspection}</p><p><strong>Follow-up</strong> {scenario.next}</p></div>
     </details>
   </div>;
 }

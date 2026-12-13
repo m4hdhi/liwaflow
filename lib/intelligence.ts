@@ -1,3 +1,5 @@
+import type { zoneHistory } from "./farm";
+
 type Reading = {
   label: string;
   unit: keyof typeof readingTicks;
@@ -10,22 +12,24 @@ type Scenario = {
   tab: string;
   summary: string;
   action: string;
-  zone: string;
+  zone: keyof typeof zoneHistory;
   readings: readonly Reading[];
   explanation: string;
   inspection: string;
   next: string;
 };
 
+export const leakScenario = { title: "Possible pipe leakage", tab: "Possible leak", summary: "Flow is above baseline and pressure is below it.", action: "Inspect irrigation joint J-04.", zone: "C", readings: [
+    { label: "Flow", unit: "L/min", baseline: 22, samples: [22, 23, 27, 31, 34] },
+    { label: "Pressure", unit: "bar", baseline: 2.4, samples: [2.4, 2.3, 2, 1.7, 1.4] },
+  ], explanation: "Higher flow and lower pressure suggest a leak or another hydraulic abnormality. Zone flow deviation is distinct from leakage measured at a joint.", inspection: "Check pump and valve state, then inspect J-04 and measure any leakage at the fitting.", next: "Repeat the joint measurement after repair under comparable conditions." } as const satisfies Scenario;
+
 export const scenarios: readonly Scenario[] = [
   { title: "Normal irrigation", tab: "Normal", summary: "Flow and pressure finish near their expected baselines.", action: "Continue the routine field walk.", zone: "A", readings: [
     { label: "Flow", unit: "L/min", baseline: 22, samples: [21, 22, 23, 22, 22] },
     { label: "Pressure", unit: "bar", baseline: 2.4, samples: [2.4, 2.3, 2.4, 2.5, 2.4] },
   ], explanation: "Readings finish near this zone’s example baseline.", inspection: "Continue the routine field walk.", next: "Log the cycle as a baseline reference." },
-  { title: "Possible pipe leakage", tab: "Possible leak", summary: "Flow is above baseline and pressure is below it.", action: "Inspect irrigation joint J-04.", zone: "C", readings: [
-    { label: "Flow", unit: "L/min", baseline: 22, samples: [22, 23, 27, 31, 34] },
-    { label: "Pressure", unit: "bar", baseline: 2.4, samples: [2.4, 2.3, 2, 1.7, 1.4] },
-  ], explanation: "Higher flow and lower pressure suggest a leak or another hydraulic abnormality. Zone flow deviation is distinct from leakage measured at a joint.", inspection: "Check pump and valve state, then inspect J-04 and measure any leakage at the fitting.", next: "Repeat the joint measurement after repair under comparable conditions." },
+  leakScenario,
   { title: "Possible pipe blockage", tab: "Possible blockage", summary: "Flow falls as upstream pressure rises.", action: "Check the filter and valve position.", zone: "B", readings: [
     { label: "Flow", unit: "L/min", baseline: 24, samples: [24, 23, 21, 18, 15] },
     { label: "Upstream pressure", unit: "bar", baseline: 2.3, samples: [2.3, 2.3, 2.5, 2.6, 2.7] },

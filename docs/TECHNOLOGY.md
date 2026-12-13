@@ -41,3 +41,9 @@ A small low-voltage pump, tubing, removable fitting, container, measuring cup, t
 ## Phase 1.1 simulation and validation
 
 Typed local inputs drive deterministic scenarios and an example water budget. The frontend makes no model service or telemetry calls. Candidate methods include Isolation Forest, Random Forest or XGBoost, time-series forecasting and computer vision. Validate against simple rules on chronological or farm-separated holdouts, with calibrated sensors and representative normal and fault examples. Use worker-confirmed measurements to build reliable labels. A future backend would control permissions and consent for regional aggregation.
+
+## AIoT, explanation and edge inference
+
+A future AIoT pipeline could join compatible sensor readings with the Digital Farm Twin, maintenance history and field observations. An explanation should show key readings, expected conditions and relevant records so that staff can decide what to verify. Predictive analytics, computer vision and a generative assistant require evaluation on representative farm data, access controls and human review. Collaborative farm intelligence remains opt-in and subject to the regional governance described above.
+
+Lightweight models may eventually flag deviations locally on compatible edge devices where connectivity is intermittent. [HydroNeuro](https://www.mdpi.com/1424-8220/26/10/3010) demonstrates local hydraulic anomaly inference on a controlled testbed. LiwaFlow requires its own evidence for device compatibility, field performance and operating constraints. The static website contains a scripted Copilot preview and local rule-based scenarios.
