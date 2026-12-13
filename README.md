@@ -18,7 +18,7 @@ LiwaFlow is designed to work alongside Liwa Roots. Liwa Roots supports farm inco
 - **IoT infrastructure:** proposed support for compatible sensors and existing equipment, with ThingsBoard as a candidate telemetry platform.
 
 ## Status
-Phase 1.1 extends the public website with the six-scenario Intelligence Lab, a seven-layer Farm Twin, regional research, maintenance and environmental passports, water budgeting, a regional intelligence concept and a validation roadmap. It includes the interactive farm illustration, eight-zone Digital Farm Twin, Field Assistant walkthrough, and water savings calculator. The previews use a fictional plantation, simulated readings and projected savings.
+The Phase 1.3 homepage leads from the water challenge and research through a basic monitoring comparison to grouped product previews, environmental impact and Liwa Systems. The public website includes the six-scenario Intelligence Lab, a seven-layer Farm Twin, regional research, maintenance and environmental passports, water budgeting, a regional intelligence concept and a validation roadmap. It includes the interactive farm illustration, eight-zone Digital Farm Twin, Field Assistant walkthrough, and water savings calculator. The previews use a fictional plantation, simulated readings and projected savings.
 
 ## Run locally
 

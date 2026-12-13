@@ -31,7 +31,7 @@ export function Navigation() {
           }
         }}>
         {links.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
-        <a className="nav-cta" href="#farm-twin" onClick={() => setOpen(false)}>Explore Platform <ArrowUpRight size={16} /></a>
+        <a className="nav-cta" href="#platform" onClick={() => setOpen(false)}>Explore Platform <ArrowUpRight size={16} /></a>
       </nav>
     </header>
   );

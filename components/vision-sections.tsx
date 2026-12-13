@@ -1,7 +1,7 @@
 import Image from "next/image";
 import {
-  Activity, ArrowRight, ArrowUpRight, ClipboardCheck, Droplets, Fingerprint,
-  GitBranch, Handshake, Network, Plug, QrCode, Sprout, Waves,
+  Activity, ArrowRight, ArrowUpRight, Check, ClipboardCheck, Droplets, Fingerprint, Gauge, Map, Minus, Smartphone,
+  GitBranch, Handshake, Network, QrCode, Sprout, Waves,
 } from "lucide-react";
 import { IntelligenceLab } from "./intelligence-lab";
 import { budget, research } from "../lib/intelligence";
@@ -10,19 +10,18 @@ import { sources } from "../lib/farm";
 export function WaterVision() {
   return <section className="vision-policy section wrap" id="water-vision" aria-labelledby="water-vision-title">
     <header className="section-heading">
-      <p className="eyebrow">Abu Dhabi · 2025–2026</p>
+      <p className="eyebrow">Research &amp; evidence · 2025–2026</p>
       <h2 id="water-vision-title">Abu Dhabi’s Water-Smart Vision.</h2>
-
     </header>
     <p className="eyebrow">Government targets announced 9 December 2026</p>
     <dl className="policy-metrics">
-      <div><dt>50%</dt><dd>Less irrigation water per hectare by 2040</dd></div>
+      <div><dt>50%</dt><dd>Less irrigation water per hectare by 2040 against the strategy baseline</dd></div>
       <div><dt>358M m³</dt><dd>Annual savings by 2033 through precision irrigation</dd></div>
-      <div><dt>≈23%</dt><dd>Less water for date palms by 2032</dd></div>
+      <div><dt>≈23%</dt><dd>Lower annual water use for date palms by 2032</dd></div>
     </dl>
     <p className="fine">Government targets under Abu Dhabi’s Agricultural Transformation Strategy 2040. LiwaFlow is an independent prototype. <a className="inline-link" href={research.programme}>Programme announcement ↗</a></p>
-    <details className="technical-note"><summary>Programme context and sources</summary>
-    <p>The 2040 per-hectare target uses the strategy baseline. ADAFSA reported collective irrigation services for over 6,500 farms at launch. The programme spans precision irrigation, crop productivity, soil health, energy, AI and robotics.</p>
+    <details className="technical-note"><summary>Research &amp; Sources</summary>
+    <p>The 2040 per-hectare target uses the strategy baseline. See EAD’s <a href={sources.ead}>groundwater assessment</a> and <a href={sources.soil}>soil context</a> for historical evidence. ADAFSA reported collective irrigation services for over 6,500 farms at launch. The programme spans precision irrigation, crop productivity, soil health, energy, AI and robotics.</p>
     <div className="policy-context">
       <div><strong>15 Dec 2025 · Smart metering</strong><p>The DoE and ADAFSA AI-powered smart meter project covered 80 Al Wathba farms when announced. <a href={research.meters}>DoE ↗</a></p></div>
       <div><strong>20 Nov 2025 · Groundwater protection</strong><p>EAD began its well-preservation campaign in Al Dhafra, with the first phase in Zayed City. <a href={research.wells}>EAD announcement ↗</a></p></div>
@@ -31,42 +30,60 @@ export function WaterVision() {
   </section>;
 }
 
-const principles = [
-  [Plug, "Connect existing equipment", "Start with the hardware a farm already uses and add compatible sensors where useful."],
-  [Activity, "Learn from each zone", "Use local operating conditions and verified history to improve future adaptive baselines."],
-  [Handshake, "Bring workers into the loop", "Pair readings with field observations, photos and measurements."],
-  [ClipboardCheck, "Verify every improvement", "Record comparable measurements before and after maintenance."],
-  [Network, "Learn across farms", "Explore opt-in benchmarking and shared fault patterns among comparable farms."],
-  [Sprout, "Connect farm operations and income", "Let owners reinvest existing Liwa Roots revenue and use LiwaFlow to evaluate improvements."],
+const capabilities = [
+  [Droplets, "Water consumption monitoring", true, "Simulated preview"],
+  [Gauge, "Sensor readings and alerts", true, "Simulated preview"],
+  [Map, "Interactive farm map", false, "Interactive demo"],
+  [Activity, "Machine learning diagnostics", false, "Planned"],
+  [GitBranch, "Predictive maintenance", false, "Planned"],
+  [Smartphone, "Mobile Field Assistant", false, "Preview"],
+  [ClipboardCheck, "Manual monitoring without IoT", false, "Preview"],
+  [Fingerprint, "Digital maintenance passport", false, "Preview"],
+  [ClipboardCheck, "Repair verification", false, "Preview"],
+  [Droplets, "Water savings and impact reporting", false, "Calculator + preview"],
+  [Network, "Shared intelligence across farms", false, "Planned"],
+  [Handshake, "Liwa Roots ecosystem", false, "Designed for integration"],
 ] as const;
+
+export const repairSteps = ["Detect", "Understand", "Locate", "Resolve", "Verify", "Measure impact"] as const;
 
 export function Advantage() {
   return <section className="section wrap" id="why-liwaflow">
-    <p className="eyebrow">Why LiwaFlow</p><h2>Give every reading a next step.</h2>
+    <p className="eyebrow">The LiwaFlow advantage</p><h2>More than smart irrigation.</h2>
+    <p className="lede">Basic monitoring shows what is happening. LiwaFlow is designed to help farmers understand, act and improve.</p>
     <table className="approach-table">
-      <caption className="sr-only">Comparison of irrigation management approaches</caption>
-      <thead><tr><th scope="col">Approach</th><th scope="col">What it brings to the farm</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Manual management</th><td>Field inspections · Worker records</td></tr>
-        <tr><th scope="row">Monitoring-focused</th><td>Readings · Trends · Alerts</td></tr>
-        <tr><th scope="row">Advanced smart irrigation</th><td>Integrated devices · Scheduling · Irrigation control</td></tr>
-        <tr><th scope="row">LiwaFlow concept</th><td>Manual and sensor evidence · Field repairs · Verification · Environmental reporting</td></tr>
-      </tbody>
+      <caption className="sr-only">Basic sensor-monitoring workflow compared with LiwaFlow demonstrations and planned capabilities</caption>
+      <thead><tr><th scope="col">Capability</th><th scope="col">Basic monitoring</th><th scope="col">LiwaFlow</th></tr></thead>
+      <tbody>{capabilities.map(([Icon, name, basic, status]) => {
+        const planned = status === "Planned" || status === "Designed for integration";
+        return <tr key={name}>
+          <th scope="row"><span className="comparison-label"><Icon aria-hidden="true" size={16} />{name}</span></th>
+          <td><span className="comparison-basic">{basic ? <Check aria-hidden="true" size={16} /> : <Minus aria-hidden="true" size={16} />}<span className="sr-only">{basic ? "Included" : "Outside this workflow"}</span></span></td>
+          <td><span className="comparison-status" data-planned={planned}>{!planned && <Check aria-hidden="true" size={16} />}{status}</span></td>
+        </tr>;
+      })}</tbody>
     </table>
-    <details className="technical-note"><summary>Platform examples and planned capabilities</summary>
-      <p><a href={research.netafim}>Netafim GrowSphere</a> supports irrigation and fertigation. <a href={research.wiseconn}>WiseConn DropControl</a> combines third-party data and irrigation control. <a href={sources.thingsboard}>ThingsBoard Smart Irrigation</a> offers a digital twin template with moisture tracking, scheduling and alarms. LiwaFlow plans adaptive diagnostics, forecasting, regional learning and Liwa Roots synchronization.</p>
+    <p className="fine comparison-note">Comparison with a basic sensor-monitoring workflow. LiwaFlow includes implemented demonstrations and planned capabilities. Advanced irrigation platforms may offer additional features.</p>
+    <details className="technical-note"><summary>Existing solutions and references</summary>
+      <p><a href={research.netafim}>Netafim GrowSphere</a> supports irrigation and fertigation. <a href={research.wiseconn}>WiseConn DropControl</a> combines third-party data and irrigation control. <a href={sources.thingsboard}>ThingsBoard Smart Irrigation</a> offers a digital twin template with moisture tracking, scheduling and alarms.</p>
     </details>
-    <h3 className="vision-subheading">The LiwaFlow Advantage</h3>
-    <ul className="principle-list">{principles.map(([Icon, title, text]) => <li key={title}><Icon size={22} /><div><strong>{title}</strong><p>{text}</p></div></li>)}</ul>
+    <div className="workflow-comparison" aria-label="Monitoring and repair workflows">
+      {[
+        { label: "Basic monitoring", steps: [[Gauge, "Sensors"], [Map, "Dashboard"], [Activity, "Alert"]] as const },
+        { label: "LiwaFlow", steps: repairSteps.map((step, index) => [[Activity, Gauge, Map, Fingerprint, ClipboardCheck, Droplets][index], step] as const) },
+      ].map(({ label, steps }) => <div key={label}><strong>{label}</strong><ol>{steps.map(([Icon, step], index) =>
+        <li key={step}><Icon aria-hidden="true" size={14} />{step}{index < steps.length - 1 && <ArrowRight aria-hidden="true" size={12} />}</li>)}</ol></div>)}
+    </div>
   </section>;
 }
 
 export function IntelligenceVision() {
   return <section className="intelligence-band" id="intelligence">
-    <div className="section wrap">
-      <h2>See intelligence in action.</h2>
-      <p className="lede">Spot anomalies, investigate possible causes and decide what to check next.</p>
-      <p className="lab-disclosure">Illustrative data · Rule-based demonstration · ML integration planned</p>
+    <div className="section wrap lab-section">
+      <p className="eyebrow">LiwaFlow Intelligence</p>
+      <h2>Spot problems before they grow.</h2>
+      <p className="lede">Understand unusual readings and know what to inspect.</p>
+      <p className="lab-disclosure">Simulated data · Rule-based analysis · ML planned</p>
       <IntelligenceLab />
       <details className="technical-note intelligence-notes">
         <summary>How does the intelligence work?</summary>

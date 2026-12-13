@@ -40,3 +40,6 @@ Inspect the rendered desktop and mobile site if browser tooling is available. As
 ## Phase 1.1 content and previews
 
 Use dated editorial figures for regional targets, comparison rows for the competitive landscape, and a dark technical workspace for simulated time series. Highlight expected baselines with a dashed line and make missing observations visible as gaps. Label Farm Twin quality and repair states with text, give each zone an accessible timeline and keep asset records and charts usable at phone widths. The soil and regional diagrams are conceptual illustrations.
+
+## Phase 1.3 public homepage
+Lead with the problem, evidence and solution, then show the capability comparison and one leak from detection to measured impact. Group the Farm Twin, Intelligence Lab, Field Assistant and farm history together. The reading navigation follows chapters. Keep equipment, methods, passports and regional governance accessible through disclosure controls. Center the Intelligence Lab within a 960px column and keep units, baseline values and simulated status visible.

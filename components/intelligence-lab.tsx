@@ -12,7 +12,7 @@ function ReadingChart({ reading }: { reading: Reading }) {
   const ticks = readingTicks[unit];
   const min = ticks[0];
   const max = ticks.at(-1) ?? min;
-  const y = (value: number) => 192 - ((value - min) / (max - min)) * 165;
+  const y = (value: number) => 207 - ((value - min) / (max - min)) * 180;
   const x = (i: number) => 48 + (i / (samples.length - 1)) * 355;
   const deviation = latest === null ? null : Number((latest - baseline).toFixed(2));
 
@@ -22,7 +22,7 @@ function ReadingChart({ reading }: { reading: Reading }) {
       <span className="lab-value">{latest === null ? "Unavailable" : <>{latest} <small>{unit}</small></>}</span>
       <span className="lab-deviation">{deviation === null ? "Deviation unavailable" : `${deviation > 0 ? "+" : ""}${deviation} ${unit} vs expected`}</span>
     </figcaption>
-    <svg viewBox="0 0 430 246" role="img" aria-label={`${label} at minutes 0, 15, 30, 45 and 60: ${samples.map(value => value ?? "unavailable").join(", ")} ${unit}. Expected ${baseline} ${unit}.`}>
+    <svg viewBox="0 0 430 259" role="img" aria-label={`${label} at minutes 0, 15, 30, 45 and 60: ${samples.map(value => value ?? "unavailable").join(", ")} ${unit}. Expected ${baseline} ${unit}.`}>
       <text x="48" y="16" className="chart-axis-label">{unit}</text>
       {ticks.map(tick => <g key={tick}>
         <line x1="48" x2="403" y1={y(tick)} y2={y(tick)} className="chart-grid" />
@@ -32,7 +32,7 @@ function ReadingChart({ reading }: { reading: Reading }) {
       {samples.map((value, i) => {
         const prior = samples[i - 1];
         return <g key={i}>
-          <text x={x(i)} y="216" textAnchor="middle" className="chart-tick">{i * 15}</text>
+          <text x={x(i)} y="230" textAnchor="middle" className="chart-tick">{i * 15}</text>
           {value === null
             ? <text x={x(i)} y="44" textAnchor="middle" className="chart-missing">×</text>
             : <>
@@ -41,11 +41,10 @@ function ReadingChart({ reading }: { reading: Reading }) {
             </>}
         </g>;
       })}
-      <text x="222" y="238" textAnchor="middle" className="chart-axis-label">Irrigation time (min)</text>
+      <text x="222" y="251" textAnchor="middle" className="chart-axis-label">Irrigation time (min)</text>
     </svg>
     <div className="chart-legend">
-      <span><i className="observed-key" />Observed</span>
-      <span><i className="baseline-key" />Expected {baseline} {unit}</span>
+      <span>Expected {baseline} {unit}</span>
       {samples.includes(null) && <span><b className="chart-missing">×</b> Missing sample</span>}
     </div>
   </figure>;
@@ -58,6 +57,7 @@ export function IntelligenceLab() {
     <div className="lab-switch" role="group" aria-label="Intelligence Lab scenarios">
       {scenarios.map(({ title, tab }, index) => <button type="button" key={title} aria-label={title} aria-pressed={index === selected} onClick={() => setSelected(index)}>{tab}</button>)}
     </div>
+    <div className="chart-legend lab-shared-legend"><span><i className="observed-key" />Observed</span><span><i className="baseline-key" />Expected baseline</span></div>
     <div className="lab-charts">{scenario.readings.map(reading => <ReadingChart key={reading.label} reading={reading} />)}</div>
     <div className="lab-interpretation" aria-live="polite">
       <div><p className="eyebrow">Zone {scenario.zone}</p><h3>{scenario.title}</h3><p>{scenario.summary}</p></div>

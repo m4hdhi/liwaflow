@@ -5,22 +5,15 @@ import { useEffect, useRef, useState } from "react";
 
 const chapters = [
   ["home", "Home"],
-  ["solutions", "The water challenge"],
-  ["water-vision", "Abu Dhabi’s water-smart vision"],
+  ["solutions", "The problem"],
+  ["water-vision", "Research & evidence"],
+  ["technology", "Our solution"],
   ["why-liwaflow", "Why LiwaFlow"],
-  ["workflow", "The LiwaFlow approach"],
-  ["technology", "Explore the intelligent farm"],
-  ["connected-equipment", "Connected technology"],
-  ["intelligence", "Intelligence Lab"],
-  ["farm-twin", "Digital Farm Twin"],
-  ["field-assistant", "Field Assistant"],
-  ["maintenance", "Smart Maintenance Passport"],
-  ["water-budget", "Water budget and soil"],
+  ["workflow", "How it works"],
+  ["platform", "Explore the platform"],
   ["impact", "Environmental impact"],
-  ["regional-intelligence", "Regional Farm Intelligence"],
   ["ecosystem", "Liwa Systems ecosystem"],
-  ["pilot-roadmap", "From Prototype to Real Farms"],
-  ["experience", "Experience LiwaFlow"],
+  ["pilot-roadmap", "Pilot roadmap"],
 ] as const;
 
 export function ReadingNavigation() {
@@ -48,15 +41,28 @@ export function ReadingNavigation() {
       setPosition(value => value.progress === progress && value.active === active ? value : { progress, active });
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const revealAnchor = () => {
+      const target = document.getElementById(window.location.hash.slice(1));
+      let disclosure = target?.parentElement?.closest<HTMLDetailsElement>("details:not([open])");
+      if (!target || !disclosure) return;
+      while (disclosure) {
+        disclosure.open = true;
+        disclosure = disclosure.parentElement?.closest<HTMLDetailsElement>("details:not([open])");
+      }
+      target.scrollIntoView();
+    };
     const resize = new ResizeObserver(schedule);
     resize.observe(document.body);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
+    window.addEventListener("hashchange", revealAnchor);
+    revealAnchor();
     schedule();
     return () => {
       resize.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      window.removeEventListener("hashchange", revealAnchor);
       cancelAnimationFrame(frame);
     };
   }, []);

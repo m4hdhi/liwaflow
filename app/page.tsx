@@ -1,7 +1,7 @@
 import Image from "next/image";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, ChartNoAxesCombined, ClipboardCheck,
-  MapPin, Radio, ScanLine, Wrench,
+  Droplets, Gauge, Map, MapPin, Plug, Radio, ScanLine, Wrench,
 } from "lucide-react";
 import { Calculator } from "../components/calculator";
 import { EquipmentArt } from "../components/equipment-art";
@@ -12,16 +12,18 @@ import { ReadingNavigation } from "../components/reading-navigation";
 import { Brand, Navigation } from "../components/navigation";
 import {
   AdaptiveBaselines, Advantage, EcosystemFlow, FieldWorkflow, ImpactPassport,
-  IntelligenceVision, MaintenancePassport, PilotRoadmap, RegionalVision, WaterAndSoil, WaterVision,
+  IntelligenceVision, MaintenancePassport, PilotRoadmap, RegionalVision, repairSteps, WaterAndSoil, WaterVision,
 } from "../components/vision-sections";
 import { equipment, sources } from "../lib/farm";
 
-const workflow = [
-  { Icon: ScanLine, title: "Find the problem", verbs: "Monitor · Understand", text: "Start with a worker’s observation or a change in readings. Confirm what’s happening at the fitting." },
-  { Icon: Wrench, title: "Act in the field", verbs: "Predict · Act", text: "Use the available evidence to prioritize an inspection. Record where the repair took place and what changed." },
-  { Icon: ClipboardCheck, title: "Verify the repair", verbs: "Verify · Learn", text: "Repeat the measurement under comparable conditions. Keep a history so recurring problems are visible." },
-  { Icon: ChartNoAxesCombined, title: "Track the impact", verbs: "Measure impact", text: "Use the measured difference and irrigation schedule to estimate how much leakage could be avoided." },
-];
+const leakWorkflow = [
+  [ScanLine, "Zone C flow rises and pressure drops."],
+  [Gauge, "The readings suggest a possible leak."],
+  [Map, "A field task points to joint J-04."],
+  [Wrench, "The worker finds and repairs the leak."],
+  [ClipboardCheck, "A follow-up measurement checks the repair."],
+  [ChartNoAxesCombined, "The change in leakage informs the estimate."],
+] as const;
 
 export default function Home() {
   return <>
@@ -33,9 +35,9 @@ export default function Home() {
       <div className="hero-content wrap">
         <p className="hero-kicker"><span /> FARM WATER INTELLIGENCE</p>
         <h1>Protect every drop.<br /><em>Empower every farm.</em></h1>
-        <p className="hero-copy">Connect irrigation technology, field teams and water-saving verification on farms in Liwa.</p>
+        <p className="hero-copy">LiwaFlow helps farms in Liwa find irrigation leaks, fix them and check how much water they could save.</p>
         <div className="actions">
-          <a className="button primary" href="#farm-twin">Explore the Platform <ArrowUpRight size={19} /></a>
+          <a className="button primary" href="#platform">Explore the Platform <ArrowUpRight size={19} /></a>
           <a className="button secondary" href="#intelligence">Try the Intelligence Lab <ArrowDown size={17} /></a>
         </div>
         <a className="hero-ecosystem" href="#ecosystem">Part of Liwa Systems <ArrowRight size={15} /></a>
@@ -48,8 +50,8 @@ export default function Home() {
         <div className="section-copy">
           <p className="eyebrow">The water challenge</p>
           <h2>Growing agriculture.<br />Limited resources.</h2>
-          <p>Irrigation depends heavily on scarce groundwater in the Emirate of Abu Dhabi. Uneven irrigation can leave parts of a field dry, and saline irrigation water can degrade soil over time. <a className="inline-link" href={sources.ead}>Groundwater report ↗</a> · <a className="inline-link" href={sources.soil}>Soil report ↗</a></p>
-          <p>When records are scattered across equipment and field notes, it’s harder to decide which repair comes first. LiwaFlow starts with one job a farm can measure: fixing a leak and checking how much water still escapes.</p>
+          <p>Leaks and uneven irrigation waste scarce groundwater and leave parts of a field dry. Salts in irrigation water can build up and damage the soil.</p>
+          <p>When readings and field notes live in different places, it’s harder to spot a leak and decide which repair comes first.</p>
         </div>
         <figure className="image-panel challenge-image">
           <Image src="/images/irrigation.webp" alt="Illustration of water leaking from a pipe fitting in a date palm grove" fill sizes="(max-width: 760px) 100vw, 50vw" />
@@ -57,30 +59,19 @@ export default function Home() {
         </figure>
       </section>
       <WaterVision />
-      <Advantage />
-      <section className="workflow-band" id="workflow" aria-label="The LiwaFlow approach">
-        <div className="section wrap">
-          <p className="eyebrow">The LiwaFlow approach</p>
-          <h2>More than monitoring.<br />Built for action.</h2>
-          <p className="lede">Start with field reports. Add compatible equipment as the farm needs it. Keep the repair and its follow-up measurement together.</p>
-          <ol className="workflow">
-            {workflow.map(({ Icon, title, verbs, text }) => <li key={title}><Icon size={25} /><p className="eyebrow">{verbs}</p><h3>{title}</h3><p>{text}</p></li>)}
-          </ol>
-        </div>
-      </section>
       <section className="section wrap" id="technology">
         <div className="section-heading">
-          <p className="eyebrow">From the source to the field</p>
-          <h2>Explore the intelligent farm.</h2>
-          <p className="lede">Follow the water through an example plantation. Select a point to see what the equipment or field worker contributes.</p>
+          <p className="eyebrow">Our solution</p>
+          <h2>One platform. Healthier farms.</h2>
+          <p className="lede">LiwaFlow connects farm equipment, analytics and field teams to identify irrigation problems, reduce water losses and verify improvements.</p>
         </div>
         <FarmDiagram />
-      </section>
-      <section className="equipment-band" id="connected-equipment" aria-label="Connected technology">
-        <div className="section wrap">
-          <p className="eyebrow">Connected technology</p>
-          <h2>Your existing infrastructure.<br />New possibilities.</h2>
-          <p className="lede">Compatible meters, probes and gateways can connect across the farm.</p>
+        <ul className="solution-capabilities">
+          <li><Plug size={20} />Connect existing infrastructure</li>
+          <li><Gauge size={20} />Understand farm conditions</li>
+          <li><Droplets size={20} />Improve environmental performance</li>
+        </ul>
+        <details className="technical-note chapter-details" id="connected-equipment"><summary>Compatible Equipment</summary>
           <div className="equipment-list">
             {equipment.map(item => <article key={item.model}>
               <EquipmentArt kind={item.key} /><div><p className="eyebrow">{item.purpose}</p><h3>{item.model}</h3><p>{item.description}</p>
@@ -92,49 +83,74 @@ export default function Home() {
             <Radio size={26} />
             <div><p className="eyebrow">Proposed data path</p>
               <p className="connection-path">Equipment <ArrowRight /> Connectivity <ArrowRight /> Telemetry platform <ArrowRight /> LiwaFlow <ArrowRight /> Farm teams</p>
-              <details className="technical-note"><summary>Connectivity and compatibility</summary><p className="fine"><a className="inline-link" href={sources.thingsboard}>ThingsBoard’s Smart Irrigation reference <ArrowUpRight size={14} /></a> informs the proposed telemetry layer. A compatible LoRaWAN gateway, such as the <a className="inline-link" href="https://www.milesight.com/iot/product/lorawan-gateway/ug65">Milesight UG65</a>, can relay device data from a sheltered installation. Check the meter and device variant, power and connectivity for each farm. Device integration remains a future phase.</p></details>
+              <details className="technical-note"><summary>Technical Architecture</summary><p className="fine"><a className="inline-link" href={sources.thingsboard}>ThingsBoard’s Smart Irrigation reference <ArrowUpRight size={14} /></a> informs the proposed telemetry layer. A compatible LoRaWAN gateway, such as the <a className="inline-link" href="https://www.milesight.com/iot/product/lorawan-gateway/ug65">Milesight UG65</a>, can relay device data from a sheltered installation. Check the meter and device variant, power and connectivity for each farm. Device integration remains a future phase.</p></details>
             </div>
           </div>
+        </details>
+      </section>
+      <Advantage />
+      <section className="workflow-band" id="workflow" aria-label="How it works">
+        <div className="section wrap">
+          <p className="eyebrow">How it works</p>
+          <h2>From a reading to a verified repair.</h2>
+          <p className="lede">Follow one illustrative leak in Zone C.</p>
+          <ol className="workflow leak-workflow">
+            {leakWorkflow.map(([Icon, text], index) => <li key={text}><Icon aria-hidden="true" size={22} /><h3>{repairSteps[index]}</h3><p>{text}</p></li>)}
+          </ol>
         </div>
       </section>
-      <IntelligenceVision />
-      <section className="section wrap" id="farm-twin">
-        <div className="section-heading">
-          <p className="eyebrow">Farmer Portal preview</p>
-          <h2>Understand your farm.<br />Not just your sensors.</h2>
-          <p className="lede">Choose a zone or map layer to see its simulated readings and suggested inspection.</p>
-        </div>
-        <FarmTwin />
-        <AdaptiveBaselines />
-      </section>
-      <section className="field-band" id="field-assistant">
-        <div className="section wrap field-layout">
-          <div className="section-copy">
-            <p className="eyebrow">Field Assistant preview</p>
-            <h2>Empowering the people who care for our farms.</h2>
-            <p>Record what you find, attach evidence and return for a follow-up reading.</p>
-            <details className="technical-note"><summary>Field tools and future capabilities</summary><p>A report can start with a measuring cup and timer. Field confirmations could support future training data. QR scanning, multilingual offline reporting and outdoor-friendly controls are planned.</p></details>
+      <section id="platform" aria-labelledby="platform-title">
+        <header className="section wrap platform-heading">
+          <p className="eyebrow">Product previews</p>
+          <h2 id="platform-title">Explore the platform.</h2>
+          <nav aria-label="Platform previews">
+            <a href="#farm-twin">Farmer Portal</a><a href="#intelligence">Intelligence</a><a href="#field-assistant">Field Assistant</a><a href="#farm-history">Farm history &amp; sustainability</a>
+          </nav>
+        </header>
+        <section className="section wrap" id="farm-twin">
+          <div className="section-heading">
+            <p className="eyebrow">Farmer Portal preview</p>
+            <h2>Understand your farm.</h2>
+            <p className="lede">Choose a zone or map layer to see its simulated readings and suggested inspection.</p>
           </div>
-          <figure className="image-panel field-image">
-            <Image src="/images/technician.webp" alt="Illustration of a farm technician inspecting tubing beneath date palms" fill sizes="(max-width: 760px) 100vw, 35vw" />
-            <figcaption>Illustrative field scene</figcaption>
-          </figure>
-          <FieldPreview />
-          <FieldWorkflow />
+          <FarmTwin />
+          <details className="technical-note chapter-details"><summary>Adaptive baselines</summary><AdaptiveBaselines /></details>
+        </section>
+        <IntelligenceVision />
+        <section className="field-band" id="field-assistant">
+          <div className="section wrap field-layout">
+            <div className="section-copy">
+              <p className="eyebrow">Field Assistant preview</p>
+              <h2>Bring the field team into the loop.</h2>
+              <p>Record what you find, attach evidence and return for a follow-up reading.</p>
+              <details className="technical-note"><summary>Field tools and future capabilities</summary><p>A report can start with a measuring cup and timer. Field confirmations could support future training data. QR scanning, multilingual offline reporting and outdoor-friendly controls are planned.</p></details>
+            </div>
+            <figure className="image-panel field-image">
+              <Image src="/images/technician.webp" alt="Illustration of a farm technician inspecting tubing beneath date palms" fill sizes="(max-width: 760px) 100vw, 35vw" />
+              <figcaption>Illustrative field scene</figcaption>
+            </figure>
+            <FieldPreview />
+            <details className="technical-note field-workflow-note"><summary>From suggested inspection to verified result</summary><FieldWorkflow /></details>
+          </div>
+        </section>
+        <div className="wrap farm-history" id="farm-history">
+          <details className="technical-note chapter-details">
+            <summary>Farm History and Sustainability</summary>
+            <a className="inline-link" href="#impact">Environmental reporting preview <ArrowUpRight size={14} /></a>
+            <MaintenancePassport />
+            <WaterAndSoil />
+          </details>
         </div>
       </section>
-      <MaintenancePassport />
-      <WaterAndSoil />
       <section className="section wrap" id="impact">
         <div className="section-heading">
           <p className="eyebrow">Environmental impact</p>
           <h2>Small repairs.<br />Meaningful impact.</h2>
-          <p className="lede">A follow-up measurement shows what changed at the fitting. Try the example to see how the difference adds up over a typical schedule.</p>
+          <p className="lede">At joint J-04, the illustrative leak drops from 1.2 to 0.1 L/min after the repair. Use the calculator to estimate the difference over time.</p>
         </div>
         <Calculator />
-        <ImpactPassport />
+        <details className="technical-note chapter-details"><summary>Environmental Impact Passport</summary><ImpactPassport /></details>
       </section>
-      <RegionalVision />
       <section className="ecosystem-band" id="ecosystem">
         <div className="section wrap">
           <p className="eyebrow">Liwa Systems ecosystem</p>
@@ -143,6 +159,7 @@ export default function Home() {
           <EcosystemFlow />
           <p className="fine ecosystem-note">Technical synchronization is planned.</p>
           <a className="ecosystem-link" href="https://tatweer.pagik.eu">Explore Liwa Roots <ArrowUpRight size={16} /></a>
+          <details className="technical-note chapter-details ecosystem-future"><summary>Regional Farm Intelligence · Future opportunity</summary><RegionalVision /></details>
         </div>
       </section>
       <PilotRoadmap />
