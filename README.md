@@ -46,7 +46,7 @@ The site uses Next.js App Router, TypeScript, Tailwind CSS and Lucide. Page comp
 
 The Liwa Systems publication repository, `icymust/liwaflow`, pulls the approved source from `m4hdhi/liwaflow` and publishes it through GitHub Pages at [liwa-system.pagik.eu](https://liwa-system.pagik.eu/). See the [deployment runbook](docs/DEPLOYMENT.md) for first-time setup, DNS and rollback.
 
-Photography-style imagery is generated and labelled as illustrative. The site uses locally bundled Geist. See the sources register for provenance and official references. The ecosystem section links to the public Liwa Roots project while its proposed `.ae` website is unavailable.
+Photography-style imagery is generated and labelled as illustrative. The site uses locally bundled Geist. See the sources register for provenance and official references. The ecosystem section links to the [Liwa Roots website](https://tatweer.pagik.eu).
 
 ## Documentation
 - [Product specification](docs/PRODUCT.md)

@@ -15,4 +15,4 @@ The website uses generated illustrations and fictional inputs. Preserve an expli
 
 ## Publication
 
-Keep the GitHub Pages static export and existing workflow. The proposed `liwaflow.pagik.ae` and `tatweer.pagik.ae` addresses did not resolve during implementation. Keep the active Pages host `liwa-system.pagik.eu` as canonical and use the public Liwa Roots project link until its website is reachable.
+Keep the GitHub Pages static export and existing workflow. The proposed `liwaflow.pagik.ae` and `tatweer.pagik.ae` addresses did not resolve during implementation. Keep the active Pages host `liwa-system.pagik.eu` as canonical and link to the verified Liwa Roots website at `https://tatweer.pagik.eu`.

@@ -142,7 +142,7 @@ export default function Home() {
           <p className="lede">Designed to work alongside Liwa Roots. Farm owners can choose to reinvest existing income in irrigation improvements and use LiwaFlow to evaluate the result.</p>
           <EcosystemFlow />
           <p className="fine ecosystem-note">Technical synchronization is planned. Farm improvements can use existing farm income.</p>
-          <a className="ecosystem-link" href="https://github.com/m4hdhi/liwaroots">Explore Liwa Roots <ArrowUpRight size={16} /></a>
+          <a className="ecosystem-link" href="https://tatweer.pagik.eu">Explore Liwa Roots <ArrowUpRight size={16} /></a>
         </div>
       </section>
       <PilotRoadmap />
