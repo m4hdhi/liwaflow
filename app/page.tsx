@@ -44,7 +44,7 @@ export default function Home() {
     </div>
     <ReadingNavigation />
     <main id="main" className="reading-page">
-      <section tabIndex={0} className="section wrap split challenge" id="solutions">
+      <section className="section wrap split challenge" id="solutions">
         <div className="section-copy">
           <p className="eyebrow">The water challenge</p>
           <h2>Growing agriculture.<br />Limited resources.</h2>
@@ -58,7 +58,7 @@ export default function Home() {
       </section>
       <WaterVision />
       <Advantage />
-      <section tabIndex={0} className="workflow-band" id="workflow" aria-label="The LiwaFlow approach">
+      <section className="workflow-band" id="workflow" aria-label="The LiwaFlow approach">
         <div className="section wrap">
           <p className="eyebrow">The LiwaFlow approach</p>
           <h2>More than monitoring.<br />Built for action.</h2>
@@ -68,7 +68,7 @@ export default function Home() {
           </ol>
         </div>
       </section>
-      <section tabIndex={0} className="section wrap" id="technology">
+      <section className="section wrap" id="technology">
         <div className="section-heading">
           <p className="eyebrow">From the source to the field</p>
           <h2>Explore the intelligent farm.</h2>
@@ -76,7 +76,7 @@ export default function Home() {
         </div>
         <FarmDiagram />
       </section>
-      <section tabIndex={0} className="equipment-band" id="connected-equipment" aria-label="Connected technology">
+      <section className="equipment-band" id="connected-equipment" aria-label="Connected technology">
         <div className="section wrap">
           <p className="eyebrow">Connected technology</p>
           <h2>Your existing infrastructure.<br />New possibilities.</h2>
@@ -98,7 +98,7 @@ export default function Home() {
         </div>
       </section>
       <IntelligenceVision />
-      <section tabIndex={0} className="section wrap" id="farm-twin">
+      <section className="section wrap" id="farm-twin">
         <div className="section-heading">
           <p className="eyebrow">Farmer Portal preview</p>
           <h2>Understand your farm.<br />Not just your sensors.</h2>
@@ -107,7 +107,7 @@ export default function Home() {
         <FarmTwin />
         <AdaptiveBaselines />
       </section>
-      <section tabIndex={0} className="field-band" id="field-assistant">
+      <section className="field-band" id="field-assistant">
         <div className="section wrap field-layout">
           <div className="section-copy">
             <p className="eyebrow">Field Assistant preview</p>
@@ -125,7 +125,7 @@ export default function Home() {
       </section>
       <MaintenancePassport />
       <WaterAndSoil />
-      <section tabIndex={0} className="section wrap" id="impact">
+      <section className="section wrap" id="impact">
         <div className="section-heading">
           <p className="eyebrow">Environmental impact</p>
           <h2>Small repairs.<br />Meaningful impact.</h2>
@@ -135,7 +135,7 @@ export default function Home() {
         <ImpactPassport />
       </section>
       <RegionalVision />
-      <section tabIndex={0} className="ecosystem-band" id="ecosystem">
+      <section className="ecosystem-band" id="ecosystem">
         <div className="section wrap">
           <p className="eyebrow">Liwa Systems ecosystem</p>
           <h2>Two platforms.<br />One sustainable future.</h2>
@@ -146,7 +146,7 @@ export default function Home() {
         </div>
       </section>
       <PilotRoadmap />
-      <section tabIndex={0} className="section wrap" id="experience" aria-label="Experience LiwaFlow">
+      <section className="section wrap" id="experience" aria-label="Experience LiwaFlow">
         <p className="eyebrow">Experience LiwaFlow</p>
         <h2>From the map to the field.</h2>
         <div className="preview-links">

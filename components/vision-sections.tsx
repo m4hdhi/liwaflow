@@ -8,7 +8,7 @@ import { budget, research } from "../lib/intelligence";
 import { sources } from "../lib/farm";
 
 export function WaterVision() {
-  return <section tabIndex={0} className="vision-policy section wrap" id="water-vision" aria-labelledby="water-vision-title">
+  return <section className="vision-policy section wrap" id="water-vision" aria-labelledby="water-vision-title">
     <header className="section-heading">
       <p className="eyebrow">Abu Dhabi · 2025–2026</p>
       <h2 id="water-vision-title">Aligned with Abu Dhabi’s Water-Smart Agriculture Vision.</h2>
@@ -39,7 +39,7 @@ const principles = [
 ] as const;
 
 export function Advantage() {
-  return <section tabIndex={0} className="section wrap" id="why-liwaflow">
+  return <section className="section wrap" id="why-liwaflow">
     <p className="eyebrow">Why LiwaFlow</p><h2>Give every reading a next step.</h2>
     <p className="lede">LiwaFlow is an intelligent farm water and sustainability platform designed to connect existing agricultural technology, machine learning, field operations and measurable environmental improvements.</p>
     <dl className="approach-table">
@@ -54,7 +54,7 @@ export function Advantage() {
 }
 
 export function IntelligenceVision() {
-  return <section tabIndex={0} className="intelligence-band" id="intelligence">
+  return <section className="intelligence-band" id="intelligence">
     <div className="section wrap">
       <p className="eyebrow">LiwaFlow Intelligence · Proposed analytics</p>
       <h2>See Intelligence in Action.</h2>
@@ -82,7 +82,7 @@ export function AdaptiveBaselines() {
 }
 
 export function MaintenancePassport() {
-  return <section tabIndex={0} className="passport-band" id="maintenance">
+  return <section className="passport-band" id="maintenance">
     <div className="section wrap">
       <p className="eyebrow">Asset records · Concept preview</p><h2>Smart Maintenance Passport.</h2>
       <p className="lede">Give every pump, pipe, valve, filter, irrigation joint, meter and pressure or soil sensor a field identity. Recurring faults can inform preventive maintenance when technicians have a consistent history to review.</p>
@@ -107,7 +107,7 @@ const sumPlanned = budget.reduce((sum, day) => sum + day.planned, 0);
 const sumExpected = budget.reduce((sum, day) => sum + ("observed" in day ? day.observed : day.projected), 0);
 
 export function WaterAndSoil() {
-  return <section tabIndex={0} className="section wrap" id="water-budget">
+  return <section className="section wrap" id="water-budget">
     <p className="eyebrow">Water planning · Illustrative week</p><h2>Water Budget and Forecasting.</h2>
     <p className="lede">A future forecast could combine irrigation history, crops, weather and pump conditions. A budget deviation calls for a review of operating conditions and crop water requirements.</p>
     <figure className="budget-chart">
@@ -152,7 +152,7 @@ export function ImpactPassport() {
 }
 
 export function RegionalVision() {
-  return <section tabIndex={0} className="section wrap" id="regional-intelligence">
+  return <section className="section wrap" id="regional-intelligence">
     <div className="split regional-split">
       <div><p className="eyebrow">Liwa Systems · Long-term concept</p><h2>Regional Farm Intelligence Network.</h2><p className="lede">With informed participation, comparable farms could benchmark anonymized operations and share recurring equipment fault patterns. Regional trends could help new farms prioritize initial checks and help the network understand resource pressures.</p><p className="lede">The concept requires consent, permissions, aggregation rules and clear governance. A shared dataset and trained regional model are future work.</p></div>
       <figure className="network-figure">
@@ -178,7 +178,7 @@ export function RegionalVision() {
 }
 
 export function PilotRoadmap() {
-  return <section tabIndex={0} className="pilot-band" id="pilot-roadmap" aria-label="From Prototype to Real Farms">
+  return <section className="pilot-band" id="pilot-roadmap" aria-label="From Prototype to Real Farms">
     <div className="section wrap">
       <p className="eyebrow">Proposed validation roadmap</p><h2>From Prototype to Real Farms.</h2>
       <ol className="pilot-steps">

@@ -41,7 +41,10 @@ export function ReadingNavigation() {
       const viewport = document.documentElement.clientHeight;
       const range = document.documentElement.scrollHeight - viewport;
       const progress = range > 0 ? Math.round(100 * Math.min(1, Math.max(0, window.scrollY / range))) : 0;
-      const active = targets.findLast(target => target.getBoundingClientRect().top <= viewport * 0.35)?.id ?? "home";
+      const current = range > 0 && window.scrollY >= range - 1
+        ? targets.at(-1)
+        : targets.findLast(target => target.getBoundingClientRect().top <= viewport * 0.35);
+      const active = current?.id ?? "home";
       setPosition(value => value.progress === progress && value.active === active ? value : { progress, active });
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
