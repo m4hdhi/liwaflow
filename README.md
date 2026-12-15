@@ -20,7 +20,7 @@ LiwaFlow is designed to work alongside Liwa Roots. Liwa Roots supports farm inco
 ## Status
 The public website (Phase 1–1.3) explains the challenge with interactive previews on a fictional plantation: the Intelligence Lab, a seven-layer Farm Twin, the Field Assistant walkthrough and the water-savings calculator.
 
-The **live platform** (branch `feat/backend`) makes the workflow work end to end:
+The **live platform** makes the workflow work end to end:
 
 - **Farmer Portal** (`/app/portal/`): KPIs; a live Digital Farm Twin with seven layers and streaming sparklines; explainable alerts that show observed vs baseline readings; issues on a lifecycle board; tasks; the impact ledger and environmental report; the water budget; device tokens; demo simulation controls; and an **AI Copilot** that uses Claude with farm-data tools, or a labelled rule-based fallback when no key is set.
 - **Field Assistant** (`/app/field/`, mobile-first): tasks, a leak-measurement wizard with stopwatch and live L/min, repair, follow-up measurement, verification with projected savings, issue reporting with photo, and history. Open it on a phone from the portal's QR code.
@@ -60,7 +60,7 @@ The site uses Next.js App Router, TypeScript, Tailwind CSS and Lucide. Page comp
 
 ## Deployment
 
-`npm run build` exports the site to `out/`; the build reads `NEXT_PUBLIC_API_URL` (set it as a repository variable for the deploy workflow). The API is deployed separately from `server/Dockerfile`. Preview the export with `python3 -m http.server 4173 --bind 127.0.0.1 --directory out`.
+`npm run build` exports the site to `out/`; the build reads `NEXT_PUBLIC_API_URL` (set it as a repository variable for the deploy workflow). The API runs on AWS (EC2, Docker Compose, Caddy with automatic HTTPS) at `https://flow-api.13-61-38-98.sslip.io`, next to the Liwa Roots API; [`deployment/aws/`](deployment/aws/README.md) holds the setup, deploy, backup and teardown scripts. Preview the export with `python3 -m http.server 4173 --bind 127.0.0.1 --directory out`.
 
 The Liwa Systems publication repository, `icymust/liwaflow`, pulls the approved source from `m4hdhi/liwaflow` and publishes it through GitHub Pages at [liwa-system.pagik.eu](https://liwa-system.pagik.eu/). See the [deployment runbook](docs/DEPLOYMENT.md) for first-time setup, DNS and rollback.
 
@@ -75,5 +75,6 @@ Photography-style imagery is generated and labelled as illustrative. The site us
 - [Sources and asset register](docs/SOURCES.md)
 - [Phase 1.1 brief](docs/tasks/PHASE-01-1-INTELLIGENCE.md)
 - [GitHub Pages deployment](docs/DEPLOYMENT.md)
+- [API hosting on AWS](deployment/aws/README.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Phase 1 implementation brief](docs/tasks/PHASE-01-PUBLIC-WEBSITE.md)

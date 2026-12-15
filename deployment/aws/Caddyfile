@@ -1,0 +1,72 @@
+# Automatic HTTPS (Let's Encrypt, falling back to ZeroSSL) for both API hostnames.
+{
+	servers {
+		# Server-Sent Events must not be buffered or cut off.
+		timeouts {
+			read_body 30s
+			idle 5m
+		}
+	}
+	# Caddy's error and proxy logs include the request URI. Live-update streams
+	# carry ?token= in it, so strip that parameter from every log line.
+	log default {
+		output stdout
+		format filter {
+			wrap json
+			fields {
+				request>uri query {
+					delete token
+				}
+			}
+		}
+	}
+}
+
+(api_common) {
+	# Compress JSON and HTML only; Server-Sent Events (text/event-stream) must stream unbuffered.
+	encode gzip {
+		match {
+			header Content-Type application/json*
+			header Content-Type text/html*
+		}
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+	request_body {
+		max_size 8MB
+	}
+	# No access log: live-update streams carry ?token= in the URL. Each API logs
+	# method, path, status and duration itself, without the query string.
+}
+
+{$ROOTS_API_HOST} {
+	import api_common
+	reverse_proxy liwaroots-api:8787 {
+		flush_interval -1
+		health_uri /health
+		health_interval 30s
+		# Node closes idle keep-alive connections after 5 s; close ours first so a
+		# request is never sent on a socket the API has just closed.
+		transport http {
+			keepalive 4s
+		}
+	}
+}
+
+{$FLOW_API_HOST} {
+	import api_common
+	reverse_proxy liwaflow-api:8788 {
+		flush_interval -1
+		health_uri /health
+		health_interval 30s
+		# Node closes idle keep-alive connections after 5 s; close ours first so a
+		# request is never sent on a socket the API has just closed.
+		transport http {
+			keepalive 4s
+		}
+	}
+}

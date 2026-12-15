@@ -1,0 +1,93 @@
+# Liwa Systems production stack: both hackathon APIs behind one Caddy reverse proxy.
+#
+#   Internet ──443──▶ caddy ──▶ liwaroots-api:8787  (Track 2 · Community)
+#                          └──▶ liwaflow-api:8788   (Track 1 · Environment)
+#
+# deploy.sh copies each repository's server/ folder into ./src/ on the host,
+# then runs `docker compose up -d --build`. Databases live in named volumes.
+
+name: liwa
+
+x-api-defaults: &api-defaults
+  restart: unless-stopped
+  init: true
+  read_only: true
+  tmpfs:
+    - /tmp
+  security_opt:
+    - no-new-privileges:true
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "5"
+  networks:
+    - backend
+
+services:
+  liwaroots-api:
+    <<: *api-defaults
+    build:
+      context: ./src/liwaroots-server
+    image: liwa/liwaroots-api:latest
+    environment:
+      NODE_ENV: production
+      PORT: "8787"
+      DATABASE_PATH: /data/liwaroots.db
+      CORS_ORIGINS: ${ROOTS_CORS_ORIGINS:-https://tatweer.pagik.eu}
+      PUBLIC_APP_URL: ${ROOTS_PUBLIC_APP_URL:-https://tatweer.pagik.eu}
+      FARMER_INVITE_CODE: ${FARMER_INVITE_CODE:?set FARMER_INVITE_CODE in .env}
+      TRUST_PROXY: "1"
+    volumes:
+      - roots-data:/data
+
+  liwaflow-api:
+    <<: *api-defaults
+    build:
+      context: ./src/liwaflow-server
+    image: liwa/liwaflow-api:latest
+    environment:
+      NODE_ENV: production
+      PORT: "8788"
+      DATABASE_PATH: /data/liwaflow.db
+      UPLOAD_DIR: /data/uploads
+      CORS_ORIGINS: ${FLOW_CORS_ORIGINS:-https://liwa-system.pagik.eu}
+      PUBLIC_APP_URL: ${FLOW_PUBLIC_APP_URL:-https://liwa-system.pagik.eu}
+      MANAGER_INVITE_CODE: ${MANAGER_INVITE_CODE:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-}
+      TRUST_PROXY: "1"
+    volumes:
+      - flow-data:/data
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    # No depends_on: each API can be deployed on its own; Caddy answers 502 for one that isn't running.
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      ROOTS_API_HOST: ${ROOTS_API_HOST:?set ROOTS_API_HOST in .env}
+      FLOW_API_HOST: ${FLOW_API_HOST:?set FLOW_API_HOST in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    networks:
+      - backend
+
+volumes:
+  roots-data:
+  flow-data:
+  caddy-data:
+  caddy-config:
+
+networks:
+  backend:

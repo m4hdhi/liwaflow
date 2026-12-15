@@ -1,0 +1,7 @@
+# The repository root ignores .env*; keep the template.
+!.env.example
+.env
+.deploy-state
+*.pem
+src/
+backups/
