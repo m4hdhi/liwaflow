@@ -110,10 +110,10 @@ function Portal({ session }: { session: Session }) {
         <LiveDot state={live} />
         <div className="pf-top-actions">
           <button type="button" className={copilotOpen ? "pf-button" : "pf-ghost pf-ghost-light"} onClick={() => setCopilotOpen(!copilotOpen)} aria-pressed={copilotOpen}>
-            <Sparkles size={16} /> Copilot
+            <Sparkles size={16} /> <span className="pf-label">Copilot</span>
           </button>
           <ShareToPhone session={session} />
-          {session.demoTokens && <button type="button" className="pf-ghost" onClick={openFieldApp}><Smartphone size={16} /> Field app</button>}
+          {session.demoTokens && <button type="button" className="pf-ghost" onClick={openFieldApp} aria-label="Field app"><Smartphone size={16} /> <span className="pf-label">Field app</span></button>}
           <FeedbackButton token={token} page="portal" />
           <button type="button" className="pf-ghost" onClick={async () => { await signOut(session); router.replace("/app/"); }} aria-label="Sign out"><LogOut size={16} /></button>
         </div>
@@ -148,7 +148,7 @@ function Portal({ session }: { session: Session }) {
         {view === "simulation" && simulated && <SimulationView token={token} zones={zones.data?.zones ?? []} />}
       </main>
 
-      {copilotOpen && <aside className="pf-copilot-drawer"><CopilotPanel token={token} simulated={simulated} /></aside>}
+      {copilotOpen && <aside className="pf-copilot-drawer"><CopilotPanel token={token} simulated={simulated} onClose={() => setCopilotOpen(false)} /></aside>}
       <Modal open={!!issueId} onClose={() => setIssueId(null)} title="Issue record" wide>
         {issueId && <IssueRecord token={token} issueId={issueId} />}
       </Modal>
@@ -279,7 +279,7 @@ function AlertsView({ token, alerts, error, onChanged, openIssue, now }: { token
               <div className="pf-alert-tags"><SeverityBadge severity={alert.severity} /><span className="pf-tag">{alert.status}</span></div>
             </header>
             <p>{alert.summary}</p>
-            <table className="pf-evidence">
+            <div className="pf-table-scroll"><table className="pf-evidence">
               <caption className="sr-only">Evidence</caption>
               <thead><tr><th scope="col">Reading</th><th scope="col">Observed</th><th scope="col">Baseline</th><th scope="col">Deviation</th><th scope="col">Recent</th></tr></thead>
               <tbody>
@@ -293,7 +293,7 @@ function AlertsView({ token, alerts, error, onChanged, openIssue, now }: { token
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
             {alert.evidence.explanation && <p className="fine">{alert.evidence.explanation}</p>}
             <p><strong>Suggested check:</strong> {alert.suggestion}</p>
             <footer>
@@ -366,12 +366,12 @@ function IssueRecord({ token, issueId }: { token: string; issueId: string }) {
         <div>
           <h4>Measurements</h4>
           {issue.measurements.length ? (
-            <table className="pf-table">
+            <div className="pf-table-scroll"><table className="pf-table">
               <thead><tr><th>Phase</th><th>Collected</th><th>Rate</th><th>Conditions</th></tr></thead>
               <tbody>{issue.measurements.map(m => (
                 <tr key={m.id}><td>{m.phase}</td><td>{m.collectedMl} mL / {m.seconds} s</td><td><strong>{fmt(m.rateLpm, 3)} L/min</strong></td><td className="fine">{m.pressureBar != null ? `${m.pressureBar} bar · ` : ""}pump {m.pumpState} · valve {m.valveState}</td></tr>
               ))}</tbody>
-            </table>
+            </table></div>
           ) : <p className="fine">No measurements yet.</p>}
           <h4>Tasks</h4>
           <ul className="pf-plain">{issue.tasks.map(task => <li key={task.id}>#{task.number} {task.title} · {task.status.replace("_", " ")}{task.assignee ? ` · ${task.assignee}` : ""}</li>)}</ul>
@@ -407,7 +407,7 @@ function TasksView({ token, tasks, zones, onChanged, openIssue }: { token: strin
       <ViewHead eyebrow="Field operations" title="Tasks" text="Tasks created from alerts follow their issue's lifecycle. Standalone tasks cover routine checks." />
       <div className="pf-grid-2 pf-grid-wide-left">
         <div className="pf-card">
-          <table className="pf-table">
+          <div className="pf-table-scroll"><table className="pf-table">
             <thead><tr><th>#</th><th>Task</th><th>Zone</th><th>Assignee</th><th>Status</th></tr></thead>
             <tbody>{tasks.map(task => (
               <tr key={task.id}>
@@ -416,7 +416,7 @@ function TasksView({ token, tasks, zones, onChanged, openIssue }: { token: strin
                 <td>{task.zone ?? "—"}</td><td>{task.assignee ?? "Unassigned"}</td><td>{task.status.replace("_", " ")}</td>
               </tr>
             ))}</tbody>
-          </table>
+          </table></div>
         </div>
         <form className="pf-card pf-form" onSubmit={create}>
           <h2>New task</h2>
@@ -449,7 +449,7 @@ function ImpactView({ report, budget }: { report: EnvironmentReport | null; budg
         <div className="pf-kpi"><Leaf size={18} /><span className="pf-kpi-label">Per year (projection)</span><strong>{fmt(report.totals.annualM3, 1)} m³</strong></div>
       </div>
       <div className="pf-card">
-        <table className="pf-table">
+        <div className="pf-table-scroll"><table className="pf-table">
           <thead><tr><th>Issue</th><th>Zone</th><th>Before</th><th>After (residual)</th><th>Schedule</th><th>Avoided / day</th><th>Per year</th><th>Verified</th></tr></thead>
           <tbody>{report.verifiedInterventions.map(row => (
             <tr key={row.issueId}>
@@ -458,7 +458,7 @@ function ImpactView({ report, budget }: { report: EnvironmentReport | null; budg
               <td><strong>{fmt(row.dailyL, 0)} L</strong></td><td>{fmt(row.annualM3, 1)} m³</td><td>{new Date(row.verifiedAt).toLocaleDateString("en-AE")}</td>
             </tr>
           ))}</tbody>
-        </table>
+        </table></div>
         {!!report.pendingVerification.length && <p className="fine">Pending verification (not counted): {report.pendingVerification.map(item => `#${item.number} Zone ${item.zone} (${item.status})`).join(", ")}</p>}
       </div>
       <div className="pf-grid-2">
@@ -527,13 +527,13 @@ function DevicesView({ token, devices, zones, onChanged, now }: { token: string;
         <div className="pf-card">
           <h2>Registered devices</h2>
           {devices.length ? (
-            <table className="pf-table">
+            <div className="pf-table-scroll"><table className="pf-table">
               <thead><tr><th>Device</th><th>Zone</th><th>Token</th><th>Last seen</th><th /></tr></thead>
               <tbody>{devices.map(device => (
                 <tr key={device.id}><td>{device.name}</td><td>{device.zone}</td><td><code>{device.tokenHint}</code></td><td>{ago(device.lastSeenAt, now)}</td>
                   <td><button type="button" className="pf-icon-button" aria-label={`Revoke ${device.name}`} onClick={() => revoke(device.id)}><Trash2 size={15} /></button></td></tr>
               ))}</tbody>
-            </table>
+            </table></div>
           ) : <p className="fine">No devices yet. See <code>hardware/esp32-flow-node</code> in the repository for a YF-S201 flow sensor and pressure transducer sketch.</p>}
         </div>
       </div>

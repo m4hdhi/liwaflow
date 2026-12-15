@@ -183,6 +183,8 @@ button.pf-kpi:hover { border-color: #8db8a8; }
 .pf-tile-watch { background: #fdf3da; }
 .pf-tile-alert { background: #fde3de; }
 .pf-tile-unknown { background: #eef0ed; }
+.pf-tile > * { min-width: 0; }
+.pf-spark { max-width: 100%; height: auto; }
 .pf-tile-head { display: flex; align-items: center; gap: 6px; }
 .pf-tile-head span { flex: 1; font-size: .72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pf-tile-ok .pf-tile-head svg { color: #22825f; }
@@ -229,11 +231,13 @@ button.pf-kpi:hover { border-color: #8db8a8; }
 .pf-evidence, .pf-table { width: 100%; border-collapse: collapse; font-size: .84rem; }
 .pf-evidence th, .pf-evidence td, .pf-table th, .pf-table td { padding: 7px 8px; border-bottom: 1px solid #edf1ed; text-align: left; vertical-align: top; }
 .pf-evidence thead th, .pf-table thead th { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: #4e6660; background: #f4f8f4; }
+.pf-table-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.pf-table-scroll > table { min-width: 100%; }
 .pf-dev-strong { color: #a8382c; font-weight: 850; }
 
 /* Issues board */
-.pf-board { display: grid; grid-template-columns: repeat(6, minmax(170px, 1fr)); gap: 10px; overflow-x: auto; padding-bottom: 8px; }
-.pf-column { display: grid; gap: 8px; align-content: start; min-height: 200px; padding: 10px; border-radius: 12px; background: #eef3ee; }
+.pf-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.pf-column { display: grid; gap: 8px; align-content: start; min-height: 150px; padding: 10px; border-radius: 12px; background: #eef3ee; }
 .pf-column h2 { display: flex; justify-content: space-between; align-items: center; font-size: .9rem; }
 .pf-column h2 > span:last-child { color: var(--muted); font-size: .8rem; }
 .pf-issue-card { display: grid; gap: 4px; padding: 10px 11px; border: 1px solid var(--line); border-radius: 9px; background: #fff; text-align: left; color: var(--ink); font-size: .83rem; }
@@ -279,7 +283,9 @@ button.pf-kpi:hover { border-color: #8db8a8; }
 
 /* Copilot */
 .pf-copilot { display: grid; grid-template-rows: auto 1fr auto; height: 100%; min-height: 0; }
-.pf-copilot-head { display: flex; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.pf-copilot-head { display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.pf-copilot-head > div { flex: 1; min-width: 0; }
+.pf-copilot-head .pf-icon-button { flex: none; margin: -4px -6px 0 0; }
 .pf-copilot-head p { font-size: .74rem; color: var(--muted); margin-top: 2px; }
 .pf-copilot-icon { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, #9de7cf, #4aa98f); color: #0e3436; }
 .pf-copilot-log { overflow-y: auto; padding: 14px 16px; display: grid; gap: 12px; align-content: start; }
@@ -311,7 +317,8 @@ button.pf-kpi:hover { border-color: #8db8a8; }
 .pf-field-main > section > .pf-card + .pf-card { margin-top: 12px; }
 .pf-field-title { font-size: 1.45rem !important; margin: 6px 0 10px; }
 .pf-field-subtitle { font-size: 1rem; margin-bottom: 8px; }
-.pf-field-footer { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+.pf-field-footer { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.pf-field-footer .pf-label { display: inline; }
 .pf-field-tabs { position: fixed; left: 50%; bottom: 0; z-index: 4; transform: translateX(-50%); display: grid; grid-template-columns: repeat(3, 1fr); width: min(560px, 100%); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #fff; }
 .pf-field-tabs button { display: grid; justify-items: center; gap: 2px; min-height: 52px; border: 0; border-radius: 9px; background: transparent; font-size: .72rem; font-weight: 800; color: var(--muted); }
 .pf-field-tabs button[aria-current="page"] { color: var(--deep); background: #e2f2e9; }
@@ -378,13 +385,16 @@ button.pf-kpi:hover { border-color: #8db8a8; }
   .pf-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
-  .pf-shell, .pf-shell-copilot { grid-template-columns: 1fr; }
+  .pf-shell, .pf-shell-copilot { grid-template-columns: minmax(0, 1fr); }
   .pf-side { position: static; height: auto; display: flex; overflow-x: auto; padding: 8px; border-right: 0; border-bottom: 1px solid var(--line); }
   .pf-side button { flex: none; }
   .pf-side-note { display: none; }
-  .pf-top { flex-wrap: wrap; }
-  .pf-top-actions { width: 100%; margin-left: 0; overflow-x: auto; }
-  .pf-entry-hero, .pf-grid-2, .pf-grid-wide-left, .pf-zone-columns { grid-template-columns: 1fr; }
+  .pf-top { flex-wrap: wrap; row-gap: 8px; padding: 10px 14px; }
+  .pf-top-farm { flex: 1; }
+  .pf-top-actions { width: 100%; margin-left: 0; }
+  .pf-top-actions > :last-child { margin-left: auto; }
+  .pf-copilot-drawer { top: 0; height: auto; width: 100%; z-index: 8; border-left: 0; }
+  .pf-entry-hero, .pf-grid-2, .pf-grid-wide-left, .pf-zone-columns { grid-template-columns: minmax(0, 1fr); }
   .pf-twin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pf-scenarios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pf-zone-picker { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -393,6 +403,12 @@ button.pf-kpi:hover { border-color: #8db8a8; }
   .pf-view-head { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 520px) {
+  .pf-top-actions .pf-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pf-top-actions > button:first-child .pf-label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .pf-top-actions > button, .pf-top-actions .pf-ghost { padding: 7px 10px; }
+  .pf-brand { font-size: 1.15rem; }
+  .pf-top-farm { display: none; }
+  .pf-top .pf-live { margin-left: auto; }
   .pf-kpis, .pf-metric-grid { grid-template-columns: 1fr 1fr; }
   .pf-mini-zones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pf-form-row { grid-template-columns: 1fr 1fr; }

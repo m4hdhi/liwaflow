@@ -1,6 +1,6 @@
 "use client";
 
-import { Copy, Smartphone } from "lucide-react";
+import { Copy, QrCode } from "lucide-react";
 import QRCode from "qrcode";
 import { useState } from "react";
 import { api, type Session } from "../../lib/api";
@@ -31,7 +31,7 @@ export function ShareToPhone({ session }: { session: Session }) {
 
   return (
     <>
-      <button type="button" className="pf-ghost" onClick={start}><Smartphone size={16} /> Open on phone</button>
+      <button type="button" className="pf-ghost" onClick={start} aria-label="Open on phone"><QrCode size={16} /> <span className="pf-label">Open on phone</span></button>
       <Modal open={open} onClose={() => setOpen(false)} title={session.workspace.kind === "demo" ? "Open the field app on a phone" : "Invite a field worker"}>
         <ErrorNote message={error} />
         {share && (

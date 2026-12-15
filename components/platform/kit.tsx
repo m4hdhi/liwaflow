@@ -169,7 +169,7 @@ export function FeedbackButton({ token, page }: { token: string; page: string })
   }
   return (
     <>
-      <button type="button" className="pf-ghost" onClick={() => { setOpen(true); setState("idle"); }}><MessageSquarePlus size={16} /> Feedback</button>
+      <button type="button" className="pf-ghost" onClick={() => { setOpen(true); setState("idle"); }} aria-label="Feedback"><MessageSquarePlus size={16} /> <span className="pf-label">Feedback</span></button>
       <Modal open={open} onClose={() => setOpen(false)} title="Send feedback">
         {state === "sent" ? <p>Thank you. Your feedback was saved with this workspace.</p> : (
           <form className="pf-form" onSubmit={submit}>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Bot, LoaderCircle, Send, Sparkles } from "lucide-react";
+import { Bot, LoaderCircle, Send, Sparkles, X } from "lucide-react";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { streamCopilot } from "../../lib/api";
 import { parseCopilotText, type Inline } from "../../lib/copilot-format";
@@ -9,7 +9,7 @@ type Turn = { role: "user" | "assistant"; content: string; mode?: "claude" | "ru
 
 const starters = ["What should I check first today?", "Why is Zone C flagged?", "How much leakage have verified repairs avoided?", "Show planned vs observed water this week"];
 
-export function CopilotPanel({ token, simulated }: { token: string; simulated: boolean }) {
+export function CopilotPanel({ token, simulated, onClose }: { token: string; simulated: boolean; onClose?: () => void }) {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -56,6 +56,7 @@ export function CopilotPanel({ token, simulated }: { token: string; simulated: b
           <h2>AI Copilot</h2>
           <p>Answers from this farm&apos;s data{simulated ? " (simulated telemetry)" : ""}. Anomalies are possible causes, not diagnoses.</p>
         </div>
+        {onClose && <button type="button" className="pf-icon-button" onClick={onClose} aria-label="Close Copilot"><X size={18} /></button>}
       </header>
       <div className="pf-copilot-log" ref={log} aria-live="polite">
         {!turns.length && (
