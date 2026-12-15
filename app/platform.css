@@ -289,7 +289,14 @@ button.pf-kpi:hover { border-color: #8db8a8; }
 .pf-chips button:hover { border-color: #4aa98f; }
 .pf-turn { display: grid; gap: 4px; max-width: 100%; }
 .pf-turn-user { justify-self: end; max-width: 88%; padding: 9px 12px; border-radius: 12px 12px 3px 12px; background: var(--deep); color: #fff; font-size: .88rem; }
-.pf-turn-assistant .pf-turn-text { padding: 10px 12px; border-radius: 12px 12px 12px 3px; background: #f1f6f2; font-size: .88rem; white-space: pre-wrap; }
+.pf-turn-assistant .pf-turn-text { padding: 10px 12px; border-radius: 12px 12px 12px 3px; background: #f1f6f2; font-size: .88rem; line-height: 1.5; overflow-wrap: anywhere; }
+.pf-turn-text p, .pf-turn-text ul, .pf-turn-text ol { margin: 0; }
+.pf-turn-text > * + * { margin-top: 8px; }
+.pf-turn-text ul, .pf-turn-text ol { display: grid; gap: 3px; padding-left: 1.25rem; }
+.pf-turn-text ul { list-style: disc; }
+.pf-turn-text ol { list-style: decimal; }
+.pf-turn-text strong, .pf-turn-text .pf-md-heading { font-weight: 800; color: var(--ink); }
+.pf-turn-text code { padding: 0 4px; border-radius: 4px; background: rgba(15, 61, 46, .08); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .82em; }
 .pf-turn-tools { font-size: .7rem; color: #2d7a67; font-weight: 750; }
 .pf-turn-note { font-size: .72rem; color: #7a5208; }
 .pf-turn-mode { display: flex; gap: 4px; align-items: center; font-size: .68rem; color: var(--muted); }

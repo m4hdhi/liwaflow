@@ -1,8 +1,9 @@
 "use client";
 
 import { Bot, LoaderCircle, Send, Sparkles } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { streamCopilot } from "../../lib/api";
+import { parseCopilotText, type Inline } from "../../lib/copilot-format";
 
 type Turn = { role: "user" | "assistant"; content: string; mode?: "claude" | "rules"; tools?: string[]; note?: string };
 
@@ -67,7 +68,9 @@ export function CopilotPanel({ token, simulated }: { token: string; simulated: b
           <div key={index} className={`pf-turn pf-turn-${turn.role}`}>
             {turn.role === "assistant" && !!turn.tools?.length && <p className="pf-turn-tools">{[...new Set(turn.tools)].join(" · ")}</p>}
             {turn.note && <p className="pf-turn-note">{turn.note}</p>}
-            <div className="pf-turn-text">{turn.content || (busy && index === turns.length - 1 ? <LoaderCircle className="pf-spin" size={16} aria-label="Thinking" /> : null)}</div>
+            <div className="pf-turn-text">{turn.content
+              ? (turn.role === "assistant" ? <CopilotText text={turn.content} /> : turn.content)
+              : (busy && index === turns.length - 1 ? <LoaderCircle className="pf-spin" size={16} aria-label="Thinking" /> : null)}</div>
             {turn.mode && (
               <p className="pf-turn-mode">
                 <Bot size={12} /> {turn.mode === "claude" ? "Answered by Claude using farm data tools" : "Rule-based answer (AI service not configured or unavailable)"}
@@ -84,4 +87,24 @@ export function CopilotPanel({ token, simulated }: { token: string; simulated: b
       </form>
     </section>
   );
+}
+
+function Inlines({ parts }: { parts: Inline[] }) {
+  return parts.map((part, index) =>
+    part.code ? <code key={index}>{part.text}</code>
+      : part.bold ? <strong key={index}>{part.text}</strong>
+        : <Fragment key={index}>{part.text}</Fragment>);
+}
+
+/** Renders the Copilot's light Markdown (bold, lists, headings) as elements, never as HTML. */
+function CopilotText({ text }: { text: string }) {
+  const blocks = useMemo(() => parseCopilotText(text), [text]);
+  return blocks.map((block, index) => {
+    if (block.type === "heading") return <p key={index} className="pf-md-heading"><Inlines parts={block.content} /></p>;
+    if (block.type === "list") {
+      const items = block.items.map((item, itemIndex) => <li key={itemIndex}><Inlines parts={item} /></li>);
+      return block.ordered ? <ol key={index} start={block.start}>{items}</ol> : <ul key={index}>{items}</ul>;
+    }
+    return <p key={index}>{block.lines.map((line, lineIndex) => <Fragment key={lineIndex}>{lineIndex > 0 && <br />}<Inlines parts={line} /></Fragment>)}</p>;
+  });
 }
