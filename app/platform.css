@@ -75,6 +75,9 @@
 }
 .pf-form textarea, .pf-field-label textarea { min-height: 70px; resize: vertical; }
 .pf-form input:focus, .pf-form select:focus, .pf-form textarea:focus, .pf-field-label input:focus, .pf-field-label select:focus, .pf-field-label textarea:focus { outline: 2px solid #4aa98f; outline-offset: 1px; border-color: transparent; }
+.pf-number { display: grid; gap: 5px; align-content: start; }
+.pf-field-label input[aria-invalid="true"] { border-color: #b3402f; background: #fff8f7; }
+.pf-number-problem { margin: 0; color: #8b2a1f; font-size: .8rem; font-weight: 700; }
 .pf-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .pf-rating { display: flex; gap: 6px; border: 0; padding: 0; margin: 0; }
 .pf-rating legend { font-size: .8rem; font-weight: 800; margin-bottom: 6px; }

@@ -383,7 +383,7 @@ function IssueRecord({ token, issueId }: { token: string; issueId: string }) {
           <div><span>After</span><strong>{fmt(issue.impact.afterLpm, 2)} L/min</strong></div>
           <div><span>Projected avoided</span><strong>{fmt(issue.impact.dailyL, 0)} L/day</strong></div>
           <div><span>Per year</span><strong>{fmt(issue.impact.annualL / 1000, 1)} m³</strong></div>
-          <p className="fine">Projection at {issue.schedule.minutesPerCycle} min × {issue.schedule.cyclesPerDay} cycles/day. Residual leakage remains. Not a measured saving at the well.{issue.impact.seeded ? " Demo example record." : ""}</p>
+          <p className="fine">Projection at {issue.schedule.minutesPerCycle} min × {issue.schedule.cyclesPerDay} cycles/day. {issue.impact.afterLpm > 0 ? "Residual leakage remains and is not counted." : "No leak was measured after the repair."} Not a measured saving at the well.{issue.impact.seeded ? " Demo example record." : ""}</p>
         </div>
       )}
       <div className="pf-grid-2">

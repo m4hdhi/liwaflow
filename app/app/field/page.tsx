@@ -5,15 +5,13 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useId, useRef, useState } from "react";
 import {
   api, ApiError, fmt, saveSession, signOut, switchDemoRole, uploadUrl,
   type Issue, type IssueDetail, type Measurement, type Session, type Task, type User, type VerifyResult, type Workspace, type Zone,
 } from "../../../lib/api";
+import { numberProblem } from "../../../lib/number-field";
 import { ErrorNote, FeedbackButton, LiveDot, SimBadge, StatusBadge, useDebouncedReload, useHydrated, useLiveEvents, useNow, useResource, useSession } from "../../../components/platform/kit";
-
-/** A focused number field changes value on mouse-wheel scroll; blurring first keeps the entered reading and lets the page scroll. */
-const keepValueOnScroll = (event: React.WheelEvent<HTMLInputElement>) => event.currentTarget.blur();
 
 export default function FieldPage() {
   return <Suspense fallback={<main className="pf-loading">Loading…</main>}><FieldGate /></Suspense>;
@@ -310,7 +308,7 @@ function VerifyOutcome({ result, beforeHasPressure }: { result: VerifyResult; be
             <div><span>30 days</span><strong>{fmt(impact.monthly / 1000, 2)} m³</strong></div>
             <div><span>1 year</span><strong>{fmt(impact.annual / 1000, 1)} m³</strong></div>
           </div>
-          <p className="fine">Projection from your two measurements at the zone&apos;s schedule. Residual leakage remains. Added once to the impact ledger.</p>
+          <p className="fine">Projection from your two measurements at the zone&apos;s schedule. {impact.afterDaily > 0 ? "Residual leakage remains and is not counted." : "No leak was measured after the repair."} Added once to the impact ledger.</p>
         </> : <p>Recorded as verified. Non-leak repairs do not add projected savings.</p>}
       </div>
     );
@@ -393,7 +391,7 @@ function MeasureWizard({ token, issue, phase, reference, onCancel, onSaved }: {
         {reference && <p className="fine">Before was measured with pump {reference.pumpState}, valve {reference.valveState}{reference.pressureBar != null ? ` at ${reference.pressureBar} bar` : ""}. Match these for a comparable result.</p>}
         <Segmented label="Pump" value={pumpState} options={["running", "off", "unknown"]} onChange={setPump} />
         <Segmented label="Valve" value={valveState} options={["open", "partly open", "closed", "unknown"]} onChange={setValve} />
-        <label className="pf-field-label">Line pressure (bar)<input inputMode="decimal" type="number" onWheel={keepValueOnScroll} step="0.01" min="0" max="20" value={pressure} onChange={event => setPressure(event.target.value)} /></label>
+        <NumberField label="Line pressure (bar)" name="the line pressure" example="1.40" inputMode="decimal" step="0.01" min="0" max="20" value={pressure} onValue={setPressure} />
         <p className="fine">{pressure !== ""
           ? "Savings are verified only when the before and after pressures match within the farm tolerance."
           : phase === "before"
@@ -412,8 +410,8 @@ function MeasureWizard({ token, issue, phase, reference, onCancel, onSaved }: {
           <span>{startedAt ? "Tap to stop" : seconds ? "Tap to restart" : "Tap when collection starts"}</span>
         </button>
         <div className="pf-form-row">
-          <label className="pf-field-label">Seconds<input inputMode="decimal" type="number" onWheel={keepValueOnScroll} step="0.1" min="0.1" required value={seconds} onChange={event => setSeconds(event.target.value)} /></label>
-          <label className="pf-field-label">Collected (mL)<input inputMode="numeric" type="number" onWheel={keepValueOnScroll} step="1" min="0" required value={ml} onChange={event => setMl(event.target.value)} /></label>
+          <NumberField label="Seconds" name="the collection time" example="30" inputMode="decimal" step="0.1" min="0.1" required value={seconds} onValue={setSeconds} />
+          <NumberField label="Collected (mL)" name="the collected water" example="600" inputMode="numeric" step="1" min="0" required value={ml} onValue={setMl} />
         </div>
         <div className="pf-rate" aria-live="polite">
           <span>Leak rate</span>
@@ -432,6 +430,48 @@ function MeasureWizard({ token, issue, phase, reference, onCancel, onSaved }: {
       <ErrorNote message={error} />
       <button className="pf-button pf-big" disabled={busy || !!startedAt}>{busy ? "Saving…" : "Save measurement"}</button>
     </form>
+  );
+}
+
+/**
+ * A number reading. The tap that enters the field selects its value, so typing replaces a prefilled reading
+ * instead of adding digits to it, and a value that cannot be saved is explained under the field.
+ */
+function NumberField({ label, name, example, value, onValue, ...limits }: {
+  label: string; name: string; example: string; value: string; onValue: (value: string) => void;
+} & Pick<React.ComponentProps<"input">, "inputMode" | "step" | "min" | "max" | "required">) {
+  const problemId = useId();
+  const entering = useRef(false);
+  const [problem, setProblem] = useState<{ value: string; text: string } | null>(null);
+  // A problem belongs to the value it was found in, so typing (or the timer) clears it.
+  const shown = problem?.value === value ? problem.text : null;
+  const check = (input: HTMLInputElement) => {
+    const text = numberProblem(input, name, example);
+    setProblem(text ? { value, text } : null);
+  };
+  return (
+    <div className="pf-number">
+      <label className="pf-field-label">{label}
+        <input {...limits} type="number" value={value} aria-invalid={!!shown} aria-describedby={shown ? problemId : undefined}
+          onFocus={() => { entering.current = true; }}
+          onClick={event => { if (entering.current) event.currentTarget.select(); entering.current = false; }}
+          onChange={event => { entering.current = false; onValue(event.target.value); }}
+          onBlur={event => { entering.current = false; if (!event.currentTarget.validity.valueMissing) check(event.currentTarget); }}
+          onInvalid={event => {
+            const input = event.currentTarget;
+            event.preventDefault();
+            check(input);
+            if (input.form?.querySelector("input:invalid") !== input) return;
+            // Centred, because the field app's bottom tab bar would cover a field that is only just in view.
+            input.focus({ preventScroll: true });
+            input.select();
+            input.scrollIntoView({ block: "center" });
+          }}
+          // Scrolling over a focused number field would change the reading; leaving the field lets the page scroll instead.
+          onWheel={event => event.currentTarget.blur()} />
+      </label>
+      {shown && <p id={problemId} className="pf-number-problem" role="alert">{shown}</p>}
+    </div>
   );
 }
 

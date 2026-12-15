@@ -263,7 +263,8 @@ export function verifyIssue(ctx: Ctx, user: UserRow, issueId: string, note = "",
       return { outcome: "needs_further_repair" as const, increaseLpm: increase, issue: getIssue(ctx, user.workspace_id, issue.id) };
     }
     const impact = projectImpact({ before: before.rate_lpm, after: after.rate_lpm, minutes: zone.minutes_per_cycle, cycles: zone.cycles_per_day });
-    const message = `Verified under comparable conditions: ${before.rate_lpm.toFixed(2)} → ${after.rate_lpm.toFixed(2)} L/min. Residual leakage ${after.rate_lpm.toFixed(2)} L/min remains.`;
+    const message = `Verified under comparable conditions: ${before.rate_lpm.toFixed(2)} → ${after.rate_lpm.toFixed(2)} L/min. ${after.rate_lpm > 0
+      ? `Residual leakage ${after.rate_lpm.toFixed(2)} L/min remains.` : "No leak was measured after the repair."}`;
     setStatus(ctx, issue, "Verified", note.trim() ? `${message} ${note.trim()}` : message, user.id, now, { verificationNote: message });
     ctx.db.prepare(`INSERT OR IGNORE INTO impact_ledger (id, workspace_id, issue_id, zone_id, before_measurement_id, after_measurement_id, before_lpm, after_lpm,
       minutes_per_cycle, cycles_per_day, daily_l, monthly_l, annual_l, reduction_pct, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)

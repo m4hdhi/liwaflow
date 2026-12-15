@@ -52,6 +52,7 @@ describe("issue lifecycle", () => {
     const outcome = verifyIssue(ctx, worker, issueId);
     expect(outcome.outcome).toBe("verified");
     expect(outcome.issue.status).toBe("Verified");
+    expect(outcome.issue.verificationNote).toContain("Residual leakage 0.10 L/min remains.");
     expect(ledgerCount()).toBe(2);
     expect(() => verifyIssue(ctx, worker, issueId)).toThrow();
     expect(ledgerCount()).toBe(2);
@@ -59,6 +60,18 @@ describe("issue lifecycle", () => {
     const report = environmentReport(ctx, workspaceById(ctx, wsId));
     expect(report.totals.count).toBe(2);
     expect(report.totals.dailyL).toBeCloseTo(66 + 132, 5); // seeded example + this repair (60 min × 2 cycles)
+  });
+
+  it("reports remaining leakage only when the follow-up measured some", () => {
+    const manager = userById(ctx, managerId), worker = userById(ctx, workerId);
+    const issueId = createIssueFromAlert(ctx, manager, leakAlert(), {});
+    addMeasurement(ctx, worker, issueId, { phase: "before", collectedMl: 600, seconds: 30, ...conditions });
+    transitionIssue(ctx, worker, issueId, "In repair");
+    transitionIssue(ctx, worker, issueId, "Awaiting verification", "Replaced joint");
+    addMeasurement(ctx, worker, issueId, { phase: "after", collectedMl: 0, seconds: 30, ...conditions });
+    const note = verifyIssue(ctx, worker, issueId).issue.verificationNote;
+    expect(note).toContain("No leak was measured after the repair.");
+    expect(note).not.toContain("Residual");
   });
 
   it("requires a before measurement before a leak repair can await verification", () => {
