@@ -3,6 +3,7 @@
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 const links = [
   ["Why LiwaFlow", "#why-liwaflow"], ["Technology", "#technology"], ["Intelligence", "#intelligence"],
@@ -31,7 +32,8 @@ export function Navigation() {
           }
         }}>
         {links.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
-        <a className="nav-cta" href="#platform" onClick={() => setOpen(false)}>Explore Platform <ArrowUpRight size={16} /></a>
+        <a href="#platform" onClick={() => setOpen(false)}>Platform</a>
+        <Link className="nav-cta" href="/app/" onClick={() => setOpen(false)}>Open the live platform <ArrowUpRight size={16} /></Link>
       </nav>
     </header>
   );

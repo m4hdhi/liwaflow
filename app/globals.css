@@ -550,3 +550,7 @@ footer { background: #112f2f; color: white; padding-block: 45px; }
 .phone .phone-conversation li { padding: 6px 8px; border: 0; border-radius: 6px; background: #dce9df; }
 .phone .phone-conversation li:first-child { justify-self: end; background: #eef0e6; }
 .phone-conversation p { margin-top: 2px; }
+
+/* Link from the scripted Copilot preview to the live platform */
+.copilot-live { margin-top: 9px; padding: 0 4px 2px; }
+.copilot-live .inline-link { color: var(--aqua); }

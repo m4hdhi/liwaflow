@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Box, Brain, ChartNoAxesCombined, ClipboardCheck,
   Droplets, Gauge, Map, MapPin, Plug, Radio, ScanLine, Sparkles, Wrench,
@@ -43,7 +44,8 @@ export default function Home() {
           <li><Box aria-hidden="true" size={15} />Digital Twin</li>
         </ul>
         <div className="actions">
-          <a className="button primary" href="#platform">Explore the Platform <ArrowUpRight size={19} /></a>
+          <Link className="button primary" href="/app/">Open the live platform <ArrowUpRight size={19} /></Link>
+          <a className="button secondary" href="#platform">Explore the Platform <ArrowDown size={17} /></a>
           <a className="button secondary" href="#intelligence">Try the Intelligence Lab <ArrowDown size={17} /></a>
         </div>
         <a className="hero-ecosystem" href="#ecosystem">Part of Liwa Systems <ArrowRight size={15} /></a>

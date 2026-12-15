@@ -84,6 +84,8 @@ jobs:
         working-directory: source
         env:
           NEXT_TELEMETRY_DISABLED: '1'
+          # Base URL of the LiwaFlow API (server/). Set it as a repository variable.
+          NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
         run: |
           npm ci
           npm run lint

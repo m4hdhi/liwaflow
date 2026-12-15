@@ -2,6 +2,7 @@ import {
   AudioLines, Box, Brain, Cpu, Eye, Languages, MessageSquare, Network,
   Radio, ScanSearch, Sparkles,
 } from "lucide-react";
+import Link from "next/link";
 import { zoneHistory } from "../lib/farm";
 import { leakScenario } from "../lib/intelligence";
 
@@ -38,6 +39,7 @@ export function AIVision() {
             <p>Priority asset: {zone.asset}. A previous pressure drop prompted an inspection. Measure leakage at the fitting to confirm the cause.</p>
           </li>
         </ol>
+        <p className="copilot-live"><Link className="inline-link" href="/app/">Ask the working Copilot in the live demo</Link>. It answers from each sandbox&apos;s data and labels whether Claude or the rule-based fallback answered.</p>
       </div>
     </article>
     <details className="technical-note ai-technologies">
