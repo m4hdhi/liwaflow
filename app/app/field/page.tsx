@@ -12,6 +12,9 @@ import {
 } from "../../../lib/api";
 import { ErrorNote, FeedbackButton, LiveDot, SimBadge, StatusBadge, useDebouncedReload, useHydrated, useLiveEvents, useNow, useResource, useSession } from "../../../components/platform/kit";
 
+/** A focused number field changes value on mouse-wheel scroll; blurring first keeps the entered reading and lets the page scroll. */
+const keepValueOnScroll = (event: React.WheelEvent<HTMLInputElement>) => event.currentTarget.blur();
+
 export default function FieldPage() {
   return <Suspense fallback={<main className="pf-loading">Loading…</main>}><FieldGate /></Suspense>;
 }
@@ -390,7 +393,7 @@ function MeasureWizard({ token, issue, phase, reference, onCancel, onSaved }: {
         {reference && <p className="fine">Before was measured with pump {reference.pumpState}, valve {reference.valveState}{reference.pressureBar != null ? ` at ${reference.pressureBar} bar` : ""}. Match these for a comparable result.</p>}
         <Segmented label="Pump" value={pumpState} options={["running", "off", "unknown"]} onChange={setPump} />
         <Segmented label="Valve" value={valveState} options={["open", "partly open", "closed", "unknown"]} onChange={setValve} />
-        <label className="pf-field-label">Line pressure (bar)<input inputMode="decimal" type="number" step="0.01" min="0" max="20" value={pressure} onChange={event => setPressure(event.target.value)} /></label>
+        <label className="pf-field-label">Line pressure (bar)<input inputMode="decimal" type="number" onWheel={keepValueOnScroll} step="0.01" min="0" max="20" value={pressure} onChange={event => setPressure(event.target.value)} /></label>
         <p className="fine">{pressure !== ""
           ? "Savings are verified only when the before and after pressures match within the farm tolerance."
           : phase === "before"
@@ -409,8 +412,8 @@ function MeasureWizard({ token, issue, phase, reference, onCancel, onSaved }: {
           <span>{startedAt ? "Tap to stop" : seconds ? "Tap to restart" : "Tap when collection starts"}</span>
         </button>
         <div className="pf-form-row">
-          <label className="pf-field-label">Seconds<input inputMode="decimal" type="number" step="0.1" min="0.1" required value={seconds} onChange={event => setSeconds(event.target.value)} /></label>
-          <label className="pf-field-label">Collected (mL)<input inputMode="numeric" type="number" step="1" min="0" required value={ml} onChange={event => setMl(event.target.value)} /></label>
+          <label className="pf-field-label">Seconds<input inputMode="decimal" type="number" onWheel={keepValueOnScroll} step="0.1" min="0.1" required value={seconds} onChange={event => setSeconds(event.target.value)} /></label>
+          <label className="pf-field-label">Collected (mL)<input inputMode="numeric" type="number" onWheel={keepValueOnScroll} step="1" min="0" required value={ml} onChange={event => setMl(event.target.value)} /></label>
         </div>
         <div className="pf-rate" aria-live="polite">
           <span>Leak rate</span>

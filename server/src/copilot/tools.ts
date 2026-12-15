@@ -81,12 +81,13 @@ export function runTool(tools: ToolContext, name: ToolName, rawInput: unknown): 
       if (input.zone && !zoneId) return { error: `Zone ${input.zone} does not exist.` };
       const now = Date.now();
       const number = ((ctx.db.prepare("SELECT MAX(number) FROM tasks WHERE workspace_id = ?").pluck().get(workspace.id) as number | null) ?? 0) + 1;
-      const assignee = ctx.db.prepare("SELECT id FROM users WHERE workspace_id = ? AND role = 'worker' ORDER BY created_at LIMIT 1").pluck().get(workspace.id) as string | undefined;
+      const worker = ctx.db.prepare("SELECT id, name FROM users WHERE workspace_id = ? AND role = 'worker' ORDER BY created_at LIMIT 1").get(workspace.id) as { id: string; name: string } | undefined;
       ctx.db.prepare(`INSERT INTO tasks (id, workspace_id, number, zone_id, title, instructions, assignee_id, status, created_by, created_at, updated_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, 'open', ?, ?, ?)`).run(id("tsk"), workspace.id, number, zoneId ?? null, input.title, input.instructions, assignee ?? null, user.id, now, now);
+        VALUES (?, ?, ?, ?, ?, ?, ?, 'open', ?, ?, ?)`).run(id("tsk"), workspace.id, number, zoneId ?? null, input.title, input.instructions, worker?.id ?? null, user.id, now, now);
       logActivity(ctx, workspace.id, "task.created", `Task #${number} created via Copilot: ${input.title}.`, user.id, now);
       ctx.bus.publish(workspace.id, "issues.changed", {});
-      return { status: "created", taskNumber: number };
+      // Saying who has the task stops the model from telling the manager to assign it again.
+      return { status: "created", taskNumber: number, assignedTo: worker?.name ?? null };
     }
   }
 }

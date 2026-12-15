@@ -152,7 +152,9 @@ button.pf-kpi:hover { border-color: #8db8a8; }
 .pf-grid-2 > .pf-card + .pf-card { margin-top: 0; }
 .pf-grid-wide-left { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; }
 .pf-attention { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-.pf-attention li { display: flex; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid #edf1ed; }
+.pf-attention li { padding-bottom: 10px; border-bottom: 1px solid #edf1ed; }
+.pf-attention-item { display: flex; gap: 10px; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.pf-attention-item:hover strong, .pf-attention-item:focus-visible strong { text-decoration: underline; }
 .pf-attention p { font-size: .86rem; color: var(--muted); }
 .pf-copilot-cta { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 12px; padding: 11px 13px; border: 1px dashed #8cc4b0; border-radius: 9px; background: #f1faf5; color: #145a4a; font-weight: 800; font-size: .86rem; }
 .pf-copilot-cta:hover { background: #e2f4ea; }
@@ -226,7 +228,10 @@ button.pf-kpi:hover { border-color: #8db8a8; }
 .pf-alert { display: grid; gap: 10px; padding: 16px 18px; border: 1px solid var(--line); border-left: 5px solid #e1b44c; border-radius: 12px; background: #fff; }
 .pf-alert-high { border-left-color: #c4473a; }
 .pf-alert header, .pf-alert footer { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
-.pf-alert footer { align-items: center; padding-top: 8px; border-top: 1px solid #eef2ee; }
+.pf-alert { scroll-margin-top: 72px; }
+.pf-alert-focus { box-shadow: 0 0 0 3px #9de7cf; }
+/* Reset the marketing site's dark page footer, which would otherwise style this alert footer too. */
+.pf-alert footer { align-items: center; padding: 8px 0 0; border-top: 1px solid #eef2ee; background: none; color: inherit; }
 .pf-alert-tags { display: flex; gap: 6px; align-items: center; }
 .pf-evidence, .pf-table { width: 100%; border-collapse: collapse; font-size: .84rem; }
 .pf-evidence th, .pf-evidence td, .pf-table th, .pf-table td { padding: 7px 8px; border-bottom: 1px solid #edf1ed; text-align: left; vertical-align: top; }
@@ -291,14 +296,14 @@ button.pf-kpi:hover { border-color: #8db8a8; }
 .pf-copilot-log { overflow-y: auto; padding: 14px 16px; display: grid; gap: 12px; align-content: start; }
 .pf-copilot-empty p { color: var(--muted); font-size: .88rem; margin-bottom: 10px; }
 .pf-chips { display: grid; gap: 6px; }
-.pf-chips button { padding: 9px 11px; border: 1px solid #cfe0d4; border-radius: 9px; background: #f6fbf7; text-align: left; font-size: .82rem; font-weight: 700; color: var(--ink); }
+.pf-chips button { padding: 9px 11px; border: 1px solid #cfe0d4; border-radius: 9px; background: #f6fbf7; text-align: start; font-size: .82rem; font-weight: 700; color: var(--ink); }
 .pf-chips button:hover { border-color: #4aa98f; }
 .pf-turn { display: grid; gap: 4px; max-width: 100%; }
 .pf-turn-user { justify-self: end; max-width: 88%; padding: 9px 12px; border-radius: 12px 12px 3px 12px; background: var(--deep); color: #fff; font-size: .88rem; }
 .pf-turn-assistant .pf-turn-text { padding: 10px 12px; border-radius: 12px 12px 12px 3px; background: #f1f6f2; font-size: .88rem; line-height: 1.5; overflow-wrap: anywhere; }
 .pf-turn-text :where(p, ul, ol) { margin: 0; }
 .pf-turn-text > * + * { margin-top: 8px; }
-.pf-turn-text ul, .pf-turn-text ol { display: grid; gap: 3px; padding-left: 1.25rem; }
+.pf-turn-text ul, .pf-turn-text ol { display: grid; gap: 3px; padding-inline-start: 1.25rem; }
 .pf-turn-text ul { list-style: disc; }
 .pf-turn-text ol { list-style: decimal; }
 .pf-turn-text strong, .pf-turn-text .pf-md-heading { font-weight: 800; color: var(--ink); }

@@ -12,7 +12,7 @@ import {
   ago, api, API_URL, ApiError, fmt, issueStatuses, signOut, switchDemoRole,
   type Alert, type Device, type EnvironmentReport, type Issue, type IssueDetail, type Overview, type Session, type Task, type WaterBudget, type Zone,
 } from "../../../lib/api";
-import { CopilotPanel } from "../../../components/platform/copilot";
+import { CopilotPanel, type CopilotRequest } from "../../../components/platform/copilot";
 import {
   ErrorNote, FeedbackButton, LiveDot, Modal, SeverityBadge, SimBadge, StatusBadge,
   useDebouncedReload, useHydrated, useLiveEvents, useNow, useResource, useSession,
@@ -64,6 +64,8 @@ function Portal({ session }: { session: Session }) {
   const now = useNow();
   const [view, setView] = useState<View>("overview");
   const [copilotOpen, setCopilotOpen] = useState(false);
+  const [copilotRequest, setCopilotRequest] = useState<CopilotRequest | null>(null);
+  const [focusAlert, setFocusAlert] = useState<string | null>(null);
   const [issueId, setIssueId] = useState<string | null>(null);
 
   const overview = useResource<Overview>(token, "/api/overview");
@@ -92,6 +94,21 @@ function Portal({ session }: { session: Session }) {
   const openAlerts = alerts.data?.alerts ?? [];
   const visibleViews = views.filter(item => item.id !== "simulation" || simulated);
 
+  function show(next: View) {
+    setFocusAlert(null);
+    setView(next);
+  }
+
+  function openAlert(id: string) {
+    setFocusAlert(id);
+    setView("alerts");
+  }
+
+  function askCopilot(text: string) {
+    setCopilotOpen(true);
+    setCopilotRequest({ id: Date.now(), text });
+  }
+
   async function openFieldApp() {
     if (!session.demoTokens) return router.push("/app/field/");
     await switchDemoRole(session, "worker");
@@ -109,7 +126,7 @@ function Portal({ session }: { session: Session }) {
         <SimBadge simulated={simulated} />
         <LiveDot state={live} />
         <div className="pf-top-actions">
-          <button type="button" className={copilotOpen ? "pf-button" : "pf-ghost pf-ghost-light"} onClick={() => setCopilotOpen(!copilotOpen)} aria-pressed={copilotOpen}>
+          <button type="button" className={copilotOpen ? "pf-button" : "pf-ghost pf-ghost-light"} onClick={() => { setCopilotRequest(null); setCopilotOpen(!copilotOpen); }} aria-pressed={copilotOpen}>
             <Sparkles size={16} /> <span className="pf-label">Copilot</span>
           </button>
           <ShareToPhone session={session} />
@@ -124,7 +141,7 @@ function Portal({ session }: { session: Session }) {
           const Icon = item.icon;
           const count = item.id === "alerts" ? openAlerts.length : item.id === "issues" ? overview.data?.issues.open : undefined;
           return (
-            <button key={item.id} type="button" aria-current={view === item.id ? "page" : undefined} onClick={() => setView(item.id)}>
+            <button key={item.id} type="button" aria-current={view === item.id ? "page" : undefined} onClick={() => show(item.id)}>
               <Icon size={17} /> <span>{item.label}</span>{!!count && <em>{count}</em>}
             </button>
           );
@@ -133,14 +150,14 @@ function Portal({ session }: { session: Session }) {
       </nav>
 
       <main className="pf-main" id="main">
-        {view === "overview" && <OverviewView data={overview.data} alerts={openAlerts} zones={zones.data?.zones ?? []} now={now} go={setView} openCopilot={() => setCopilotOpen(true)} simulated={simulated} />}
+        {view === "overview" && <OverviewView data={overview.data} alerts={openAlerts} zones={zones.data?.zones ?? []} now={now} go={show} openAlert={openAlert} openCopilot={() => askCopilot("What should I check first today?")} simulated={simulated} />}
         {view === "twin" && (
           <section>
             <ViewHead eyebrow="Digital Farm Twin" title="Every zone, live" text="Select a layer to see the farm through water, soil, infrastructure, maintenance history or data quality. Select a zone for trends and assets." />
             {zones.data ? <FarmTwin zones={zones.data.zones} simulated={simulated} now={now} /> : <Skeleton />}
           </section>
         )}
-        {view === "alerts" && <AlertsView token={token} alerts={openAlerts} error={alerts.error} onChanged={() => reload("alerts", "issues", "tasks", "overview")} openIssue={setIssueId} now={now} />}
+        {view === "alerts" && <AlertsView token={token} alerts={openAlerts} error={alerts.error} onChanged={() => reload("alerts", "issues", "tasks", "overview")} openIssue={setIssueId} now={now} focusId={focusAlert} />}
         {view === "issues" && <IssuesView issues={issues.data?.issues ?? []} openIssue={setIssueId} />}
         {view === "tasks" && <TasksView token={token} tasks={tasks.data?.tasks ?? []} zones={zones.data?.zones ?? []} onChanged={() => reload("tasks")} openIssue={setIssueId} />}
         {view === "impact" && <ImpactView report={report.data} budget={budget.data} />}
@@ -148,7 +165,7 @@ function Portal({ session }: { session: Session }) {
         {view === "simulation" && simulated && <SimulationView token={token} zones={zones.data?.zones ?? []} />}
       </main>
 
-      {copilotOpen && <aside className="pf-copilot-drawer"><CopilotPanel token={token} simulated={simulated} onClose={() => setCopilotOpen(false)} /></aside>}
+      {copilotOpen && <aside className="pf-copilot-drawer"><CopilotPanel token={token} simulated={simulated} onClose={() => { setCopilotOpen(false); setCopilotRequest(null); }} focusZone={openAlerts[0]?.zone} request={copilotRequest} /></aside>}
       <Modal open={!!issueId} onClose={() => setIssueId(null)} title="Issue record" wide>
         {issueId && <IssueRecord token={token} issueId={issueId} />}
       </Modal>
@@ -173,8 +190,8 @@ const Skeleton = () => <div className="pf-skeleton" aria-busy="true" aria-label=
 
 // ---- Overview -----------------------------------------------------------------------------------
 
-function OverviewView({ data, alerts, zones, now, go, openCopilot, simulated }: {
-  data: Overview | null; alerts: Alert[]; zones: Zone[]; now: number; go: (view: View) => void; openCopilot: () => void; simulated: boolean;
+function OverviewView({ data, alerts, zones, now, go, openAlert, openCopilot, simulated }: {
+  data: Overview | null; alerts: Alert[]; zones: Zone[]; now: number; go: (view: View) => void; openAlert: (id: string) => void; openCopilot: () => void; simulated: boolean;
 }) {
   if (!data) return <Skeleton />;
   const kpis = [
@@ -205,8 +222,10 @@ function OverviewView({ data, alerts, zones, now, go, openCopilot, simulated }: 
             <ul className="pf-attention">
               {alerts.slice(0, 4).map(alert => (
                 <li key={alert.id}>
-                  <AlertTriangle size={16} className={`pf-sev-icon-${alert.severity}`} />
-                  <div><strong>Zone {alert.zone}: {alert.title}</strong><p>{alert.summary}</p><span className="fine">{alert.status} · opened {ago(alert.openedAt, now)}</span></div>
+                  <button type="button" className="pf-attention-item" onClick={() => openAlert(alert.id)}>
+                    <AlertTriangle size={16} className={`pf-sev-icon-${alert.severity}`} />
+                    <div><strong>Zone {alert.zone}: {alert.title}</strong><p>{alert.summary}</p><span className="fine">{alert.status} · opened {ago(alert.openedAt, now)}</span></div>
+                  </button>
                 </li>
               ))}
             </ul>
@@ -249,9 +268,14 @@ function OverviewView({ data, alerts, zones, now, go, openCopilot, simulated }: 
 
 // ---- Alerts -------------------------------------------------------------------------------------
 
-function AlertsView({ token, alerts, error, onChanged, openIssue, now }: { token: string; alerts: Alert[]; error: string | null; onChanged: () => void; openIssue: (id: string) => void; now: number }) {
+function AlertsView({ token, alerts, error, onChanged, openIssue, now, focusId }: {
+  token: string; alerts: Alert[]; error: string | null; onChanged: () => void; openIssue: (id: string) => void; now: number; focusId?: string | null;
+}) {
   const [busy, setBusy] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
+  useEffect(() => {
+    if (focusId) document.getElementById(`alert-${focusId}`)?.scrollIntoView({ block: "start" });
+  }, [focusId]);
   async function act(alert: Alert, action: "acknowledge" | "issue") {
     setBusy(alert.id + action);
     setActionError(null);
@@ -270,7 +294,7 @@ function AlertsView({ token, alerts, error, onChanged, openIssue, now }: { token
       {!alerts.length && <div className="pf-card"><p>No active alerts. When readings move outside tolerance, an alert appears here within seconds.</p></div>}
       <div className="pf-alerts">
         {alerts.map(alert => (
-          <article key={alert.id} className={`pf-alert pf-alert-${alert.severity}`}>
+          <article key={alert.id} id={`alert-${alert.id}`} className={`pf-alert pf-alert-${alert.severity}${alert.id === focusId ? " pf-alert-focus" : ""}`}>
             <header>
               <div>
                 <p className="eyebrow">Zone {alert.zone} · {alert.crop}{alert.asset ? ` · ${alert.asset.name}` : ""}</p>

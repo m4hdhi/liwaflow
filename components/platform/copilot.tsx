@@ -7,18 +7,44 @@ import { parseCopilotText, type Inline } from "../../lib/copilot-format";
 
 type Turn = { role: "user" | "assistant"; content: string; mode?: "claude" | "rules"; tools?: string[]; note?: string };
 
-const starters = ["What should I check first today?", "Why is Zone C flagged?", "How much leakage have verified repairs avoided?", "Show planned vs observed water this week"];
+/** A question another part of the portal asks on the user's behalf; a new id asks it again. */
+export type CopilotRequest = { id: number; text: string };
 
-export function CopilotPanel({ token, simulated, onClose }: { token: string; simulated: boolean; onClose?: () => void }) {
+/** Starter questions. The second one follows the farm's current top alert, so it never asks about a resolved one. */
+function startersFor(focusZone?: string) {
+  return [
+    "What should I check first today?",
+    focusZone ? `Why is Zone ${focusZone} flagged?` : "Are all zones within tolerance?",
+    "How much leakage have verified repairs avoided?",
+    "Show planned vs observed water this week",
+  ];
+}
+
+export function CopilotPanel({ token, simulated, onClose, focusZone, request }: {
+  token: string; simulated: boolean; onClose?: () => void; focusZone?: string; request?: CopilotRequest | null;
+}) {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const log = useRef<HTMLDivElement>(null);
   const abort = useRef<AbortController | null>(null);
+  const askLatest = useRef<(question: string) => Promise<void>>(async () => {});
+  const answered = useRef<number | null>(null);
+  const starters = useMemo(() => startersFor(focusZone), [focusZone]);
 
   useEffect(() => { log.current?.scrollTo({ top: log.current.scrollHeight }); }, [turns]);
   useEffect(() => () => abort.current?.abort(), []);
+  useEffect(() => { askLatest.current = ask; });
+  // Asked on the next tick so a mount that React immediately re-runs (as Strict Mode does) cannot cancel it.
+  useEffect(() => {
+    if (!request || answered.current === request.id) return;
+    const timer = setTimeout(() => {
+      answered.current = request.id;
+      void askLatest.current(request.text);
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [request]);
 
   async function ask(question: string) {
     const text = question.trim();
@@ -70,7 +96,7 @@ export function CopilotPanel({ token, simulated, onClose }: { token: string; sim
             {turn.role === "assistant" && !!turn.tools?.length && <p className="pf-turn-tools">{[...new Set(turn.tools)].join(" · ")}</p>}
             {turn.note && <p className="pf-turn-note">{turn.note}</p>}
             <div className="pf-turn-text">{turn.content
-              ? (turn.role === "assistant" ? <CopilotText text={turn.content} /> : turn.content)
+              ? (turn.role === "assistant" ? <CopilotText text={turn.content} /> : <p dir="auto">{turn.content}</p>)
               : (busy && index === turns.length - 1 ? <LoaderCircle className="pf-spin" size={16} aria-label="Thinking" /> : null)}</div>
             {turn.mode && (
               <p className="pf-turn-mode">
@@ -83,7 +109,7 @@ export function CopilotPanel({ token, simulated, onClose }: { token: string; sim
       </div>
       <form className="pf-copilot-form" onSubmit={event => { event.preventDefault(); void ask(input); }}>
         <label className="sr-only" htmlFor="copilot-input">Ask the Copilot</label>
-        <input id="copilot-input" value={input} onChange={event => setInput(event.target.value)} placeholder="Ask about this farm…" maxLength={1000} autoComplete="off" />
+        <input id="copilot-input" value={input} onChange={event => setInput(event.target.value)} placeholder="Ask about this farm…" maxLength={1000} autoComplete="off" dir="auto" />
         <button className="pf-button" disabled={busy || !input.trim()} aria-label="Send"><Send size={16} /></button>
       </form>
     </section>
@@ -97,15 +123,18 @@ function Inlines({ parts }: { parts: Inline[] }) {
         : <Fragment key={index}>{part.text}</Fragment>);
 }
 
-/** Renders the Copilot's light Markdown (bold, lists, headings) as elements, never as HTML. */
+/**
+ * Renders the Copilot's light Markdown (bold, lists, headings) as elements, never as HTML.
+ * Each block sets its own direction from its text, so Arabic answers read right to left.
+ */
 function CopilotText({ text }: { text: string }) {
   const blocks = useMemo(() => parseCopilotText(text), [text]);
   return blocks.map((block, index) => {
-    if (block.type === "heading") return <p key={index} className="pf-md-heading"><Inlines parts={block.content} /></p>;
+    if (block.type === "heading") return <p key={index} className="pf-md-heading" dir="auto"><Inlines parts={block.content} /></p>;
     if (block.type === "list") {
       const items = block.items.map((item, itemIndex) => <li key={itemIndex}><Inlines parts={item} /></li>);
-      return block.ordered ? <ol key={index} start={block.start}>{items}</ol> : <ul key={index}>{items}</ul>;
+      return block.ordered ? <ol key={index} start={block.start} dir="auto">{items}</ol> : <ul key={index} dir="auto">{items}</ul>;
     }
-    return <p key={index}>{block.lines.map((line, lineIndex) => <Fragment key={lineIndex}>{lineIndex > 0 && <br />}<Inlines parts={line} /></Fragment>)}</p>;
+    return <p key={index} dir="auto">{block.lines.map((line, lineIndex) => <Fragment key={lineIndex}>{lineIndex > 0 && <br />}<Inlines parts={line} /></Fragment>)}</p>;
   });
 }
