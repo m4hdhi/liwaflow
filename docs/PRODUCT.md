@@ -22,16 +22,20 @@ Both are intended to support the same farm network. Farmers may use existing rev
 ### Public Website (Phase 1)
 Explain the problem, differentiated workflow, equipment, conceptual farm map, worker experience, environmental calculation and Liwa Roots relationship. Provide working interactive educational previews, not a fake operational dashboard. See the phase brief for section-level requirements.
 
-### Farmer Portal (future phase)
+### Farmer Portal (implemented on `feat/backend`, `/app/portal/`)
+Implemented: overview KPIs; a Digital Farm Twin of the eight zones with the Overview, Issues, Water, Soil, Infrastructure, History and Data quality layers and live sparklines; zone details with freshness, source and baselines; alerts with evidence that convert into an issue and a field task; the issue lifecycle board; tasks; the impact ledger and environmental report; the water budget; device registration; demo simulation controls; the AI Copilot; and a QR code to open the field app on a phone. The original design brief follows.
+
 Map-first desktop workspace, responsive. Initial navigation proposal: Overview, My Farm, Water Management, Sustainability (subject to review). Central Digital Farm Twin is a conceptual digital representation of plantation zones, crops, irrigation lines, valves, tanks, pumps, sensors and issues, rather than a validated physical simulation. Layers: overview, issues, water, soil, infrastructure; show history via selected zone details. Display current readings, last updated time, data source, baseline where appropriate, issue type, severity, assigned task and measurement history. Avoid equating “no reported issues” with proven health; represent missing/stale data. Preserve history even after repair. Surface recurring issues as rule-based observations rather than guaranteed predictions.
 
-### Field Assistant (future phase)
+### Field Assistant (implemented on `feat/backend`, `/app/field/`)
+Implemented: My Tasks, task detail, a measurement wizard (pump and valve state, pressure, stopwatch, mL → live L/min, optional photo), start repair, mark repaired, follow-up measurement, verification with the projected-savings result, Report Issue (zone, asset, type, note, photo) and History. State is shared live with the portal. QR asset labels, multilingual support, offline sync and voice notes are not implemented. The original design brief follows.
+
 Mobile-first: My Tasks, Report Issue, History. Select zone or asset; photo optional; issue description/type; measurements; start repair; record completion; repeat measurement; verify. QR asset labels, multilingual support (Arabic, Urdu, Hindi as candidates), offline sync and voice notes may follow. Field reports and manager state should share a data model later. Design for outdoor use and minimal typing.
 
-## Future information model
-Farm, Zone, Crop, Asset, Sensor, TelemetryReading, Issue, Task, Measurement, MaintenanceEvent, ImpactEstimate. Keep stable IDs and source/provenance. Farm Digital Passport is a future shared view of assets, infrastructure, maintenance and environmental indicators, not a separate Phase 1 app. Do not implement a backend schema prematurely.
+## Information model
+Implemented in `server/migrations/001_init.sql`: workspaces (demo or live), users, sessions, farms, zones (crop, schedule, baselines), assets, devices, telemetry (source: simulated, device or manual), alerts (with evidence), issues and issue history, tasks, measurements, impact ledger (one row per verified issue), activity events and feedback. IDs are stable and every reading records its source. Farm Digital Passport remains a future shared view of assets, infrastructure, maintenance and environmental indicators.
 
-Issue lifecycle (future): Reported -> Investigating -> In repair -> Awaiting verification -> Verified or Needs further repair. Incomparable measurements remain provisional. Verification tolerance must be configurable and justified; a demo tolerance is not an industry standard. A worsening rate must be visible as increased loss.
+Issue lifecycle (implemented): Reported -> Investigating -> In repair -> Awaiting verification -> Verified or Needs further repair. Incomparable measurements remain provisional. Verification tolerance must be configurable and justified; a demo tolerance is not an industry standard. A worsening rate must be visible as increased loss.
 
 ## Illustrative demonstration dataset
 One fictional demo plantation, eight zones. The default illustrative irrigation schedule is two 60-minute cycles per day, not a recommended watering schedule. Use consistent zone IDs and labels across previews; these values are not agronomic targets.
@@ -75,3 +79,5 @@ Liwa Systems is the umbrella for LiwaFlow and Liwa Roots. The proposed regional 
 LiwaFlow’s AI vision combines the digital farm twin, connected environmental readings, farm records and field work. The public Intelligence Lab explains simulated anomalies using rules, observed values and zone baselines. A suggestion starts an inspection. A field observation or measurement establishes what happened.
 
 The AI Copilot concept illustrates how a future assistant could retrieve authorized farm records, explain unusual readings, review water consumption, prioritize maintenance and summarize environmental results. The public conversation is scripted against the same Zone C fixture as the Intelligence Lab. Conversational generation, multilingual support and voice input are planned.
+
+On `feat/backend` the platform includes a working Copilot. It answers from the signed-in workspace through read-only tools, and it can create a task for a manager only after explicit confirmation. It uses Claude when an API key is configured and a deterministic rule-based answer otherwise, and labels which mode answered. It follows the same honesty rules: anomalies are possible causes, missing data is unknown, simulated telemetry is labelled, and savings are projections. Multilingual support and voice input remain planned.

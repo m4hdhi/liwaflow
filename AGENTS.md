@@ -6,7 +6,7 @@ LiwaFlow is a Farm Water Intelligence & Sustainability Platform for agricultural
 Before a substantial task, read `docs/PRODUCT.md`, `docs/DESIGN.md`, `docs/ROADMAP.md` and relevant phase instructions in `docs/tasks/`. Consult `docs/TECHNOLOGY.md` for proposed equipment and integration boundaries. The user's latest explicit instruction takes precedence over these planning documents. Record significant approved changes in the relevant docs. Do not silently extend the requested phase.
 
 ## Current phase
-Phase 1: Public Website and project foundation. Build the public-facing site and interactive conceptual previews only. Do not build the full Farmer Portal, Field Assistant, authentication, backend, AI or live ThingsBoard integration until explicitly requested. No placeholder routes or dead CTAs.
+Phases 2–5 are implemented as a working platform: the LiwaFlow API in `server/` (Hono, SQLite, demo sandboxes, telemetry simulator, rule-based detection, issue lifecycle, impact ledger, device ingest, Copilot) and the Farmer Portal and Field Assistant under `app/app/`. See README and `docs/API.md`. Keep the public site's previews intact. Do not add physical irrigation control, real payments or new external services without approval. No placeholder routes or dead CTAs.
 
 ## Engineering
 - Inspect the repository and preserve existing approved work. Do not overwrite unrelated files or reset Git history.
