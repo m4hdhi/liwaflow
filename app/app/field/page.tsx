@@ -211,7 +211,7 @@ function TaskDetail({ token, task, onBack, onChanged }: { token: string; task: T
         </div>
       )}
 
-      {result && <VerifyOutcome result={result} />}
+      {result && <VerifyOutcome result={result} beforeHasPressure={before?.pressureBar != null} />}
 
       <div className="pf-card">
         <h2 className="pf-field-subtitle">Next step</h2>
@@ -294,7 +294,7 @@ function NextStep({ issue, isLeak, hasBefore, hasAfter, busy, note, setNote, mea
   }
 }
 
-function VerifyOutcome({ result }: { result: VerifyResult }) {
+function VerifyOutcome({ result, beforeHasPressure }: { result: VerifyResult; beforeHasPressure: boolean }) {
   if (result.outcome === "verified") {
     const impact = result.impact;
     return (
@@ -318,7 +318,9 @@ function VerifyOutcome({ result }: { result: VerifyResult }) {
         <p className="eyebrow">Not comparable yet</p>
         <p>The conditions differ, so no savings were counted:</p>
         <ul className="pf-plain">{result.reasons.map(reason => <li key={reason}>{reason}</li>)}</ul>
-        <p className="fine">Re-measure after under the same conditions as before.</p>
+        <p className="fine">{beforeHasPressure
+          ? "Re-measure after under the same conditions as before."
+          : "The before measurement has no line pressure and cannot be repeated after the repair, so this repair stays provisional and adds no savings. Record pressure on both measurements for the next leak."}</p>
       </div>
     );
   }
@@ -388,7 +390,14 @@ function MeasureWizard({ token, issue, phase, reference, onCancel, onSaved }: {
         {reference && <p className="fine">Before was measured with pump {reference.pumpState}, valve {reference.valveState}{reference.pressureBar != null ? ` at ${reference.pressureBar} bar` : ""}. Match these for a comparable result.</p>}
         <Segmented label="Pump" value={pumpState} options={["running", "off", "unknown"]} onChange={setPump} />
         <Segmented label="Valve" value={valveState} options={["open", "partly open", "closed", "unknown"]} onChange={setValve} />
-        <label className="pf-field-label">Line pressure (bar, optional)<input inputMode="decimal" type="number" step="0.01" min="0" max="20" value={pressure} onChange={event => setPressure(event.target.value)} /></label>
+        <label className="pf-field-label">Line pressure (bar)<input inputMode="decimal" type="number" step="0.01" min="0" max="20" value={pressure} onChange={event => setPressure(event.target.value)} /></label>
+        <p className="fine">{pressure !== ""
+          ? "Savings are verified only when the before and after pressures match within the farm tolerance."
+          : phase === "before"
+            ? "Read it from the line gauge. Without it the repair can be recorded but its savings cannot be verified."
+            : reference?.pressureBar != null
+              ? `Enter the pressure now; the before measurement was at ${reference.pressureBar} bar.`
+              : "The before measurement has no pressure, so this repair will stay provisional."}</p>
       </fieldset>
 
       <fieldset className="pf-step">
