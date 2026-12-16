@@ -1,8 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, Box, Brain, ChartNoAxesCombined, ClipboardCheck,
-  Droplets, Gauge, Map, MapPin, Plug, Radio, ScanLine, Sparkles, Wrench,
+  ArrowRight, ArrowUpRight, ChartNoAxesCombined, ClipboardCheck, Gauge, Map, Radio, ScanLine, Wrench,
 } from "lucide-react";
 import { Calculator } from "../components/calculator";
 import { EquipmentArt } from "../components/equipment-art";
@@ -11,6 +9,8 @@ import { FarmTwin } from "../components/farm-twin";
 import { FieldPreview } from "../components/field-preview";
 import { ReadingNavigation } from "../components/reading-navigation";
 import { Brand, Navigation } from "../components/navigation";
+import { EquipmentStage } from "../components/equipment-stage";
+import { WaterStory } from "../components/water-story";
 import {
   AdaptiveBaselines, Advantage, EcosystemFlow, FieldWorkflow, ImpactPassport,
   IntelligenceVision, MaintenancePassport, PilotRoadmap, RegionalVision, repairSteps, WaterAndSoil, WaterVision,
@@ -30,157 +30,114 @@ export default function Home() {
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
     <div className="hero" id="home">
-      <Image className="hero-image" src="/images/oasis.webp" alt="" fill preload sizes="100vw" />
-      <div className="hero-shade" />
       <Navigation />
-      <div className="hero-content wrap">
-        <p className="hero-kicker"><span /> AI-POWERED SUSTAINABLE AGRICULTURE</p>
-        <h1>Protect every drop.<br /><em>Empower every farm.</em></h1>
-        <p className="hero-copy">LiwaFlow is a farm management platform designed to combine AI, connected sensors and field operations to protect water and build more resilient farms.</p>
-        <ul className="hero-technologies" aria-label="Core technologies">
-          <li><Sparkles aria-hidden="true" size={15} />Artificial Intelligence</li>
-          <li><Brain aria-hidden="true" size={15} />Machine Learning</li>
-          <li><Radio aria-hidden="true" size={15} />IoT</li>
-          <li><Box aria-hidden="true" size={15} />Digital Twin</li>
-        </ul>
-        <div className="actions">
-          <Link className="button primary" href="/app/">Open the live platform <ArrowUpRight size={19} /></Link>
-          <a className="button secondary" href="#platform">Explore the Platform <ArrowDown size={17} /></a>
-          <a className="button secondary" href="#intelligence">Try the Intelligence Lab <ArrowDown size={17} /></a>
-        </div>
-        <a className="hero-ecosystem" href="#ecosystem">Part of Liwa Systems <ArrowRight size={15} /></a>
-      </div>
-      <div className="hero-foot wrap"><span><MapPin size={15} /> Liwa, Al Dhafra · UAE</span><span>Illustrative landscape</span></div>
+      <WaterStory />
     </div>
     <ReadingNavigation />
     <main id="main" className="reading-page">
-      <section className="section wrap split challenge" id="solutions">
-        <div className="section-copy">
-          <p className="eyebrow">The water challenge</p>
-          <h2>Growing agriculture.<br />Limited resources.</h2>
-          <p>Leaks and uneven irrigation waste scarce groundwater and leave parts of a field dry. Salts in irrigation water can build up and damage the soil.</p>
-          <p>When readings and field notes live in different places, it’s harder to spot a leak and decide which repair comes first.</p>
+      <section className="photo-band" id="solutions" aria-labelledby="solutions-title">
+        <Image src="/images/irrigation.webp" alt="Illustration of water leaking from a pipe fitting in a date palm grove" fill sizes="100vw" />
+        <div className="wrap photo-copy">
+          <h2 id="solutions-title">One small leak drains the groundwater every day.</h2>
+          <p>It’s hard to see, and hard to tell if the repair worked.</p>
         </div>
-        <figure className="image-panel challenge-image">
-          <Image src="/images/irrigation.webp" alt="Illustration of water leaking from a pipe fitting in a date palm grove" fill sizes="(max-width: 760px) 100vw, 50vw" />
-          <figcaption>Illustrative field scene</figcaption>
-        </figure>
+        <span className="photo-note">Illustration</span>
       </section>
-      <WaterVision />
-      <section className="section wrap" id="technology">
+      <section className="section wrap" id="equipment" aria-labelledby="equipment-title">
         <div className="section-heading">
-          <p className="eyebrow">Our solution</p>
-          <h2>One platform. Healthier farms.</h2>
-          <p className="lede">LiwaFlow connects farm equipment, analytics and field teams to identify irrigation problems, reduce water losses and verify improvements.</p>
+          <h2 id="equipment-title">Small sensors. Clear answers.</h2>
+          <p className="lede">Drag a model to turn it.</p>
         </div>
-        <FarmDiagram />
-        <ul className="solution-capabilities">
-          <li><Plug size={20} />Connect existing infrastructure</li>
-          <li><Gauge size={20} />Understand farm conditions</li>
-          <li><Droplets size={20} />Improve environmental performance</li>
-        </ul>
-        <details className="technical-note chapter-details" id="connected-equipment"><summary>Compatible Equipment</summary>
-          <div className="equipment-list">
-            {equipment.map(item => <article key={item.model}>
-              <EquipmentArt kind={item.key} /><div><p className="eyebrow">{item.purpose}</p><h3>{item.model}</h3><p>{item.description}</p>
-                <a className="inline-link" href={item.url}>Manufacturer documentation <ArrowUpRight size={14} /></a>
-              </div>
-            </article>)}
-          </div>
-          <div className="connection">
-            <Radio size={26} />
-            <div><p className="eyebrow">Proposed data path</p>
-              <p className="connection-path">Equipment <ArrowRight /> Connectivity <ArrowRight /> Telemetry platform <ArrowRight /> LiwaFlow <ArrowRight /> Farm teams</p>
-              <details className="technical-note"><summary>Technical Architecture</summary><p className="fine"><a className="inline-link" href={sources.thingsboard}>ThingsBoard’s Smart Irrigation reference <ArrowUpRight size={14} /></a> informs the proposed telemetry layer. A compatible LoRaWAN gateway, such as the <a className="inline-link" href="https://www.milesight.com/iot/product/lorawan-gateway/ug65">Milesight UG65</a>, can relay device data from a sheltered installation. Check the meter and device variant, power and connectivity for each farm.</p></details>
-            </div>
-          </div>
-        </details>
+        <EquipmentStage />
+        <p className="fine stage-note">Illustrative 3D models. This MVP uses simulated readings, and no equipment is connected yet.</p>
       </section>
-      <Advantage />
-      <section className="workflow-band" id="workflow" aria-label="How it works">
-        <div className="section wrap">
-          <p className="eyebrow">How it works</p>
-          <h2>From a reading to a verified repair.</h2>
-          <p className="lede">Follow one illustrative leak in Zone C.</p>
-          <ol className="workflow leak-workflow">
-            {leakWorkflow.map(([Icon, text], index) => <li key={text}><Icon aria-hidden="true" size={22} /><h3>{repairSteps[index]}</h3><p>{text}</p></li>)}
-          </ol>
-        </div>
-      </section>
-      <section id="platform" aria-labelledby="platform-title">
-        <header className="section wrap platform-heading">
-          <p className="eyebrow">Product previews</p>
-          <h2 id="platform-title">Explore the platform.</h2>
-          <nav aria-label="Platform previews">
-            <a href="#farm-twin">Farmer Portal</a><a href="#intelligence">Intelligence</a><a href="#field-assistant">Field Assistant</a><a href="#farm-history">Farm history &amp; sustainability</a>
-          </nav>
-        </header>
-        <section className="section wrap" id="farm-twin">
+      <div id="platform">
+        <section className="section wrap" id="farm-twin" aria-labelledby="farm-twin-title">
           <div className="section-heading">
-            <p className="eyebrow">Farmer Portal preview</p>
-            <h2>Understand your farm.</h2>
-            <p className="lede">Choose a zone or map layer to see its simulated readings and suggested inspection.</p>
+            <h2 id="farm-twin-title">Tap a zone. See what’s wrong.</h2>
           </div>
           <FarmTwin />
-          <details className="technical-note chapter-details"><summary>Adaptive baselines</summary><AdaptiveBaselines /></details>
         </section>
-        <IntelligenceVision />
-        <section className="field-band" id="field-assistant">
+        <section className="field-band" id="field-assistant" aria-labelledby="field-title">
           <div className="section wrap field-layout">
             <div className="section-copy">
-              <p className="eyebrow">Field Assistant preview</p>
-              <h2>Bring the field team into the loop.</h2>
-              <p>Record what you find, attach evidence and return for a follow-up reading.</p>
-              <details className="technical-note"><summary>Field tools</summary><p>A report can start with a measuring cup and timer. The Field Assistant concept covers QR scanning, multilingual offline reporting and controls designed for outdoor use.</p></details>
+              <h2 id="field-title">The repair, on a phone.</h2>
+              <p>Measure, repair, measure again.</p>
             </div>
             <figure className="image-panel field-image">
               <Image src="/images/technician.webp" alt="Illustration of a farm technician inspecting tubing beneath date palms" fill sizes="(max-width: 760px) 100vw, 35vw" />
-              <figcaption>Illustrative field scene</figcaption>
+              <figcaption>Illustration</figcaption>
             </figure>
             <FieldPreview />
-            <details className="technical-note field-workflow-note"><summary>From suggested inspection to verified result</summary><FieldWorkflow /></details>
           </div>
         </section>
-        <div className="wrap farm-history" id="farm-history">
-          <h2>Farm History and Sustainability</h2>
-          <a className="inline-link" href="#impact">Environmental reporting preview <ArrowUpRight size={14} /></a>
-          <MaintenancePassport />
-          <WaterAndSoil />
-        </div>
-      </section>
-      <section className="section wrap" id="impact">
+      </div>
+      <section className="section wrap" id="impact" aria-labelledby="impact-title">
         <div className="section-heading">
-          <p className="eyebrow">Environmental impact</p>
-          <h2>Small repairs.<br />Meaningful impact.</h2>
-          <p className="lede">At joint J-04, the illustrative leak drops from 1.2 to 0.1 L/min after the repair. Use the calculator to estimate the difference over time.</p>
+          <h2 id="impact-title">Small repair. Big saving.</h2>
+          <p className="lede">Change the numbers and see the projected saving.</p>
         </div>
         <Calculator />
-        <details className="technical-note chapter-details"><summary>Environmental Impact Passport</summary><ImpactPassport /></details>
       </section>
-      <section className="ecosystem-band" id="ecosystem">
-        <div className="section wrap">
-          <p className="eyebrow">Liwa Systems ecosystem</p>
-          <h2>Two platforms.<br />One sustainable future.</h2>
-          <p className="lede">Farm owners can reinvest existing Liwa Roots income and use LiwaFlow to verify the results.</p>
-          <EcosystemFlow />
-          <a className="ecosystem-link" href="https://tatweer.pagik.eu">Explore Liwa Roots <ArrowUpRight size={16} /></a>
-          <details className="technical-note chapter-details ecosystem-future"><summary>Regional Farm Intelligence</summary><RegionalVision /></details>
+      <section className="photo-band" id="ecosystem" aria-labelledby="ecosystem-title">
+        <Image src="/images/oasis.webp" alt="Illustration of date palm groves between desert dunes" fill sizes="100vw" />
+        <div className="wrap photo-copy">
+          <h2 id="ecosystem-title">LiwaFlow cares for the water. Liwa Roots brings the visitors.</h2>
+          <p>Two apps designed for the same farms.</p>
+          <a className="button primary" href="https://tatweer.pagik.eu">Open Liwa Roots <ArrowUpRight size={18} /></a>
         </div>
+        <span className="photo-note">Illustration</span>
       </section>
-      <PilotRoadmap />
-      <section className="section wrap" id="experience" aria-label="Experience LiwaFlow">
-        <p className="eyebrow">Experience LiwaFlow</p>
-        <h2>From the map to the field.</h2>
-        <div className="preview-links">
-          <a href="#farm-twin"><span><strong>Farmer Portal preview</strong><small>Monitor your farm. Manage resources. Track improvements.</small></span><ArrowUpRight /></a>
-          <a href="#field-assistant"><span><strong>Field Assistant walkthrough</strong><small>Find problems. Report issues. Verify repairs.</small></span><ArrowUpRight /></a>
+      <section className="section wrap" id="details" aria-labelledby="details-title">
+        <h2 id="details-title">More details</h2>
+        <div className="more-list">
+          <details><summary>How it works, step by step</summary>
+            <div className="more-body more-dark" id="workflow">
+              <ol className="workflow leak-workflow">
+                {leakWorkflow.map(([Icon, text], index) => <li key={text}><Icon aria-hidden="true" size={22} /><h3>{repairSteps[index]}</h3><p>{text}</p></li>)}
+              </ol>
+            </div>
+          </details>
+          <details><summary>Water targets and research</summary><WaterVision /></details>
+          <details><summary>How the equipment connects</summary>
+            <div className="more-body" id="technology">
+              <FarmDiagram />
+              <div className="equipment-list">
+                {equipment.map(item => <article key={item.model}>
+                  <EquipmentArt kind={item.key} /><div><p className="eyebrow">{item.purpose}</p><h3>{item.model}</h3><p>{item.description}</p>
+                    <a className="inline-link" href={item.url}>Manufacturer documentation <ArrowUpRight size={14} /></a>
+                  </div>
+                </article>)}
+              </div>
+              <div className="connection">
+                <Radio size={26} />
+                <div><p className="eyebrow">Proposed data path</p>
+                  <p className="connection-path">Equipment <ArrowRight /> Connectivity <ArrowRight /> Telemetry platform <ArrowRight /> LiwaFlow <ArrowRight /> Farm teams</p>
+                  <details className="technical-note"><summary>Technical Architecture</summary><p className="fine"><a className="inline-link" href={sources.thingsboard}>ThingsBoard’s Smart Irrigation reference <ArrowUpRight size={14} /></a> informs the proposed telemetry layer. A compatible LoRaWAN gateway, such as the <a className="inline-link" href="https://www.milesight.com/iot/product/lorawan-gateway/ug65">Milesight UG65</a>, can relay device data from a sheltered installation. Check the meter and device variant, power and connectivity for each farm.</p></details>
+                </div>
+              </div>
+            </div>
+          </details>
+          <details><summary>What makes LiwaFlow different</summary><Advantage /></details>
+          <details><summary>Intelligence Lab: try the leak detection</summary>
+            <IntelligenceVision />
+            <div className="more-body"><h3>Adaptive baselines</h3><AdaptiveBaselines /></div>
+          </details>
+          <details><summary>Repair history, water and soil</summary>
+            <div className="more-body" id="farm-history"><FieldWorkflow /><MaintenancePassport /><WaterAndSoil /><ImpactPassport /></div>
+          </details>
+          <details><summary>From prototype to real farms</summary>
+            <PilotRoadmap />
+            <div className="more-body more-dark"><EcosystemFlow /></div>
+            <div className="more-body"><RegionalVision /></div>
+          </details>
         </div>
       </section>
     </main>
     <footer>
       <div className="wrap footer-grid">
         <div><Brand /><p>Farm Water Intelligence &amp; Sustainability Platform<br />Liwa · Al Dhafra · UAE</p></div>
-        <nav aria-label="Footer"><a href="#solutions">Solutions</a><a href="#technology">Technology</a><a href="#impact">Impact</a><a href="#ecosystem">Liwa Roots ecosystem</a></nav>
+        <nav aria-label="Footer"><a href="#equipment">Equipment</a><a href="#farm-twin">Farm map</a><a href="#impact">Savings</a><a href="#details">More details</a></nav>
         <div><strong>Tatweer Hackathon Edition 2</strong><p>Track 1 · Environment</p><a href={sources.ead}>Environment Agency – Abu Dhabi <ArrowUpRight size={14} /></a></div>
       </div>
     </footer>

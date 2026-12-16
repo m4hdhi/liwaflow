@@ -52,3 +52,11 @@ Accessed 14 December 2026. Publication dates below identify the reference; the p
 The historical EAD assessment cited on the homepage is the 2024 report edition. Its groundwater time series includes observations through 2023. The new wave, network and soil illustrations and charts are project-created conceptual figures. The requested LiwaFlow and Liwa Roots `.ae` vanity addresses were unavailable on the access date. The [Liwa Roots website](https://tatweer.pagik.eu) returned HTTP 200 and the Liwa Roots page title on 14 December 2026.
 
 The maintenance passport image at `public/images/maintenance-joint.webp` was generated with OpenAI ImageGen for Phase 1.1. It depicts a representative irrigation fitting and has no verified field location.
+
+## 3D scenes on the home page
+
+| Asset | Source | Scope or usage |
+|---|---|---|
+| 3D farm and leak repair | `lib/three/water-farm.ts`, `lib/three/farm-kit.ts` | Original low-poly geometry built in code for LiwaFlow. It shows a fictional farm with simulated values. No external model files are used. |
+| 3D equipment models | `lib/three/equipment.ts` | Original illustrations of equipment categories. They are not manufacturer models, and no equipment is connected to the MVP. Each links to a candidate product listed above. |
+| Three.js 0.187 | `three` | Bundled dependency under the MIT licence. |

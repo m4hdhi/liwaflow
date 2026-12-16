@@ -6,8 +6,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 const links = [
-  ["Why LiwaFlow", "#why-liwaflow"], ["Technology", "#technology"], ["Intelligence", "#intelligence"],
-  ["Impact", "#impact"], ["Ecosystem", "#ecosystem"],
+  ["Equipment", "#equipment"], ["Farm map", "#farm-twin"], ["Field app", "#field-assistant"],
+  ["Savings", "#impact"], ["More details", "#details"],
 ];
 
 export function Brand() {
@@ -32,8 +32,7 @@ export function Navigation() {
           }
         }}>
         {links.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
-        <a href="#platform" onClick={() => setOpen(false)}>Platform</a>
-        <Link className="nav-cta" href="/app/" onClick={() => setOpen(false)}>Open the live platform <ArrowUpRight size={16} /></Link>
+        <Link className="nav-cta" href="/app/" onClick={() => setOpen(false)}>Live demo <ArrowUpRight size={16} /></Link>
       </nav>
     </header>
   );

@@ -6,14 +6,12 @@ import { useEffect, useRef, useState } from "react";
 const chapters = [
   ["home", "Home"],
   ["solutions", "The problem"],
-  ["water-vision", "Research & evidence"],
-  ["technology", "Our solution"],
-  ["why-liwaflow", "Why LiwaFlow"],
-  ["workflow", "How it works"],
-  ["platform", "Explore the platform"],
-  ["impact", "Environmental impact"],
-  ["ecosystem", "Liwa Systems ecosystem"],
-  ["pilot-roadmap", "Pilot roadmap"],
+  ["equipment", "Equipment in 3D"],
+  ["farm-twin", "Farm map"],
+  ["field-assistant", "Field app"],
+  ["impact", "Savings"],
+  ["ecosystem", "Liwa Roots"],
+  ["details", "More details"],
 ] as const;
 
 export function ReadingNavigation() {
@@ -92,7 +90,7 @@ export function ReadingNavigation() {
     };
   }, [open]);
 
-  return <nav ref={navigation} className="reading-navigation" aria-label="Page contents">
+  return <nav ref={navigation} className="reading-navigation" data-chapter={position.active} aria-label="Page contents">
     <button ref={trigger} type="button" className="reading-trigger" aria-expanded={open}
       aria-controls="reading-contents" aria-label={`Page contents, ${position.progress}% through the page`}
       onClick={() => setOpen(!open)}>
