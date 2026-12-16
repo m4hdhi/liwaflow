@@ -6,6 +6,8 @@ Farm Water Intelligence & Sustainability Platform for Liwa, Al Dhafra, Abu Dhabi
 
 Tatweer Hackathon Edition 2 | Track 1: Environment
 
+[**Open the live demo**](https://liwa-system.pagik.eu/app/) and choose **Farm manager**. No sign-up is needed. · [Project website](https://liwa-system.pagik.eu/) · [How it was tested](#tested-by-real-people)
+
 ## The idea
 Farm workers can find a leaking irrigation joint without knowing how much water is being lost, which repair to prioritize, or whether the repair was successful. LiwaFlow proposes a practical workflow combining manual field observations, compatible agricultural equipment, zone-level monitoring, maintenance history and transparent estimates of water savings.
 
@@ -26,7 +28,23 @@ The **live platform** makes the workflow work end to end:
 - **Field Assistant** (`/app/field/`, mobile-first): tasks, a leak-measurement wizard with stopwatch and live L/min, repair, follow-up measurement, verification with projected savings, issue reporting with photo, and history. Open it on a phone from the portal's QR code.
 - **API** (`server/`): Hono + SQLite. It provides demo sandboxes and real accounts, a telemetry simulator, device ingest (ESP32 sketch in `hardware/`), rule-based detection with evidence, the issue lifecycle, measurement verification, an impact ledger that counts each repair once, and server-sent events. See [docs/API.md](docs/API.md).
 
-Honesty rules hold throughout. Demo telemetry is **simulated** and labelled as such. Alerts are possible causes, not diagnoses. Savings are projections from verified before/after measurements under comparable conditions, residual leakage remains, and nothing has been field-validated yet.
+Honesty rules hold throughout. Demo telemetry is **simulated** and labelled as such. Alerts are possible causes, not diagnoses. Savings are projections from verified before/after measurements under comparable conditions, any leakage left after a repair is shown, and nothing has been field-validated yet.
+
+## Tested by real people
+Two friends of the team tested LiwaFlow in December 2026, in separate demo sessions on a desktop. Each completed all 6 tasks: review the dashboard, investigate an alert, ask the Copilot, create a repair task, record the repair and check the impact ledger.
+
+| | Tester 1 | Tester 2 |
+|---|---|---|
+| Tasks completed | 6 of 6 | 6 of 6 |
+| Before the repair | 600 mL in 30 s (1.2 L/min) | 1,500 mL in 60 s (1.5 L/min) |
+| After the repair | 0 mL in 30 s (0 L/min) | 300 mL in 60 s (0.3 L/min) |
+| Projected avoided leakage | 144 L/day | 144 L/day |
+
+The testers entered demo measurements, so these figures show that the workflow and calculation work. They are not water saved on a farm. The projection assumes two 60-minute irrigation cycles a day.
+
+**What we changed:** tester 2 edited the prefilled pressure, got 1.414 instead of 1.4 and could not save. Tapping the field now selects the whole value, and the error appears next to it. The result page also says when no leak was measured after a repair.
+
+**Not tested yet:** a full run on a real phone, and any use on a working farm.
 
 ## Run locally
 
@@ -62,7 +80,7 @@ The site uses Next.js App Router, TypeScript, Tailwind CSS and Lucide. Page comp
 
 `npm run build` exports the site to `out/`; the build reads `NEXT_PUBLIC_API_URL` (set it as a repository variable for the deploy workflow). The API runs on AWS (EC2, Docker Compose, Caddy with automatic HTTPS) at `https://flow-api.13-61-38-98.sslip.io`, next to the Liwa Roots API; [`deployment/aws/`](deployment/aws/README.md) holds the setup, deploy, backup and teardown scripts. Preview the export with `python3 -m http.server 4173 --bind 127.0.0.1 --directory out`.
 
-The Liwa Systems publication repository, `icymust/liwaflow`, pulls the approved source from `m4hdhi/liwaflow` and publishes it through GitHub Pages at [liwa-system.pagik.eu](https://liwa-system.pagik.eu/). See the [deployment runbook](docs/DEPLOYMENT.md) for first-time setup, DNS and rollback.
+A push to `main` in this repository runs the checks, builds the site and publishes it through GitHub Pages at [liwa-system.pagik.eu](https://liwa-system.pagik.eu/) (see [`deploy.yml`](.github/workflows/deploy.yml)). The [deployment runbook](docs/DEPLOYMENT.md) describes an earlier setup with a separate publication repository.
 
 Photography-style imagery is generated and labelled as illustrative. The site uses locally bundled Geist. See the sources register for provenance and official references. The ecosystem section links to the [Liwa Roots website](https://tatweer.pagik.eu).
 
