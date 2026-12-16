@@ -62,7 +62,7 @@ function Entry() {
   return (
     <main className="pf-entry">
       <header className="pf-entry-top wrap">
-        <Link className="pf-brand" href="/"><Image src="/icon.svg" alt="" width={32} height={32} />Liwa<span>Flow</span></Link>
+        <Link className="pf-brand" href="/"><Image src="/liwaflow-mark.svg" alt="" width={27} height={36} />Liwa<span>Flow</span></Link>
         <Link className="pf-link-light" href="/"><ArrowLeft size={15} /> Back to overview</Link>
       </header>
       <section className="pf-entry-hero wrap">

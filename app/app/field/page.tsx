@@ -75,7 +75,7 @@ function FieldApp({ session }: { session: Session }) {
   return (
     <div className="pf-field">
       <header className="pf-field-top">
-        <div className="pf-field-brand"><Image src="/icon.svg" alt="" width={26} height={26} /><span>Field Assistant</span></div>
+        <div className="pf-field-brand"><Image src="/liwaflow-mark.svg" alt="" width={22} height={30} /><span>Field Assistant</span></div>
         <LiveDot state={live} />
       </header>
       <div className="pf-field-sub">

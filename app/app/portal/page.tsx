@@ -118,7 +118,7 @@ function Portal({ session }: { session: Session }) {
   return (
     <div className={copilotOpen ? "pf-shell pf-shell-copilot" : "pf-shell"}>
       <header className="pf-top">
-        <Link className="pf-brand" href="/app/"><Image src="/icon.svg" alt="" width={30} height={30} />Liwa<span>Flow</span></Link>
+        <Link className="pf-brand" href="/app/"><Image src="/liwaflow-mark.svg" alt="" width={25} height={34} />Liwa<span>Flow</span></Link>
         <div className="pf-top-farm">
           <strong>{session.workspace.farm.name}</strong>
           <span>{session.workspace.farm.location}</span>

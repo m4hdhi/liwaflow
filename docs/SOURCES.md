@@ -29,8 +29,8 @@ Generated or original diagrams should be identified as conceptual where appropri
 | Soil moisture, temperature and EC | [Seeed Studio SenseCAP S2105](https://www.seeedstudio.com/SenseCAP-S2105-LoRaWAN-Soil-Temperature-Moisture-and-EC-Sensor-p-5358.html) | Candidate soil sensor |
 | Compatible equipment inputs | [Milesight UC300](https://www.milesight.com/iot/product/iot-controller/uc300) | Candidate device controller |
 | Smart Irrigation template | [ThingsBoard IoT Hub](https://thingsboard.io/iot-hub/solution-templates/smart-irrigation/) | Reference for proposed telemetry. Plans and licences need review before integration. |
-| Oasis, pipe fitting and technician | `public/images/{oasis,irrigation,technician}.webp` | Generated with OpenAI ImageGen for LiwaFlow. The scenes are UAE-inspired and have no verified geographic provenance. |
-| Brand mark, farm diagram and equipment illustrations | `app/icon.svg` and `components/` | Original project SVGs. Equipment illustrations represent categories. |
+| Oasis and technician | `public/images/{oasis,technician}.webp` | Generated with OpenAI ImageGen for LiwaFlow. The scenes are UAE-inspired and have no verified geographic provenance. |
+| Farm diagram and equipment illustrations | `components/` | Original project SVGs. Equipment illustrations represent categories. |
 | Geist Variable | `@fontsource-variable/geist` | Locally bundled, SIL Open Font License 1.1. Used as a packaging alternative to Manrope or Inter. |
 | Lucide icons | `lucide-react` | Bundled dependency under the ISC licence. |
 
@@ -60,3 +60,14 @@ The maintenance passport image at `public/images/maintenance-joint.webp` was gen
 | 3D farm and leak repair | `lib/three/water-farm.ts`, `lib/three/farm-kit.ts` | Original low-poly geometry built in code for LiwaFlow. It shows a fictional farm with simulated values. No external model files are used. |
 | 3D equipment models | `lib/three/equipment.ts` | Original illustrations of equipment categories. They are not manufacturer models, and no equipment is connected to the MVP. Each links to a candidate product listed above. |
 | Three.js 0.187 | `three` | Bundled dependency under the MIT licence. |
+
+## Logo, banner and film
+
+Added 16 December 2026. The team generated the picture, logo and film with AI tools, from prompts written for this project. They show a fictional farm and no real person, place or repair.
+
+| Asset | Source | Scope or usage |
+|---|---|---|
+| `public/liwaflow-mark.svg`, `app/icon.svg` | AI-generated logo, traced to vector curves for this project | A date palm frond that becomes a water line, inside a drop. The first file is the version for dark backgrounds. |
+| `public/images/leak-at-dawn.webp` | AI-generated picture, cropped to 16:9 | Still picture of the film. The glowing pipes are artistic. |
+| `public/video/leak-repair.mp4` | AI-generated film made from the same picture, 8 seconds, no sound | Plays once on the home page, labelled "AI-generated film". It illustrates a repair and is no evidence of a real one. |
+| `public/images/share.jpg` | The same picture with the logo and headline | Preview picture for shared links. |

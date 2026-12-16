@@ -11,7 +11,7 @@ const links = [
 ];
 
 export function Brand() {
-  return <a className="brand" href="#home"><Image src="/icon.svg" alt="" width={37} height={37} />Liwa<span>Flow</span></a>;
+  return <a className="brand" href="#home"><Image src="/liwaflow-mark.svg" alt="" width={31} height={42} />Liwa<span>Flow</span></a>;
 }
 
 export function Navigation() {

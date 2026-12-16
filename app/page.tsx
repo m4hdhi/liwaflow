@@ -7,6 +7,7 @@ import { EquipmentArt } from "../components/equipment-art";
 import { FarmDiagram } from "../components/farm-diagram";
 import { FarmTwin } from "../components/farm-twin";
 import { FieldPreview } from "../components/field-preview";
+import { FilmBand } from "../components/film-band";
 import { ReadingNavigation } from "../components/reading-navigation";
 import { Brand, Navigation } from "../components/navigation";
 import { EquipmentStage } from "../components/equipment-stage";
@@ -35,14 +36,11 @@ export default function Home() {
     </div>
     <ReadingNavigation />
     <main id="main" className="reading-page">
-      <section className="photo-band" id="solutions" aria-labelledby="solutions-title">
-        <Image src="/images/irrigation.webp" alt="Illustration of water leaking from a pipe fitting in a date palm grove" fill sizes="100vw" />
-        <div className="wrap photo-copy">
-          <h2 id="solutions-title">One small leak drains the groundwater every day.</h2>
-          <p>It’s hard to see, and hard to tell if the repair worked.</p>
-        </div>
-        <span className="photo-note">Illustration</span>
-      </section>
+      <FilmBand id="solutions" titleId="solutions-title" film="/video/leak-repair.mp4" poster="/images/leak-at-dawn.webp"
+        label="Film: water sprays from a leaking pipe joint on a date farm at dawn. Gloved hands tighten the joint and the spray stops.">
+        <h2 id="solutions-title">One small leak drains the groundwater every day.</h2>
+        <p>It’s hard to see, and hard to tell if the repair worked.</p>
+      </FilmBand>
       <section className="section wrap" id="equipment" aria-labelledby="equipment-title">
         <div className="section-heading">
           <h2 id="equipment-title">Small sensors. Clear answers.</h2>
