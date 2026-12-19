@@ -94,7 +94,7 @@ function FieldApp({ session }: { session: Session }) {
           <FieldHistory issues={issues.data?.issues ?? []} />
         ) : (
           <>
-            <TaskList tasks={tasks.data?.tasks ?? null} error={tasks.error} open={id => go(`?task=${id}`)} />
+            <TaskList tasks={tasks.data?.tasks ?? null} error={tasks.error} open={id => go(`?task=${id}`)} report={() => go("?tab=report")} />
             {zones.data && <EquipmentStatus session={session} zones={zones.data.zones} />}
           </>
         )}
@@ -115,7 +115,7 @@ function FieldApp({ session }: { session: Session }) {
 
 // ---- Tasks --------------------------------------------------------------------------------------
 
-function TaskList({ tasks, error, open }: { tasks: Task[] | null; error: string | null; open: (id: string) => void }) {
+function TaskList({ tasks, error, open, report }: { tasks: Task[] | null; error: string | null; open: (id: string) => void; report: () => void }) {
   if (error) return <ErrorNote message={error} />;
   if (!tasks) return <div className="pf-skeleton" />;
   const active = tasks.filter(task => task.status !== "done" && task.status !== "cancelled");
@@ -125,7 +125,10 @@ function TaskList({ tasks, error, open }: { tasks: Task[] | null; error: string 
       <h1 className="pf-field-title">My tasks</h1>
       {!active.length && <div className="pf-card pf-empty-art">
         <Image src="/images/3d/worker.webp" alt="" width={720} height={600} sizes="150px" />
-        <p>No open tasks. New tasks appear here as soon as the manager creates them.</p>
+        <div className="pf-empty-text">
+          <p>No open tasks. New tasks appear here as soon as the manager creates them.</p>
+          <button type="button" className="pf-button" onClick={report}><PlusCircle size={16} /> Report a leak to start a repair</button>
+        </div>
       </div>}
       <ul className="pf-task-list">
         {active.map(task => (
@@ -482,11 +485,11 @@ function NumberField({ label, name, example, value, onValue, ...limits }: {
   );
 }
 
-function Segmented({ label, value, options, onChange }: { label: string; value: string; options: string[]; onChange: (value: string) => void }) {
+function Segmented({ label, value, options, labels, onChange }: { label: string; value: string; options: string[]; labels?: Record<string, string>; onChange: (value: string) => void }) {
   return (
     <div className="pf-segmented" role="radiogroup" aria-label={label}>
       <span>{label}</span>
-      <div>{options.map(option => <button key={option} type="button" role="radio" aria-checked={value === option} onClick={() => onChange(option)}>{option}</button>)}</div>
+      <div>{options.map(option => <button key={option} type="button" role="radio" aria-checked={value === option} onClick={() => onChange(option)}>{labels?.[option] ?? option}</button>)}</div>
     </div>
   );
 }
@@ -566,8 +569,7 @@ function ReportIssue({ token, zones, onCreated }: { token: string; zones: Zone[]
           {assets.map(item => <option key={item.code} value={item.code}>{item.name}</option>)}
         </select>
       </label>
-      <Segmented label="Type" value={type} options={issueTypes.map(item => item.value)} onChange={setType} />
-      <p className="fine">{issueTypes.find(item => item.value === type)?.label}</p>
+      <Segmented label="Type" value={type} options={issueTypes.map(item => item.value)} labels={Object.fromEntries(issueTypes.map(item => [item.value, item.label]))} onChange={setType} />
       <label className="pf-field-label">What do you see?<textarea required rows={3} maxLength={1500} value={description} onChange={event => setDescription(event.target.value)} placeholder="Water pooling under the joint near row 12" /></label>
       <PhotoInput token={token} photoId={photoId} onChange={setPhotoId} />
       <ErrorNote message={error} />

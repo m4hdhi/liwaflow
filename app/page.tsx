@@ -13,6 +13,7 @@ import { ReadingNavigation } from "../components/reading-navigation";
 import { Brand, Navigation } from "../components/navigation";
 import { EquipmentStage } from "../components/equipment-stage";
 import { WaterStory } from "../components/water-story";
+import { KeepOneOpen } from "../components/keep-one-open";
 import {
   AdaptiveBaselines, Advantage, EcosystemFlow, FieldWorkflow, ImpactPassport,
   IntelligenceVision, MaintenancePassport, PilotRoadmap, RegionalVision, repairSteps, WaterAndSoil, WaterVision,
@@ -38,6 +39,7 @@ export default function Home() {
       </div>
     </div>
     <ReadingNavigation />
+    <KeepOneOpen />
     <main id="main" className="reading-page">
       <FilmBand id="solutions" titleId="solutions-title" film="/video/leak-repair.mp4" poster="/images/leak-at-dawn.webp"
         label="Film: water sprays from a leaking pipe joint on a date farm at dawn. Gloved hands tighten the joint and the spray stops.">
@@ -90,15 +92,15 @@ export default function Home() {
       <section className="section wrap" id="details" aria-labelledby="details-title">
         <h2 id="details-title">More details</h2>
         <div className="more-list">
-          <details><summary>How it works, step by step</summary>
+          <details name="more-details" open><summary>How it works, step by step</summary>
             <div className="more-body more-dark" id="workflow">
               <ol className="workflow leak-workflow">
                 {leakWorkflow.map(([Icon, text], index) => <li key={text}><Icon aria-hidden="true" size={22} /><h3>{repairSteps[index]}</h3><p>{text}</p></li>)}
               </ol>
             </div>
           </details>
-          <details><summary>Water targets and research</summary><WaterVision /></details>
-          <details><summary>How the equipment connects</summary>
+          <details name="more-details"><summary>Water targets and research</summary><WaterVision /></details>
+          <details name="more-details"><summary>How the equipment connects</summary>
             <div className="more-body" id="technology">
               <FarmDiagram />
               <div className="equipment-list">
@@ -117,15 +119,15 @@ export default function Home() {
               </div>
             </div>
           </details>
-          <details><summary>What makes LiwaFlow different</summary><Advantage /></details>
-          <details><summary>Intelligence Lab: try the leak detection</summary>
+          <details name="more-details"><summary>What makes LiwaFlow different</summary><Advantage /></details>
+          <details name="more-details"><summary>Intelligence Lab: try the leak detection</summary>
             <IntelligenceVision />
             <div className="more-body"><h3>Adaptive baselines</h3><AdaptiveBaselines /></div>
           </details>
-          <details><summary>Repair history, water and soil</summary>
+          <details name="more-details"><summary>Repair history, water and soil</summary>
             <div className="more-body" id="farm-history"><FieldWorkflow /><MaintenancePassport /><WaterAndSoil /><ImpactPassport /></div>
           </details>
-          <details><summary>From prototype to real farms</summary>
+          <details name="more-details"><summary>From prototype to real farms</summary>
             <PilotRoadmap />
             <div className="more-body more-dark"><EcosystemFlow /></div>
             <div className="more-body"><RegionalVision /></div>

@@ -1,16 +1,20 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, ClipboardCheck, Compass, LayoutDashboard, LoaderCircle, LogIn, UserPlus } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronDown, Compass, LayoutGrid, LoaderCircle, LogIn, ShieldCheck, Smartphone, UserPlus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { tourStartKey } from "../../lib/tour";
 import { api, ApiError, saveSession, signOut, startDemo, type Role, type Session, type User, type Workspace } from "../../lib/api";
 import { ErrorNote, useHydrated, useSession } from "../../components/platform/kit";
+import { EntryScene } from "../../components/platform/entry-scene";
 
 type AuthResult = { token: string; user: User; workspace: Workspace };
 const destination = (role: Role) => (role === "manager" ? "/app/portal/" : "/app/field/");
+const storySteps = ["Watch", "Spot", "Fix", "Prove"];
+/** The part of the story each role plays: the manager spots the leak, the worker fixes it. */
+const roleStep: Record<Role, number> = { manager: 1, worker: 2 };
 
 export default function PlatformEntry() {
   return <Suspense fallback={null}><Entry /></Suspense>;
@@ -25,15 +29,27 @@ function Entry() {
   const [mode, setMode] = useState<"login" | "manager" | "worker">(joinCode ? "worker" : "login");
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [demoError, setDemoError] = useState<string | null>(null);
+  const [step, setStep] = useState(0);
+  const [held, setHeld] = useState(false);
+
+  // The farm story moves on by itself unless the visitor holds it or prefers less motion.
+  useEffect(() => {
+    if (held || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setTimeout(() => setStep((step + 1) % storySteps.length), 5000);
+    return () => clearTimeout(timer);
+  }, [step, held]);
+
+  const preview = (role: Role | null) => { setHeld(role !== null); if (role) setStep(roleStep[role]); };
 
   async function demo(role: Role) {
     setBusy(role);
-    setError(null);
+    setDemoError(null);
     try {
       await startDemo(role);
       router.push(destination(role));
     } catch (caught) {
-      setError(caught instanceof ApiError ? caught.message : "Could not start the demo.");
+      setDemoError(caught instanceof ApiError ? caught.message : "Could not start the demo.");
       setBusy(null);
     }
   }
@@ -70,15 +86,25 @@ function Entry() {
         </div>
       </header>
       <section className="pf-entry-hero wrap">
-        <div className="pf-entry-copy">
-          <p className="pf-kicker">Live platform · Liwa, Al Dhafra</p>
+        <div className="pf-entry-title">
+          <p className="pf-kicker">Live demo · Liwa, Al Dhafra</p>
           <h1>From a possible leak to a <em>verified</em> repair.</h1>
-          <p>Watch zone telemetry stream in, follow an explainable alert into a field task, measure the leak before and after the repair, and see the verified result land in the impact ledger.</p>
-          <ul className="pf-entry-points">
-            <li>Each demo is a private sandbox with 8 fictional zones and <strong>simulated telemetry</strong>.</li>
-            <li>Open the field app on a phone with a QR code and run the repair loop together.</li>
-            <li>Savings are projections from verified measurements, never guesses.</li>
+          <ul className="pf-entry-chips" aria-label="About the demo">
+            <li className="chip-aqua"><LayoutGrid size={16} />8 fictional zones</li>
+            <li className="chip-sun"><ShieldCheck size={16} />Private sandbox, simulated readings</li>
+            <li className="chip-coral"><Smartphone size={16} />Field app on your phone</li>
           </ul>
+        </div>
+        <div className="pf-entry-visual">
+          <EntryScene step={step} />
+          <ol className="pf-scene-steps" aria-label="Story on the farm">
+            {storySteps.map((title, index) => <li key={title}>
+              <button type="button" aria-pressed={step === index} onClick={() => { setHeld(true); setStep(index); }}>
+                <b>{index + 1}</b>{title}
+              </button>
+            </li>)}
+          </ol>
+          <p className="pf-scene-note">3D model of a fictional farm. Values are simulated.</p>
         </div>
         <div className="pf-entry-card">
           {hydrated && session && (
@@ -90,19 +116,26 @@ function Entry() {
               </div>
             </div>
           )}
-          <h2>Try the live demo</h2>
+          <h2>Choose a role</h2>
           <p className="fine">No account needed. Sandboxes expire after 7 days.</p>
-          <div className="pf-demo-buttons">
-            <button type="button" className="pf-demo" onClick={() => demo("manager")} disabled={!!busy}>
-              {busy === "manager" ? <LoaderCircle className="pf-spin" /> : <LayoutDashboard />}
-              <span><strong>Farm manager</strong><small>Portal, Digital Farm Twin, alerts, impact ledger, Copilot</small></span>
+          <div className="pf-roles">
+            <button type="button" className="pf-role role-manager" onClick={() => demo("manager")} disabled={!!busy}
+              onPointerEnter={() => preview("manager")} onPointerLeave={() => preview(null)} onFocus={() => preview("manager")} onBlur={() => preview(null)}>
+              <Image src="/images/3d/farm-map.webp" alt="" width={1440} height={900} sizes="(max-width: 1020px) 45vw, 260px" />
+              <span><strong>Farm manager</strong><small>Farm twin, alerts, Copilot</small></span>
+              <i aria-hidden="true">{busy === "manager" ? <LoaderCircle className="pf-spin" size={18} /> : <ArrowRight size={18} />}</i>
             </button>
-            <button type="button" className="pf-demo" onClick={() => demo("worker")} disabled={!!busy}>
-              {busy === "worker" ? <LoaderCircle className="pf-spin" /> : <ClipboardCheck />}
-              <span><strong>Field worker</strong><small>Mobile tasks, leak measurement, repair verification</small></span>
+            <button type="button" className="pf-role role-worker" onClick={() => demo("worker")} disabled={!!busy}
+              onPointerEnter={() => preview("worker")} onPointerLeave={() => preview(null)} onFocus={() => preview("worker")} onBlur={() => preview(null)}>
+              <Image src="/images/3d/worker.webp" alt="" width={720} height={600} sizes="(max-width: 1020px) 45vw, 260px" />
+              <span><strong>Field worker</strong><small>Tasks, leak checks, repairs</small></span>
+              <i aria-hidden="true">{busy === "worker" ? <LoaderCircle className="pf-spin" size={18} /> : <ArrowRight size={18} />}</i>
             </button>
           </div>
+          <ErrorNote message={demoError} />
 
+          <details className="pf-account" open={!!joinCode}>
+            <summary>Have an account? Sign in or register <ChevronDown size={16} /></summary>
           <div className="pf-tabs" role="tablist" aria-label="Account">
             <button type="button" role="tab" aria-selected={mode === "login"} onClick={() => setMode("login")}><LogIn size={15} /> Sign in</button>
             <button type="button" role="tab" aria-selected={mode === "manager"} onClick={() => setMode("manager")}><UserPlus size={15} /> Register a farm</button>
@@ -126,6 +159,7 @@ function Entry() {
             <button className="pf-button" disabled={!!busy}>{busy === "form" ? "Please wait…" : mode === "login" ? "Sign in" : "Create account"}</button>
             {mode !== "login" && <p className="fine">Live farms start without simulated data: readings come from registered devices or manual entry.</p>}
           </form>
+          </details>
         </div>
       </section>
     </main>
