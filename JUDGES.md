@@ -6,7 +6,7 @@ LiwaFlow helps a date-palm farm in Liwa find an irrigation leak, send someone to
 
 | | |
 | --- | --- |
-| **Live demo** | [liwa-system.pagik.eu/app](https://liwa-system.pagik.eu/app/). Choose **Farm manager**. No sign-up is needed. |
+| **Live demo** | [liwa-system.pagik.eu](https://liwa-system.pagik.eu/). Choose **Try the live demo**, then **Farm manager**. No sign-up is needed. |
 | **Demo video** (about 2 min) | [liwaflow-demo.mp4](https://liwa-system.pagik.eu/video/liwaflow-demo.mp4), also in the repository at [`public/video/`](public/video/liwaflow-demo.mp4) |
 | **Project website** | [liwa-system.pagik.eu](https://liwa-system.pagik.eu/). First-time visitors get a guided tour, and "Take a tour" restarts it. |
 | **API** | [flow-api.13-61-38-98.sslip.io/health](https://flow-api.13-61-38-98.sslip.io/health), OpenAPI at `/openapi.json` |
@@ -28,7 +28,7 @@ The video was recorded from the production build on 19 December. A demo server o
 
 ## Try it in 3 minutes
 
-1. Open the live demo and choose **Farm manager**. You get a private demo farm that nobody else sees.
+1. Open [liwa-system.pagik.eu](https://liwa-system.pagik.eu/), choose **Try the live demo**, then **Farm manager**. You get a private demo farm that nobody else sees.
 2. Open **Simulation** and start **Pipe leak** in Zone A.
 3. Open the **Digital Farm Twin**. Within about a minute, Zone A turns red and an alert appears. The alert shows the readings behind it: flow above normal, pressure below normal.
 4. Open the alert and choose **Create issue & field task**.

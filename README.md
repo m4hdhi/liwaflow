@@ -6,7 +6,7 @@ Farm Water Intelligence & Sustainability Platform for Liwa, Al Dhafra, Abu Dhabi
 
 Tatweer Hackathon Edition 2 | Track 1: Environment
 
-[**Open the live demo**](https://liwa-system.pagik.eu/app/) and choose **Farm manager**. No sign-up is needed. · [Project website](https://liwa-system.pagik.eu/) · [How it was tested](#tested-by-real-people)
+**Live demo:** open [liwa-system.pagik.eu](https://liwa-system.pagik.eu/), choose **Try the live demo**, then **Farm manager**. No sign-up is needed. · [How it was tested](#tested-by-real-people)
 
 **Judges:** start with [JUDGES.md](JUDGES.md). It has a 3-minute walkthrough, the demo video, a diagram of how it works, what is new, and what is real and what is simulated.
 
