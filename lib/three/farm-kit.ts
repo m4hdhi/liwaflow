@@ -176,9 +176,19 @@ export function mountStage(canvas: HTMLCanvasElement, scene: FarmScene, options:
   window.addEventListener("pointercancel", onUp);
   resize();
 
+  const raycaster = new THREE.Raycaster();
+  const aim = new THREE.Vector2();
   return {
     /** Draw once more, for example after the story moved on while motion is reduced. */
     refresh: () => { if (still && width) draw(0.016); },
+    /** The first of `targets` under a screen point, for clickable models. */
+    pick: (clientX: number, clientY: number, targets: THREE.Object3D[]) => {
+      const box = canvas.getBoundingClientRect();
+      if (!box.width || !box.height) return undefined;
+      aim.set(((clientX - box.left) / box.width) * 2 - 1, -((clientY - box.top) / box.height) * 2 + 1);
+      raycaster.setFromCamera(aim, camera);
+      return raycaster.intersectObjects(targets, false)[0]?.object;
+    },
     pause: (value: boolean) => { paused = value; },
     dispose: () => {
       cancelAnimationFrame(frameId);

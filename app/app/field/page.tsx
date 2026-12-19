@@ -12,6 +12,7 @@ import {
 } from "../../../lib/api";
 import { numberProblem } from "../../../lib/number-field";
 import { ErrorNote, FeedbackButton, LiveDot, SimBadge, StatusBadge, useDebouncedReload, useHydrated, useLiveEvents, useNow, useResource, useSession } from "../../../components/platform/kit";
+import { EquipmentStatus } from "../../../components/platform/control";
 
 export default function FieldPage() {
   return <Suspense fallback={<main className="pf-loading">Loading…</main>}><FieldGate /></Suspense>;
@@ -92,7 +93,10 @@ function FieldApp({ session }: { session: Session }) {
         ) : tab === "history" ? (
           <FieldHistory issues={issues.data?.issues ?? []} />
         ) : (
-          <TaskList tasks={tasks.data?.tasks ?? null} error={tasks.error} open={id => go(`?task=${id}`)} />
+          <>
+            <TaskList tasks={tasks.data?.tasks ?? null} error={tasks.error} open={id => go(`?task=${id}`)} />
+            {zones.data && <EquipmentStatus session={session} zones={zones.data.zones} />}
+          </>
         )}
         <div className="pf-field-footer">
           {session.demoTokens && <button type="button" className="pf-ghost" onClick={toManager}><LayoutDashboard size={15} /> Manager portal</button>}

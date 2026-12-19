@@ -2,6 +2,8 @@
 
 /** Client for the LiwaFlow API. Tokens live in localStorage on this device only. */
 
+import { farmLabel, mostRecent, parseFarms, pruneFarms, removeFarm, removeToken, renameFarm, toSession, upsertFarm, type FarmEntry } from "./farms";
+
 /** Production builds fall back to the hosted API; `next dev` uses a local server. */
 const DEFAULT_API_URL = process.env.NODE_ENV === "production" ? "https://flow-api.13-61-38-98.sslip.io" : "http://localhost:8788";
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL || DEFAULT_API_URL).replace(/\/$/, "");
@@ -87,7 +89,7 @@ export async function api<T>(path: string, options: { method?: string; body?: un
   const text = await response.text();
   const data = text ? JSON.parse(text) : null;
   if (!response.ok) {
-    if (response.status === 401 && options.token) clearSession();
+    if (response.status === 401 && options.token) dropToken(options.token);
     throw new ApiError(response.status, data?.error?.code ?? "error", data?.error?.message ?? `Request failed (${response.status}).`);
   }
   return data as T;
@@ -98,22 +100,77 @@ export const uploadUrl = (id: string, token: string) => `${API_URL}/api/uploads/
 // ---- Session store (localStorage + subscribers, for useSyncExternalStore) -----------------------
 
 const KEY = "liwaflow.session.v1";
+/** Every farm signed in on this device, one saved session per workspace (see lib/farms.ts). */
+const FARMS_KEY = "liwaflow.farms.v1";
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach(listener => listener());
+let farmNotice: string | null = null;
 
 export function subscribeSession(listener: () => void) {
   listeners.add(listener);
-  const onStorage = (event: StorageEvent) => { if (event.key === KEY) listener(); };
+  const onStorage = (event: StorageEvent) => { if (event.key === KEY || event.key === FARMS_KEY) listener(); };
   window.addEventListener("storage", onStorage);
   return () => { listeners.delete(listener); window.removeEventListener("storage", onStorage); };
 }
 export const sessionSnapshot = () => window.localStorage.getItem(KEY);
+export const farmsSnapshot = () => window.localStorage.getItem(FARMS_KEY);
+/** A short message after a saved farm was dropped (expired or signed out elsewhere). */
+export const farmNoticeSnapshot = () => farmNotice;
 export const parseSession = (raw: string | null): Session | null => {
   if (!raw) return null;
   try { return JSON.parse(raw) as Session; } catch { return null; }
 };
-export function saveSession(session: Session) { window.localStorage.setItem(KEY, JSON.stringify(session)); emit(); }
+const readFarms = () => pruneFarms(parseFarms(farmsSnapshot()), Date.now());
+const writeFarms = (list: FarmEntry[]) => window.localStorage.setItem(FARMS_KEY, JSON.stringify(list));
+
+/** Makes a session the active one and remembers its farm in the farm switcher. */
+export function saveSession(session: Session) {
+  window.localStorage.setItem(KEY, JSON.stringify(session));
+  writeFarms(upsertFarm(readFarms(), session, Date.now()));
+  emit();
+}
 export function clearSession() { window.localStorage.removeItem(KEY); emit(); }
+
+/** Adds the active session to the saved farms if it is missing (sessions saved before the switcher existed). */
+export function rememberFarm(session: Session) {
+  const list = readFarms();
+  if (list.some(entry => entry.workspace.id === session.workspace.id)) return;
+  writeFarms(upsertFarm(list, session, Date.now()));
+  emit();
+}
+
+/** Switches the active session to another saved farm. */
+export function activateFarm(workspaceId: string) {
+  const entry = readFarms().find(item => item.workspace.id === workspaceId);
+  if (!entry) return null;
+  const session = toSession(entry);
+  saveSession(session);
+  return session;
+}
+
+export function renameSavedFarm(workspaceId: string, label: string) {
+  writeFarms(renameFarm(readFarms(), workspaceId, label));
+  emit();
+}
+
+export function dismissFarmNotice() { farmNotice = null; emit(); }
+
+/** A 401 means the token was revoked or expired: drop its farm and fall back to another saved farm. */
+function dropToken(token: string) {
+  const all = readFarms();
+  const dropped = all.find(entry => entry.token === token);
+  const rest = removeToken(all, token);
+  writeFarms(rest);
+  const active = parseSession(sessionSnapshot());
+  if (active?.token === token) {
+    const next = mostRecent(rest);
+    if (next) {
+      window.localStorage.setItem(KEY, JSON.stringify(toSession(next)));
+      farmNotice = `${dropped ? farmLabel(dropped) : "That farm"} is no longer available (the session expired or was signed out). Now showing ${farmLabel(next)}.`;
+    } else window.localStorage.removeItem(KEY);
+  }
+  emit();
+}
 
 /** Demo sandboxes keep both role tokens so one browser can switch between the portal and the field app. */
 export async function switchDemoRole(session: Session, role: Role) {
@@ -132,9 +189,25 @@ export async function startDemo(role: Role) {
   return session;
 }
 
+export async function signIn(email: string, password: string) {
+  const result = await api<{ token: string; user: User; workspace: Workspace }>("/api/auth/login", { body: { email, password } });
+  const session: Session = { token: result.token, role: result.user.role, user: result.user, workspace: result.workspace };
+  saveSession(session);
+  return session;
+}
+
+/**
+ * Signs out of the current farm only. Other saved farms stay; the most recently used one becomes
+ * active. Returns that session, or null when no farm is left.
+ */
 export async function signOut(session: Session | null) {
   if (session && !session.demoTokens) await api("/api/auth/logout", { method: "POST", token: session.token }).catch(() => undefined);
+  const rest = session ? removeFarm(readFarms(), session.workspace.id) : readFarms();
+  writeFarms(rest);
+  const next = mostRecent(rest);
+  if (next) { saveSession(toSession(next)); return toSession(next); }
   clearSession();
+  return null;
 }
 
 // ---- Copilot streaming (SSE over fetch) ---------------------------------------------------------

@@ -1,9 +1,12 @@
 "use client";
 
-import { AlertTriangle, CheckCircle2, CircleDashed, Wrench } from "lucide-react";
+import { AlertTriangle, Box, CheckCircle2, CircleDashed, Map as MapIcon, Wrench } from "lucide-react";
 import { useState } from "react";
 import { ago, fmt, metricLabels, type Metric, type Zone } from "../../lib/api";
+import { plotStatus, plotStatusLabel } from "../../lib/farm-layout";
+import type { TwinWorker } from "../../lib/three/zone-twin";
 import { Sparkline, StatusBadge } from "./kit";
+import { FarmTwin3D, hasWebGL, statusIcon } from "./twin-3d";
 
 export const layers = ["Overview", "Issues", "Water", "Soil", "Infrastructure", "History", "Data quality"] as const;
 export type Layer = (typeof layers)[number];
@@ -78,38 +81,91 @@ function TileBody({ zone, layer, now }: { zone: Zone; layer: Layer; now: number 
   }
 }
 
-export function FarmTwin({ zones, simulated, now }: { zones: Zone[]; simulated: boolean; now: number }) {
+export type TwinMode = "3d" | "map";
+/** 3D by default; the map when WebGL is missing or the visitor prefers reduced motion. */
+const preferredMode = (): TwinMode => (hasWebGL() && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "3d" : "map");
+
+export function FarmTwin({ zones, simulated, now, workers = [], focus = null, pumpRunning = true, closedValves = [] }: {
+  zones: Zone[]; simulated: boolean; now: number; workers?: TwinWorker[];
+  /** A request to show one zone in 3D, for example from the Workers page. */
+  focus?: { zone: string; at: number } | null;
+  pumpRunning?: boolean; closedValves?: string[];
+}) {
   const [layer, setLayer] = useState<Layer>("Overview");
-  const [selected, setSelected] = useState<string | null>(null);
+  const [mode, setMode] = useState<TwinMode>(() => (focus && hasWebGL() ? "3d" : preferredMode()));
+  const [unavailable, setUnavailable] = useState(false);
+  const [selected, setSelected] = useState<string | null>(focus?.zone ?? null);
+  const [handled, setHandled] = useState(focus?.at ?? 0);
+  if (focus && focus.at !== handled) {
+    setHandled(focus.at);
+    setSelected(focus.zone);
+    if (hasWebGL()) setMode("3d");
+  }
   const zone = zones.find(item => item.code === selected) ?? null;
+  const plots = zones.map(item => ({ code: item.code, crop: item.crop, status: plotStatus(item) }));
+  const placed = workers.filter(worker => zones.some(item => item.code === worker.zone));
+  const toggle = (code: string) => setSelected(selected === code ? null : code);
+  const show3d = mode === "3d" && !unavailable;
 
   return (
     <div className="pf-twin">
-      <div className="pf-layers" role="tablist" aria-label="Twin layers">
-        {layers.map(item => (
-          <button key={item} type="button" role="tab" aria-selected={layer === item} onClick={() => setLayer(item)}>{item}</button>
-        ))}
+      <div className="pf-twin-bar">
+        <div className="pf-mode" role="group" aria-label="Twin view">
+          <button type="button" aria-pressed={show3d} disabled={unavailable} onClick={() => setMode("3d")}><Box size={15} /> 3D</button>
+          <button type="button" aria-pressed={!show3d} onClick={() => setMode("map")}><MapIcon size={15} /> Map</button>
+        </div>
+        {!show3d && (
+          <div className="pf-layers" role="tablist" aria-label="Twin layers">
+            {layers.map(item => (
+              <button key={item} type="button" role="tab" aria-selected={layer === item} onClick={() => setLayer(item)}>{item}</button>
+            ))}
+          </div>
+        )}
       </div>
-      <div className="pf-twin-grid">
-        {zones.map(item => {
-          const state = tone(item, layer);
-          return (
-            <button key={item.code} type="button" className={`pf-tile pf-tile-${state}`} aria-pressed={selected === item.code}
-              onClick={() => setSelected(selected === item.code ? null : item.code)} aria-label={`Zone ${item.code}, ${item.crop}, ${state}`}>
-              <span className="pf-tile-head">
-                <strong>Zone {item.code}</strong>
-                <span>{item.crop}</span>
-                {state === "alert" ? <AlertTriangle size={15} /> : state === "ok" ? <CheckCircle2 size={15} /> : <CircleDashed size={15} />}
-              </span>
-              <TileBody zone={item} layer={layer} now={now} />
+      {unavailable && <p className="pf-warn">The 3D view needs WebGL, which this browser does not provide. Showing the map instead.</p>}
+      {show3d ? <>
+        <FarmTwin3D zones={plots} workers={placed} selected={selected} onSelect={toggle} pumpRunning={pumpRunning} closedValves={closedValves}
+          onUnavailable={() => { setUnavailable(true); setMode("map"); }} />
+        <div className="pf-zone-strip" role="group" aria-label="Zones">
+          {plots.map(item => (
+            <button key={item.code} type="button" className={`pf-zone-chip pf-t3-${item.status}`} aria-pressed={selected === item.code} onClick={() => toggle(item.code)}
+              aria-label={`Zone ${item.code}, ${item.crop}, ${plotStatusLabel[item.status]}${placed.some(worker => worker.zone === item.code) ? ", worker on site" : ""}`}>
+              {statusIcon(item.status, 14)}<strong>{item.code}</strong><span>{plotStatusLabel[item.status]}</span>
             </button>
-          );
-        })}
-      </div>
-      <p className="fine pf-twin-legend">
-        <span className="pf-key pf-key-ok" /> within tolerance <span className="pf-key pf-key-watch" /> watch <span className="pf-key pf-key-alert" /> needs attention <span className="pf-key pf-key-unknown" /> unknown
-        {simulated ? " · Simulated telemetry, refreshed live" : ""}
-      </p>
+          ))}
+        </div>
+        <p className="fine pf-twin-legend">
+          <span className="pf-legend-item"><span className="pf-key pf-key-ok" /> normal</span>
+          <span className="pf-legend-item"><span className="pf-key pf-key-watch" /> open issue</span>
+          <span className="pf-legend-item"><span className="pf-key pf-key-alert" /> alert</span>
+          <span className="pf-legend-item"><span className="pf-key pf-key-unknown" /> stale data</span>
+          {placed.length ? " · Figures show workers at the zone of their active task (simulated location, no GPS)" : ""}
+          {!pumpRunning ? " · Pump stopped (simulated control)" : closedValves.length ? ` · Valve closed in Zone ${closedValves.join(", ")} (simulated control)` : ""}
+          {simulated ? " · Simulated telemetry, refreshed live" : ""}
+        </p>
+        <p className="fine">Drag to turn the farm. Select a plot or a zone button for trends and assets.</p>
+      </> : <>
+        <div className="pf-twin-grid">
+          {zones.map(item => {
+            const state = tone(item, layer);
+            return (
+              <button key={item.code} type="button" className={`pf-tile pf-tile-${state}`} aria-pressed={selected === item.code}
+                onClick={() => toggle(item.code)} aria-label={`Zone ${item.code}, ${item.crop}, ${state}`}>
+                <span className="pf-tile-head">
+                  <strong>Zone {item.code}</strong>
+                  <span>{item.crop}</span>
+                  {state === "alert" ? <AlertTriangle size={15} /> : state === "ok" ? <CheckCircle2 size={15} /> : <CircleDashed size={15} />}
+                </span>
+                <TileBody zone={item} layer={layer} now={now} />
+              </button>
+            );
+          })}
+        </div>
+        <p className="fine pf-twin-legend">
+          <span className="pf-key pf-key-ok" /> within tolerance <span className="pf-key pf-key-watch" /> watch <span className="pf-key pf-key-alert" /> needs attention <span className="pf-key pf-key-unknown" /> unknown
+          {simulated ? " · Simulated telemetry, refreshed live" : ""}
+        </p>
+      </>}
       {zone && <ZoneDetail zone={zone} now={now} onClose={() => setSelected(null)} />}
     </div>
   );

@@ -2,17 +2,22 @@
 
 import {
   Activity, AlertTriangle, BarChart3, Bell, ClipboardList, Cpu, Droplets, FlaskConical, Gauge, KeyRound, LayoutDashboard, Leaf, LogOut, Map as MapIcon,
-  Printer, RefreshCw, Smartphone, Sparkles, Trash2, Wrench,
+  Printer, RefreshCw, SlidersHorizontal, Smartphone, Sparkles, Trash2, Users, Wrench,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
-  ago, api, API_URL, ApiError, fmt, issueStatuses, signOut, switchDemoRole,
+  ago, api, API_URL, ApiError, fmt, issueStatuses, rememberFarm, signOut, switchDemoRole,
   type Alert, type Device, type EnvironmentReport, type Issue, type IssueDetail, type Overview, type Session, type Task, type WaterBudget, type Zone,
 } from "../../../lib/api";
+import { valveOf } from "../../../lib/control";
+import { teamSummary, workerStates, type TeamMember } from "../../../lib/workers";
+import { ControlView, useControl } from "../../../components/platform/control";
 import { CopilotPanel, type CopilotRequest } from "../../../components/platform/copilot";
+import { FarmSwitcher } from "../../../components/platform/farms";
+import { WorkersView } from "../../../components/platform/workers";
 import {
   ErrorNote, FeedbackButton, LiveDot, Modal, SeverityBadge, SimBadge, StatusBadge,
   useDebouncedReload, useHydrated, useLiveEvents, useNow, useResource, useSession,
@@ -26,8 +31,10 @@ const views = [
   { id: "alerts", label: "Alerts", icon: Bell },
   { id: "issues", label: "Issues", icon: Wrench },
   { id: "tasks", label: "Tasks", icon: ClipboardList },
+  { id: "workers", label: "Workers", icon: Users },
   { id: "impact", label: "Impact & water", icon: Leaf },
   { id: "devices", label: "Devices", icon: Cpu },
+  { id: "control", label: "Control", icon: SlidersHorizontal },
   { id: "simulation", label: "Simulation", icon: FlaskConical },
 ] as const;
 type View = (typeof views)[number]["id"];
@@ -36,10 +43,13 @@ export default function PortalPage() {
   const router = useRouter();
   const hydrated = useHydrated();
   const session = useSession();
+  // The open section survives switching farms; everything else reloads for the new farm.
+  const [view, setView] = useState<View>("overview");
   useEffect(() => { if (hydrated && !session) router.replace("/app/"); }, [hydrated, session, router]);
+  useEffect(() => { if (session) rememberFarm(session); }, [session]);
   if (!session) return <main className="pf-loading" aria-busy="true">Loading…</main>;
   if (session.role !== "manager") return <WrongRole session={session} />;
-  return <Portal session={session} />;
+  return <Portal key={session.workspace.id} session={session} view={view} setView={setView} />;
 }
 
 function WrongRole({ session }: { session: Session }) {
@@ -58,11 +68,11 @@ function WrongRole({ session }: { session: Session }) {
   );
 }
 
-function Portal({ session }: { session: Session }) {
+function Portal({ session, view, setView }: { session: Session; view: View; setView: (view: View) => void }) {
   const router = useRouter();
   const token = session.token;
   const now = useNow();
-  const [view, setView] = useState<View>("overview");
+  const [twinFocus, setTwinFocus] = useState<{ zone: string; at: number } | null>(null);
   const [copilotOpen, setCopilotOpen] = useState(false);
   const [copilotRequest, setCopilotRequest] = useState<CopilotRequest | null>(null);
   const [focusAlert, setFocusAlert] = useState<string | null>(null);
@@ -76,6 +86,8 @@ function Portal({ session }: { session: Session }) {
   const report = useResource<EnvironmentReport>(token, "/api/reports/environment");
   const budget = useResource<WaterBudget>(token, "/api/reports/water-budget?days=7");
   const devices = useResource<{ devices: Device[] }>(token, "/api/devices");
+  const me = useResource<{ team: TeamMember[] }>(token, "/api/me");
+  const control = useControl(session.workspace.id);
 
   const reload = useDebouncedReload({
     overview: overview.reload, zones: zones.reload, alerts: alerts.reload, issues: issues.reload, tasks: tasks.reload,
@@ -83,6 +95,7 @@ function Portal({ session }: { session: Session }) {
   });
   const live = useLiveEvents(token, type => {
     if (type === "telemetry") reload("zones");
+    if (type === "activity") reload("tasks");
     if (type === "zones.changed") reload("zones");
     if (type === "alerts.changed") reload("alerts", "overview", "zones");
     if (type === "issues.changed") reload("issues", "tasks", "overview", "zones", "report");
@@ -93,10 +106,28 @@ function Portal({ session }: { session: Session }) {
   const simulated = session.workspace.simulation;
   const openAlerts = alerts.data?.alerts ?? [];
   const visibleViews = views.filter(item => item.id !== "simulation" || simulated);
+  const zoneList = zones.data?.zones ?? [];
+  const team = useMemo(() => (me.data && tasks.data && issues.data
+    ? workerStates(me.data.team, tasks.data.tasks, issues.data.issues, overview.data?.activity ?? [])
+    : null), [me.data, tasks.data, issues.data, overview.data]);
+  const summary = teamSummary(team ?? [], tasks.data?.tasks ?? [], new Date(now).setHours(0, 0, 0, 0));
+  const onSite = (team ?? []).filter(state => state.working && state.zone).map(state => ({ id: state.member.id, name: state.member.name, zone: state.zone! }));
+  const closedValves = zoneList.filter(zone => valveOf(control, zone.code) === "closed").map(zone => zone.code);
 
   function show(next: View) {
     setFocusAlert(null);
     setView(next);
+  }
+
+  function showOnTwin(zone: string) {
+    setTwinFocus({ zone, at: Date.now() });
+    show("twin");
+  }
+
+  async function leaveFarm() {
+    const next = await signOut(session);
+    if (!next) router.replace("/app/");
+    else if (next.role !== "manager") router.replace("/app/field/");
   }
 
   function openAlert(id: string) {
@@ -119,10 +150,7 @@ function Portal({ session }: { session: Session }) {
     <div className={copilotOpen ? "pf-shell pf-shell-copilot" : "pf-shell"}>
       <header className="pf-top">
         <Link className="pf-brand" href="/app/"><Image src="/liwaflow-mark.svg" alt="" width={25} height={34} />Liwa<span>Flow</span></Link>
-        <div className="pf-top-farm">
-          <strong>{session.workspace.farm.name}</strong>
-          <span>{session.workspace.farm.location}</span>
-        </div>
+        <FarmSwitcher session={session} />
         <SimBadge simulated={simulated} />
         <LiveDot state={live} />
         <div className="pf-top-actions">
@@ -132,7 +160,7 @@ function Portal({ session }: { session: Session }) {
           <ShareToPhone session={session} />
           {session.demoTokens && <button type="button" className="pf-ghost" onClick={openFieldApp} aria-label="Field app"><Smartphone size={16} /> <span className="pf-label">Field app</span></button>}
           <FeedbackButton token={token} page="portal" />
-          <button type="button" className="pf-ghost" onClick={async () => { await signOut(session); router.replace("/app/"); }} aria-label="Sign out"><LogOut size={16} /></button>
+          <button type="button" className="pf-ghost" onClick={leaveFarm} aria-label="Sign out of this farm" title="Sign out of this farm"><LogOut size={16} /></button>
         </div>
       </header>
 
@@ -153,15 +181,18 @@ function Portal({ session }: { session: Session }) {
         {view === "overview" && <OverviewView data={overview.data} alerts={openAlerts} zones={zones.data?.zones ?? []} now={now} go={show} openAlert={openAlert} openCopilot={() => askCopilot("What should I check first today?")} simulated={simulated} />}
         {view === "twin" && (
           <section>
-            <ViewHead eyebrow="Digital Farm Twin" title="Every zone, live" text="Select a layer to see the farm through water, soil, infrastructure, maintenance history or data quality. Select a zone for trends and assets." />
-            {zones.data ? <FarmTwin zones={zones.data.zones} simulated={simulated} now={now} /> : <Skeleton />}
+            <ViewHead eyebrow="Digital Farm Twin" title="Every zone, live" text="See the farm in 3D, tinted by each zone's status, or switch to the map to look at it through water, soil, infrastructure, maintenance history or data quality. Select a zone for trends and assets." />
+            {zones.data ? <FarmTwin zones={zones.data.zones} simulated={simulated} now={now} workers={onSite} focus={twinFocus} pumpRunning={control.pump === "running"} closedValves={closedValves} /> : <Skeleton />}
           </section>
         )}
         {view === "alerts" && <AlertsView token={token} alerts={openAlerts} error={alerts.error} onChanged={() => reload("alerts", "issues", "tasks", "overview")} openIssue={setIssueId} now={now} focusId={focusAlert} />}
         {view === "issues" && <IssuesView issues={issues.data?.issues ?? []} openIssue={setIssueId} />}
         {view === "tasks" && <TasksView token={token} tasks={tasks.data?.tasks ?? []} zones={zones.data?.zones ?? []} onChanged={() => reload("tasks")} openIssue={setIssueId} />}
+        {view === "workers" && <WorkersView token={token} me={session.user.id} states={team} summary={summary} zones={zoneList} now={now} error={me.error ?? tasks.error}
+          showOnTwin={showOnTwin} openIssue={setIssueId} onAssigned={() => reload("tasks", "overview")} />}
         {view === "impact" && <ImpactView report={report.data} budget={budget.data} />}
         {view === "devices" && <DevicesView token={token} devices={devices.data?.devices ?? []} zones={zones.data?.zones ?? []} onChanged={() => reload("devices", "zones")} now={now} />}
+        {view === "control" && <ControlView session={session} zones={zoneList} onScheduleSaved={() => reload("zones", "report")} />}
         {view === "simulation" && simulated && <SimulationView token={token} zones={zones.data?.zones ?? []} />}
       </main>
 
