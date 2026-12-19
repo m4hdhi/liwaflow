@@ -8,6 +8,27 @@ Tatweer Hackathon Edition 2 | Track 1: Environment
 
 [**Open the live demo**](https://liwa-system.pagik.eu/app/) and choose **Farm manager**. No sign-up is needed. · [Project website](https://liwa-system.pagik.eu/) · [How it was tested](#tested-by-real-people)
 
+**Judges:** start with [JUDGES.md](JUDGES.md). It has a 3-minute walkthrough, the demo video, a diagram of how it works, what is new, and what is real and what is simulated.
+
+## Changes since Milestone 3
+
+Milestone 3 closed on 15 December. Since then:
+
+- **Dashboard:**
+    - a farm switcher;
+    - a 3D Digital Farm Twin that shows workers in the zone of their task (simulated location);
+    - a Workers page;
+    - a Control page for valves, pump and schedules (simulated commands).
+- **Website:**
+    - a 3D farm and 3D equipment instead of flat drawings;
+    - brighter colours and bold Archivo headings;
+    - a new logo and a leak repair film;
+    - a guided tour of the website and the dashboard.
+- **Evidence:**
+    - real test results in this README;
+    - [JUDGES.md](JUDGES.md);
+    - a [demo video](https://liwa-system.pagik.eu/video/liwaflow-demo.mp4).
+
 ## The idea
 Farm workers can find a leaking irrigation joint without knowing how much water is being lost, which repair to prioritize, or whether the repair was successful. LiwaFlow proposes a practical workflow combining manual field observations, compatible agricultural equipment, zone-level monitoring, maintenance history and transparent estimates of water savings.
 
@@ -91,8 +112,6 @@ Photography-style imagery is generated and labelled as illustrative. The site us
 - [Design direction](docs/DESIGN.md)
 - [Technology and candidate hardware](docs/TECHNOLOGY.md)
 - [Sources and asset register](docs/SOURCES.md)
-- [Phase 1.1 brief](docs/tasks/PHASE-01-1-INTELLIGENCE.md)
 - [GitHub Pages deployment](docs/DEPLOYMENT.md)
 - [API hosting on AWS](deployment/aws/README.md)
 - [Roadmap](docs/ROADMAP.md)
-- [Phase 1 implementation brief](docs/tasks/PHASE-01-PUBLIC-WEBSITE.md)
