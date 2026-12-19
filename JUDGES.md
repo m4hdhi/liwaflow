@@ -55,7 +55,7 @@ Also worth a look: **Workers** (who is on shift and where, on the 3D twin), **Co
 | Water savings | **Projected** from before and after measurements. Nothing has been measured on a working farm. |
 | Farms, zones and workers | **Fictional demo data.** |
 | ESP32 sensor node ([`hardware/`](hardware/esp32-flow-node/README.md)) | Arduino sketch and wiring notes. The API accepts its readings. It is **not part of the demo**, and we have no recording of it running, so please judge the software. |
-| Photos and films on the website | **AI-generated illustrations**, labelled on the site and listed in [docs/SOURCES.md](docs/SOURCES.md). 3D pictures are rendered from the site's own three.js models. |
+| Photos and films on the website | **AI-generated illustrations**, listed in [docs/SOURCES.md](docs/SOURCES.md). 3D pictures are rendered from the site's own three.js models. |
 
 ## How it works
 

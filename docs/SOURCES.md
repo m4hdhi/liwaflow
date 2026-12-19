@@ -70,5 +70,5 @@ Added 16 December 2026. The team generated the picture, logo and film with AI to
 |---|---|---|
 | `public/liwaflow-mark.svg`, `app/icon.svg` | AI-generated logo, traced to vector curves for this project | A date palm frond that becomes a water line, inside a drop. The first file is the version for dark backgrounds. |
 | `public/images/leak-at-dawn.webp` | AI-generated picture, cropped to 16:9 | Still picture of the film. The glowing pipes are artistic. |
-| `public/video/leak-repair.mp4` | AI-generated film made from the same picture, 8 seconds, no sound | Plays once on the home page, labelled "AI-generated film". It illustrates a repair and is no evidence of a real one. |
+| `public/video/leak-repair.mp4` | AI-generated film made from the same picture, 8 seconds, no sound | Plays once on the home page. It illustrates a repair and is no evidence of a real one. |
 | `public/images/share.jpg` | The same picture with the logo and headline | Preview picture for shared links. |

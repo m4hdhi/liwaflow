@@ -64,8 +64,7 @@ export default function Home() {
               <p>Measure, repair, measure again.</p>
             </div>
             <figure className="image-panel field-image">
-              <Image src="/images/technician.webp" alt="Illustration of a farm technician inspecting tubing beneath date palms" fill sizes="(max-width: 760px) 100vw, 35vw" />
-              <figcaption>Illustration</figcaption>
+              <Image src="/images/technician.webp" alt="A farm technician inspecting tubing beneath date palms" fill sizes="(max-width: 760px) 100vw, 35vw" />
             </figure>
             <FieldPreview />
           </div>
@@ -79,13 +78,12 @@ export default function Home() {
         <Calculator />
       </section>
       <section className="photo-band" id="ecosystem" aria-labelledby="ecosystem-title">
-        <Image src="/images/oasis.webp" alt="Illustration of date palm groves between desert dunes" fill sizes="100vw" />
+        <Image src="/images/oasis.webp" alt="Date palm groves between desert dunes" fill sizes="100vw" />
         <div className="wrap photo-copy">
           <h2 id="ecosystem-title">LiwaFlow cares for the water. Liwa Roots brings the visitors.</h2>
           <p>Two apps designed for the same farms.</p>
           <a className="button primary" href="https://tatweer.pagik.eu">Open Liwa Roots <ArrowUpRight size={18} /></a>
         </div>
-        <span className="photo-note">Illustration</span>
       </section>
       <section className="section wrap" id="details" aria-labelledby="details-title">
         <h2 id="details-title">More details</h2>

@@ -43,7 +43,6 @@ export function FilmBand({ id, titleId, film, poster, label, children }: {
     <div className="wrap photo-copy">{children}</div>
     <div className="film-tools">
       <button type="button" onClick={toggle}><Icon size={16} aria-hidden="true" />{text}</button>
-      <span>AI-generated film</span>
     </div>
   </section>;
 }

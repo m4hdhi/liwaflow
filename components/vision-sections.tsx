@@ -121,7 +121,7 @@ export function MaintenancePassport() {
         <header><Fingerprint size={27} /><div><h3>J-04 · Irrigation joint</h3><p>Zone C · Branch line</p></div><span className="passport-qr"><QrCode size={24} /> QR label preview</span></header>
         <div className="passport-record">
           <figure className="asset-evidence">
-            <div className="asset-photo"><Image src="/images/maintenance-joint.webp" alt="Illustrative compression fitting on a sandy date palm irrigation line" fill sizes="(max-width: 760px) 100vw, 50vw" /></div>
+            <div className="asset-photo"><Image src="/images/maintenance-joint.webp" alt="A compression fitting on a sandy date palm irrigation line" fill sizes="(max-width: 760px) 100vw, 50vw" /></div>
             <figcaption>Generated field reference</figcaption>
           </figure>
           <div className="passport-history">

@@ -277,7 +277,7 @@ function TourFrame({ kind }: { kind: FrameKind }) {
   }[kind];
   return (
     <div className="tour-frame" data-tone={tone} aria-hidden="true">
-      {kind === "film" && <><Pic src="/images/leak-at-dawn.webp" w={1536} h={864} className="tour-zoom" /><span className="tour-frame-tag">Illustration</span></>}
+      {kind === "film" && <><Pic src="/images/leak-at-dawn.webp" w={1536} h={864} className="tour-zoom" /></>}
       {kind === "sensors" && <div className="tour-row">
         {["flow", "pressure", "soil"].map((name, i) => <Pic key={name} src={`/images/3d/equipment-${name}.webp`} w={640} h={480} className="tour-float" style={{ animationDelay: `${i * -1.1}s` }} />)}
       </div>}
