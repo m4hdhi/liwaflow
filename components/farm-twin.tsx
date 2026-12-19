@@ -1,8 +1,20 @@
 "use client";
 
-import { AlertCircle, Compass, Droplets, Gauge, Layers3, Sprout } from "lucide-react";
+import Image from "next/image";
+import { AlertCircle, AlertTriangle, CheckCircle2, CircleDashed, Compass, Droplets, Gauge, Layers3, Sprout, Wrench } from "lucide-react";
 import { useState } from "react";
 import { zoneHistory, zones } from "../lib/farm";
+
+/** Where each zone sits on /images/3d/farm-map.webp, in percent. Measured by tools/render-3d. */
+const spots: Record<string, { x: number; y: number }> = {
+  A: { x: 28.4, y: 39.2 }, B: { x: 44.2, y: 39.2 }, C: { x: 60, y: 39.2 }, D: { x: 75.8, y: 39.2 },
+  E: { x: 26.1, y: 59.5 }, F: { x: 43.6, y: 59.5 }, G: { x: 61, y: 59.5 }, H: { x: 78.5, y: 59.5 },
+};
+type Tone = "alert" | "issue" | "stale" | "normal";
+const tones: Record<string, Tone> = { A: "normal", B: "issue", C: "alert", D: "normal", E: "issue", F: "normal", G: "issue", H: "stale" };
+const toneIcon = (tone: Tone) => tone === "alert" ? <AlertTriangle size={13} aria-hidden="true" />
+  : tone === "issue" ? <Wrench size={13} aria-hidden="true" />
+    : tone === "stale" ? <CircleDashed size={13} aria-hidden="true" /> : <CheckCircle2 size={13} aria-hidden="true" />;
 
 const layers = ["Overview", "Issues", "Water", "Soil", "Infrastructure", "History", "Data quality"] as const;
 
@@ -38,15 +50,25 @@ export function FarmTwin() {
       <div className="twin-body">
         <div className="twin-map" data-layer={layer}>
           <div className="map-top"><span>Example plantation · 8 zones</span><Compass size={22} aria-hidden="true" /></div>
-          <div className="map-plots" role="group" aria-label="Plantation zones">
-            {zones.map((plot, index) => {
-              const flagged = ["B", "C", "E", "G", "H"].includes(plot.id);
-              return <button type="button" key={plot.id} data-zone={plot.id} data-flagged={flagged} aria-pressed={selected === index} onClick={() => setSelected(index)}>
-                <strong>Zone {plot.id}</strong>
-                <span>{mapLabel(plot)}</span>
-              </button>;
-            })}
+          <div className="map-stage">
+            <Image src="/images/3d/farm-map.webp" alt="3D model of a fictional date farm with eight irrigated zones, a pump house and a storage tank" width={1440} height={900} sizes="(max-width: 760px) 100vw, 64vw" />
+            <div className="map-plots" role="group" aria-label="Plantation zones">
+              {zones.map((plot, index) => {
+                const tone = tones[plot.id];
+                return <button type="button" key={plot.id} data-zone={plot.id} data-tone={tone} aria-pressed={selected === index} onClick={() => setSelected(index)}
+                  style={{ left: `${spots[plot.id].x}%`, top: `${spots[plot.id].y}%` }} aria-label={`Zone ${plot.id}: ${mapLabel(plot)}`}>
+                  <b>{toneIcon(tone)}{plot.id}</b>
+                  <span>{mapLabel(plot)}</span>
+                </button>;
+              })}
+            </div>
           </div>
+          <ul className="map-legend" aria-label="Legend">
+            <li data-tone="alert"><AlertTriangle size={13} aria-hidden="true" /> Possible problem</li>
+            <li data-tone="issue"><Wrench size={13} aria-hidden="true" /> Check suggested</li>
+            <li data-tone="stale"><CircleDashed size={13} aria-hidden="true" /> Missing data</li>
+            <li data-tone="normal"><CheckCircle2 size={13} aria-hidden="true" /> OK</li>
+          </ul>
         </div>
         <div className="twin-detail" aria-live="polite">
           <p className="eyebrow">{zone.crop}</p>

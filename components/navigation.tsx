@@ -1,9 +1,10 @@
 "use client";
 
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Compass, Menu, X } from "lucide-react";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { TourButton } from "./tour";
 
 const links = [
   ["Equipment", "#equipment"], ["Farm map", "#farm-twin"], ["Field app", "#field-assistant"],
@@ -32,6 +33,7 @@ export function Navigation() {
           }
         }}>
         {links.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
+        <TourButton tour="home" className="nav-tour" onClick={() => setOpen(false)}><Compass size={16} aria-hidden="true" /> Take a tour</TourButton>
         <Link className="nav-cta" href="/app/" onClick={() => setOpen(false)}>Live demo <ArrowUpRight size={16} /></Link>
       </nav>
     </header>

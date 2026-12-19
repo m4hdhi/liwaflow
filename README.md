@@ -82,7 +82,7 @@ The site uses Next.js App Router, TypeScript, Tailwind CSS and Lucide. Page comp
 
 A push to `main` in this repository runs the checks, builds the site and publishes it through GitHub Pages at [liwa-system.pagik.eu](https://liwa-system.pagik.eu/) (see [`deploy.yml`](.github/workflows/deploy.yml)). The [deployment runbook](docs/DEPLOYMENT.md) describes an earlier setup with a separate publication repository.
 
-Photography-style imagery is generated and labelled as illustrative. The site uses locally bundled Geist. See the sources register for provenance and official references. The ecosystem section links to the [Liwa Roots website](https://tatweer.pagik.eu).
+Photography-style imagery is generated and labelled as illustrative. The site uses locally bundled Archivo (SIL Open Font License) and offers a guided "Take a tour" on the home page and in the demo portal. See the sources register for provenance and official references. The ecosystem section links to the [Liwa Roots website](https://tatweer.pagik.eu).
 
 ## Documentation
 - [Product specification](docs/PRODUCT.md)

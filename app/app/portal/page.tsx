@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  Activity, AlertTriangle, BarChart3, Bell, ClipboardList, Cpu, Droplets, FlaskConical, Gauge, KeyRound, LayoutDashboard, Leaf, LogOut, Map as MapIcon,
+  Activity, AlertTriangle, BarChart3, Bell, ClipboardList, Compass, Cpu, Droplets, FlaskConical, Gauge, KeyRound, LayoutDashboard, Leaf, LogOut, Map as MapIcon,
   Printer, RefreshCw, SlidersHorizontal, Smartphone, Sparkles, Trash2, Users, Wrench,
 } from "lucide-react";
 import Image from "next/image";
@@ -18,6 +18,8 @@ import { ControlView, useControl } from "../../../components/platform/control";
 import { CopilotPanel, type CopilotRequest } from "../../../components/platform/copilot";
 import { FarmSwitcher } from "../../../components/platform/farms";
 import { WorkersView } from "../../../components/platform/workers";
+import { endTour, GuidedTour, TourButton } from "../../../components/tour";
+import { portalTour, portalWelcome } from "../../../lib/tour";
 import {
   ErrorNote, FeedbackButton, LiveDot, Modal, SeverityBadge, SimBadge, StatusBadge,
   useDebouncedReload, useHydrated, useLiveEvents, useNow, useResource, useSession,
@@ -157,6 +159,7 @@ function Portal({ session, view, setView }: { session: Session; view: View; setV
           <button type="button" className={copilotOpen ? "pf-button" : "pf-ghost pf-ghost-light"} onClick={() => { setCopilotRequest(null); setCopilotOpen(!copilotOpen); }} aria-pressed={copilotOpen}>
             <Sparkles size={16} /> <span className="pf-label">Copilot</span>
           </button>
+          <TourButton tour="portal" className="pf-ghost" label="Tour of the dashboard"><Compass size={16} /> <span className="pf-label">Tour</span></TourButton>
           <ShareToPhone session={session} />
           {session.demoTokens && <button type="button" className="pf-ghost" onClick={openFieldApp} aria-label="Field app"><Smartphone size={16} /> <span className="pf-label">Field app</span></button>}
           <FeedbackButton token={token} page="portal" />
@@ -169,7 +172,7 @@ function Portal({ session, view, setView }: { session: Session; view: View; setV
           const Icon = item.icon;
           const count = item.id === "alerts" ? openAlerts.length : item.id === "issues" ? overview.data?.issues.open : undefined;
           return (
-            <button key={item.id} type="button" aria-current={view === item.id ? "page" : undefined} onClick={() => show(item.id)}>
+            <button key={item.id} type="button" data-view={item.id} aria-current={view === item.id ? "page" : undefined} onClick={() => show(item.id)}>
               <Icon size={17} /> <span>{item.label}</span>{!!count && <em>{count}</em>}
             </button>
           );
@@ -197,6 +200,8 @@ function Portal({ session, view, setView }: { session: Session; view: View; setV
       </main>
 
       {copilotOpen && <aside className="pf-copilot-drawer"><CopilotPanel token={token} simulated={simulated} onClose={() => { setCopilotOpen(false); setCopilotRequest(null); }} focusZone={openAlerts[0]?.zone} request={copilotRequest} /></aside>}
+      <GuidedTour id="portal" steps={portalTour} welcome={portalWelcome} offer={!!session.demoTokens} scroll="nearest"
+        finale={simulated ? <div className="tour-demo"><button type="button" className="tour-demo-button" onClick={() => { endTour("portal"); show("simulation"); }}><FlaskConical size={18} /> Open Simulation</button></div> : null} />
       <Modal open={!!issueId} onClose={() => setIssueId(null)} title="Issue record" wide>
         {issueId && <IssueRecord token={token} issueId={issueId} />}
       </Modal>
@@ -226,10 +231,10 @@ function OverviewView({ data, alerts, zones, now, go, openAlert, openCopilot, si
 }) {
   if (!data) return <Skeleton />;
   const kpis = [
-    { label: "Open alerts", value: data.alerts.open, note: `${data.alerts.high} high priority`, icon: Bell, view: "alerts" as View },
-    { label: "Open issues", value: data.issues.open, note: `${data.issues.byStatus["Awaiting verification"]} awaiting verification`, icon: Wrench, view: "issues" as View },
-    { label: "Verified repairs", value: data.impact.count, note: "Each counted once in the ledger", icon: Activity, view: "impact" as View },
-    { label: "Projected avoided leakage", value: `${fmt(data.impact.dailyL, 0)} L/day`, note: `${fmt(data.impact.annualM3, 1)} m³/year projection`, icon: Droplets, view: "impact" as View },
+    { label: "Open alerts", value: data.alerts.open, note: `${data.alerts.high} high priority`, icon: Bell, view: "alerts" as View, tone: "alert" },
+    { label: "Open issues", value: data.issues.open, note: `${data.issues.byStatus["Awaiting verification"]} awaiting verification`, icon: Wrench, view: "issues" as View, tone: "repair" },
+    { label: "Verified repairs", value: data.impact.count, note: "Each counted once in the ledger", icon: Activity, view: "impact" as View, tone: "leaf" },
+    { label: "Projected avoided leakage", value: `${fmt(data.impact.dailyL, 0)} L/day`, note: `${fmt(data.impact.annualM3, 1)} m³/year projection`, icon: Droplets, view: "impact" as View, tone: "water" },
   ];
   return (
     <section>
@@ -239,7 +244,7 @@ function OverviewView({ data, alerts, zones, now, go, openAlert, openCopilot, si
         {kpis.map(kpi => {
           const Icon = kpi.icon;
           return (
-            <button key={kpi.label} type="button" className="pf-kpi" onClick={() => go(kpi.view)}>
+            <button key={kpi.label} type="button" className="pf-kpi" data-tone={kpi.tone} onClick={() => go(kpi.view)}>
               <Icon size={18} /><span className="pf-kpi-label">{kpi.label}</span>
               <strong>{kpi.value}</strong><span className="fine">{kpi.note}</span>
             </button>
@@ -498,10 +503,10 @@ function ImpactView({ report, budget }: { report: EnvironmentReport | null; budg
         action={<button type="button" className="pf-ghost pf-no-print" onClick={() => window.print()}><Printer size={16} /> Print report</button>} />
       {report.simulated && <p className="pf-banner">Demo sandbox: telemetry is simulated, and the Zone D record is a labelled demo example. Repairs you verify here are computed from the measurements you enter.</p>}
       <div className="pf-kpis">
-        <div className="pf-kpi"><Activity size={18} /><span className="pf-kpi-label">Verified interventions</span><strong>{report.totals.count}</strong></div>
-        <div className="pf-kpi"><Droplets size={18} /><span className="pf-kpi-label">Avoided leakage / day</span><strong>{fmt(report.totals.dailyL, 0)} L</strong></div>
-        <div className="pf-kpi"><Gauge size={18} /><span className="pf-kpi-label">Per 30 days</span><strong>{fmt(report.totals.monthlyL / 1000, 2)} m³</strong></div>
-        <div className="pf-kpi"><Leaf size={18} /><span className="pf-kpi-label">Per year (projection)</span><strong>{fmt(report.totals.annualM3, 1)} m³</strong></div>
+        <div className="pf-kpi" data-tone="leaf"><Activity size={18} /><span className="pf-kpi-label">Verified interventions</span><strong>{report.totals.count}</strong></div>
+        <div className="pf-kpi" data-tone="water"><Droplets size={18} /><span className="pf-kpi-label">Avoided leakage / day</span><strong>{fmt(report.totals.dailyL, 0)} L</strong></div>
+        <div className="pf-kpi" data-tone="water"><Gauge size={18} /><span className="pf-kpi-label">Per 30 days</span><strong>{fmt(report.totals.monthlyL / 1000, 2)} m³</strong></div>
+        <div className="pf-kpi" data-tone="leaf"><Leaf size={18} /><span className="pf-kpi-label">Per year (projection)</span><strong>{fmt(report.totals.annualM3, 1)} m³</strong></div>
       </div>
       <div className="pf-card">
         <div className="pf-table-scroll"><table className="pf-table">
@@ -589,7 +594,10 @@ function DevicesView({ token, devices, zones, onChanged, now }: { token: string;
                   <td><button type="button" className="pf-icon-button" aria-label={`Revoke ${device.name}`} onClick={() => revoke(device.id)}><Trash2 size={15} /></button></td></tr>
               ))}</tbody>
             </table></div>
-          ) : <p className="fine">No devices yet. See <code>hardware/esp32-flow-node</code> in the repository for a YF-S201 flow sensor and pressure transducer sketch.</p>}
+          ) : <div className="pf-empty-art">
+            <Image src="/images/3d/equipment-gateway.webp" alt="" width={640} height={480} sizes="160px" />
+            <p className="fine">No devices yet. See <code>hardware/esp32-flow-node</code> in the repository for a YF-S201 flow sensor and pressure transducer sketch.</p>
+          </div>}
         </div>
       </div>
     </section>

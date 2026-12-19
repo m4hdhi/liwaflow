@@ -123,7 +123,10 @@ function TaskList({ tasks, error, open }: { tasks: Task[] | null; error: string 
   return (
     <section>
       <h1 className="pf-field-title">My tasks</h1>
-      {!active.length && <div className="pf-card"><p>No open tasks. New tasks appear here as soon as the manager creates them.</p></div>}
+      {!active.length && <div className="pf-card pf-empty-art">
+        <Image src="/images/3d/worker.webp" alt="" width={720} height={600} sizes="150px" />
+        <p>No open tasks. New tasks appear here as soon as the manager creates them.</p>
+      </div>}
       <ul className="pf-task-list">
         {active.map(task => (
           <li key={task.id}>

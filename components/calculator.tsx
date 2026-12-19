@@ -1,6 +1,6 @@
 "use client";
 
-import { RotateCcw } from "lucide-react";
+import { CheckCircle2, Droplets, RotateCcw, Wrench } from "lucide-react";
 import { useState } from "react";
 import { calculateImpact, referenceScenario } from "../lib/impact";
 
@@ -34,6 +34,11 @@ export function Calculator() {
           <button className="reset" type="button" onClick={() => setValues(defaults)}><RotateCcw size={15} /> Reset example</button>
         </div>
         <p className="muted">Illustrative measurements from joint J-04, Zone C.</p>
+        <ol className="calc-steps" aria-label="Measure, repair, measure again">
+          <li data-tone="alert"><Droplets size={18} aria-hidden="true" /><span>Before<strong>{values.before || "–"} L/min</strong></span></li>
+          <li data-tone="issue"><Wrench size={18} aria-hidden="true" /><span>Repair<strong>J-04</strong></span></li>
+          <li data-tone="normal"><CheckCircle2 size={18} aria-hidden="true" /><span>After<strong>{values.after || "–"} L/min</strong></span></li>
+        </ol>
         <div className="input-grid">
           {fields.map(({ key, label, unit, step }) => <label key={key}>{label}
             <span className="input-shell">

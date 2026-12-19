@@ -1,10 +1,11 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, ClipboardCheck, LayoutDashboard, LoaderCircle, LogIn, UserPlus } from "lucide-react";
+import { ArrowLeft, ArrowRight, ClipboardCheck, Compass, LayoutDashboard, LoaderCircle, LogIn, UserPlus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
+import { tourStartKey } from "../../lib/tour";
 import { api, ApiError, saveSession, signOut, startDemo, type Role, type Session, type User, type Workspace } from "../../lib/api";
 import { ErrorNote, useHydrated, useSession } from "../../components/platform/kit";
 
@@ -63,7 +64,10 @@ function Entry() {
     <main className="pf-entry">
       <header className="pf-entry-top wrap">
         <Link className="pf-brand" href="/"><Image src="/liwaflow-mark.svg" alt="" width={27} height={36} />Liwa<span>Flow</span></Link>
-        <Link className="pf-link-light" href="/"><ArrowLeft size={15} /> Back to overview</Link>
+        <div className="pf-entry-links">
+          <Link className="pf-link-light" href="/?tour=1" onClick={() => { try { sessionStorage.setItem(tourStartKey, "home"); } catch { /* Storage blocked: the URL still asks. */ } }}><Compass size={15} /> Take a tour</Link>
+          <Link className="pf-link-light" href="/"><ArrowLeft size={15} /> Back to overview</Link>
+        </div>
       </header>
       <section className="pf-entry-hero wrap">
         <div className="pf-entry-copy">

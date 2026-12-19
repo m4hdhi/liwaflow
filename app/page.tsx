@@ -8,6 +8,7 @@ import { FarmDiagram } from "../components/farm-diagram";
 import { FarmTwin } from "../components/farm-twin";
 import { FieldPreview } from "../components/field-preview";
 import { FilmBand } from "../components/film-band";
+import { HomeTour } from "../components/home-tour";
 import { ReadingNavigation } from "../components/reading-navigation";
 import { Brand, Navigation } from "../components/navigation";
 import { EquipmentStage } from "../components/equipment-stage";
@@ -139,5 +140,6 @@ export default function Home() {
         <div><strong>Tatweer Hackathon Edition 2</strong><p>Track 1 · Environment</p><a href={sources.ead}>Environment Agency – Abu Dhabi <ArrowUpRight size={14} /></a></div>
       </div>
     </footer>
+    <HomeTour />
   </>;
 }

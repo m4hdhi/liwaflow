@@ -165,19 +165,15 @@ export function WaterAndSoil() {
     <details className="technical-note"><summary>How the budget is estimated</summary><p>Expected use combines observed days and projections for the remaining days. Forecast inputs include irrigation history, crops, weather and pump conditions. Review operating conditions and crop water requirements before changing the plan.</p></details>
     <div className="soil-layout">
       <figure>
-        <svg viewBox="0 0 420 215" role="img" aria-labelledby="soil-title">
-          <title id="soil-title">Root zone, moisture and EC probe, irrigation water and example salt accumulation near the wetting edge</title>
-          <rect x="0" y="73" width="420" height="142" fill="#dfbd8e" />
-          <path d="M0 193H420V215H0Z" fill="#c99b6d" /><text x="305" y="209" fill="#173c36" fontSize="12" fontWeight="700">Deeper soil</text>
-          <path d="M125 74Q131 184 235 192Q324 169 324 74" fill="#b4d5bd" />
-          <path d="M219 75v-42m0 42q-13 32-59 67m59-67q11 45 68 72m-68-70 5 77m-5-113q-18-19-44-16m44 16q20-23 47-13" fill="none" stroke="#365744" strokeWidth="5" strokeLinecap="round" />
-          <path d="M25 61h132v13" fill="none" stroke="#285957" strokeWidth="5" />
-          <path d="M156 80v36m0-9-6-7m6 7 6-7" stroke="#237f90" strokeWidth="3" fill="none" />
-          <path d="M291 54v60h-20" stroke="#184b49" strokeWidth="4" fill="none" />
-          <path d="M110 107l7-5m218 17 7 5m-223 11 8 4m198 14 9 4" stroke="#fff5dc" strokeWidth="5" />
-          <g fontSize="13" fill="#173c36" fontWeight="700"><text x="24" y="45">Irrigation water</text><text x="294" y="45">Soil probe</text><text x="190" y="179">Root zone</text><text x="12" y="164">Possible salt</text><text x="12" y="181">accumulation</text></g>
-        </svg>
-        <figcaption>Conceptual soil profile</figcaption>
+        <div className="soil-figure">
+          <Image src="/images/3d/soil-slice.webp" alt="3D cut-away of soil under a date palm: a drip emitter wets a bulb of soil around the roots, a soil probe reaches into the root zone, pale salt sits near the wetting edge, deeper soil and groundwater lie below" width={1120} height={760} sizes="(max-width: 760px) 100vw, 40vw" />
+          <span className="soil-tag" data-side="up" style={{ left: "44.5%", top: "48.8%" }}><i /><b>Irrigation water</b></span>
+          <span className="soil-tag" data-side="up" style={{ left: "67.1%", top: "44.4%" }}><i /><b>Soil probe</b></span>
+          <span className="soil-tag" data-side="right" style={{ left: "51.9%", top: "61.9%" }}><i /><b>Root zone</b></span>
+          <span className="soil-tag" data-side="down" style={{ left: "29.8%", top: "47.9%" }}><i /><b>Possible salt accumulation</b></span>
+          <span className="soil-tag" data-side="right" style={{ left: "33%", top: "86.9%" }}><i /><b>Deeper soil</b></span>
+        </div>
+        <figcaption>Conceptual soil profile · 3D illustration</figcaption>
       </figure>
       <div><p className="eyebrow">Soil and salinity intelligence</p><h3>Look below the surface.</h3><p>Interpret moisture, temperature and EC alongside water quality and irrigation history. Elevated EC calls for calibration checks, sampling and agronomic review.</p></div>
     </div>

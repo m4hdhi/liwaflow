@@ -31,7 +31,7 @@ Generated or original diagrams should be identified as conceptual where appropri
 | Smart Irrigation template | [ThingsBoard IoT Hub](https://thingsboard.io/iot-hub/solution-templates/smart-irrigation/) | Reference for proposed telemetry. Plans and licences need review before integration. |
 | Oasis and technician | `public/images/{oasis,technician}.webp` | Generated with OpenAI ImageGen for LiwaFlow. The scenes are UAE-inspired and have no verified geographic provenance. |
 | Farm diagram and equipment illustrations | `components/` | Original project SVGs. Equipment illustrations represent categories. |
-| Geist Variable | `@fontsource-variable/geist` | Locally bundled, SIL Open Font License 1.1. Used as a packaging alternative to Manrope or Inter. |
+| Archivo Variable | `@fontsource-variable/archivo` | Locally bundled (weight and width axes), SIL Open Font License 1.1, by Omnibus-Type. Replaced Geist on 19 December 2026 for capital headings. |
 | Lucide icons | `lucide-react` | Bundled dependency under the ISC licence. |
 
 Official reports and product references reviewed on 13–14 December 2026. The equipment list shows candidate examples.
@@ -60,6 +60,7 @@ The maintenance passport image at `public/images/maintenance-joint.webp` was gen
 | 3D farm and leak repair | `lib/three/water-farm.ts`, `lib/three/farm-kit.ts` | Original low-poly geometry built in code for LiwaFlow. It shows a fictional farm with simulated values. No external model files are used. |
 | 3D equipment models | `lib/three/equipment.ts` | Original illustrations of equipment categories. They are not manufacturer models, and no equipment is connected to the MVP. Each links to a candidate product listed above. |
 | Three.js 0.187 | `three` | Bundled dependency under the MIT licence. |
+| 3D still pictures | `public/images/3d/*.webp`, rendered with `tools/render-3d/` | Added 19 December 2026. Still frames rendered from the project's own three.js models: `farm-map.webp` (zone twin, `lib/three/zone-twin.ts`, with the fictional preview zones), `water-farm.webp` (`lib/three/water-farm.ts`), `equipment-*.webp` (`lib/three/equipment.ts`), `worker.webp` and `soil-slice.webp` (small low-poly props in `tools/render-3d/props.ts`, built with `lib/three/farm-kit.ts`). Original work, no external models, no AI generation. They show fictional farms, illustrative equipment and simulated states, not real farms or installed devices. The render page is a tool and is not part of the site build. |
 
 ## Logo, banner and film
 
