@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowUpRight, Check, Droplets, Gauge, Pause, Play, Radio, TriangleAlert, Wrench } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check, Droplets, Gauge, Radio, TriangleAlert, Wrench } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -16,13 +16,12 @@ const steps = [
   { title: "Fix", text: "Measure, repair, measure again." },
   { title: "Prove", text: "See the projected water saving." },
 ];
-const stepTime = 7000;
 
 export function WaterStory() {
   const [step, setStep] = useState(0);
-  const [playing, setPlaying] = useState(false);
   const [drawn, setDrawn] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const bars = useRef<HTMLDivElement>(null);
   const current = useRef(0);
   const stage = useRef<Stage | undefined>(undefined);
 
@@ -36,21 +35,46 @@ export function WaterStory() {
         shift: aspect => aspect > 1.15 ? { x: 0.19, y: -0.01, zoom: Math.min(1, aspect / 1.6) } : { x: 0, y: 0.06, zoom: Math.min(0.92, aspect * 0.98) },
         onReady: () => setDrawn(true),
       });
-      if (stage.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(true);
     })();
     return () => { closed = true; stage.current?.dispose(); stage.current = undefined; };
+  }, []);
+
+  // The hero stays pinned while the visitor scrolls through its track: each quarter of the scroll shows one step.
+  useEffect(() => {
+    const track = canvas.current?.closest<HTMLElement>(".hero-track");
+    if (!track) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const rect = track.getBoundingClientRect();
+      const total = rect.height - window.innerHeight;
+      const progress = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+      const raw = progress * steps.length;
+      const next = Math.min(steps.length - 1, Math.floor(raw));
+      bars.current?.style.setProperty("--fill", String(Math.min(1, raw - next)));
+      setStep(next);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); };
   }, []);
 
   useEffect(() => {
     current.current = step;
     stage.current?.refresh();
-    if (!playing) return;
-    const timer = setTimeout(() => setStep((step + 1) % steps.length), stepTime);
-    return () => clearTimeout(timer);
-  }, [step, playing]);
+  }, [step]);
 
-  const toggle = () => { stage.current?.pause(playing); setPlaying(!playing); };
-  const choose = (index: number) => { stage.current?.pause(false); setPlaying(false); setStep(index); };
+  // Scroll to a step, or past the hero after the last one.
+  const goTo = (index: number) => {
+    const track = canvas.current?.closest<HTMLElement>(".hero-track");
+    if (!track) return;
+    const top = track.getBoundingClientRect().top + window.scrollY;
+    const total = track.offsetHeight - window.innerHeight;
+    const target = index >= steps.length ? top + track.offsetHeight : top + total * ((index + 0.2) / steps.length);
+    window.scrollTo({ top: target, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
 
   return <>
     <div className="story-stage" data-step={step} data-drawn={drawn}>
@@ -73,19 +97,19 @@ export function WaterStory() {
         <a className="button secondary" href="#equipment">See how it works <ArrowDown size={17} /></a>
       </div>
     </div>
-    <div className="story-steps wrap">
-      <button type="button" className="story-play" onClick={toggle} aria-label={playing ? "Pause the animation" : "Play the animation"}>
-        {playing ? <Pause size={17} /> : <Play size={17} />}
+    <div className="story-steps wrap" ref={bars}>
+      <button type="button" className="story-play" onClick={() => goTo(step + 1)} aria-label={step < steps.length - 1 ? `Next step: ${steps[step + 1].title}` : "Continue down the page"}>
+        <ArrowDown size={17} />
       </button>
       <ol>
         {steps.map(({ title, text }, index) => <li key={title}>
-          <button type="button" aria-pressed={step === index} onClick={() => choose(index)}>
-            <i aria-hidden="true"><em data-running={playing && step === index} style={{ animationDuration: `${stepTime}ms` }} /></i>
+          <button type="button" aria-pressed={step === index} data-done={index < step} onClick={() => goTo(index)}>
+            <i aria-hidden="true"><em /></i>
             <strong>{index + 1}. {title}</strong><span>{text}</span>
           </button>
         </li>)}
       </ol>
-      <p className="story-note">3D model of a fictional farm. Values are simulated.</p>
+      <p className="story-note">Scroll to follow the four steps. 3D model of a fictional farm. Values are simulated.</p>
     </div>
   </>;
 }

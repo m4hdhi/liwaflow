@@ -555,15 +555,17 @@ footer { background: #112f2f; color: white; padding-block: 45px; }
 .story-steps li button { width: 100%; text-align: left; color: #fff; background: none; border: 0; padding: 0 0 8px; display: grid; gap: 3px; }
 .story-steps li i { display: block; height: 3px; border-radius: 3px; background: #ffffff3d; overflow: hidden; margin-bottom: 9px; }
 .story-steps li em { display: block; height: 100%; width: 0; background: var(--aqua); }
-.story-steps li [aria-pressed="true"] em { width: 100%; }
-.story-steps li em[data-running="true"] { animation: story-fill linear both; }
+.story-steps li [data-done="true"] em { width: 100%; }
+.story-steps li [aria-pressed="true"] em { width: calc(var(--fill, 0) * 100%); }
 .story-steps li strong { font-size: 1.02rem; letter-spacing: -.02em; }
 .story-steps li span { font-size: .86rem; line-height: 1.4; color: #d5e8df; }
 .story-steps li [aria-pressed="false"] strong { color: #cfe3da; }
 .story-play { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid #ffffff80; background: #0e3031; color: #fff; }
 .story-play:hover { background: #1d5350; }
 .story-note { grid-column: 2; font-size: .74rem; color: #c3d8cc; }
-@keyframes story-fill { from { width: 0; } to { width: 100%; } }
+/* The hero stays pinned while its track scrolls past, so each step gets about three quarters of a screen of scrolling. */
+.hero-track { position: relative; height: calc(100svh + 300svh); background: #0b2a2d; }
+.hero-track > .hero { position: sticky; top: min(0px, calc(100svh - 600px)); height: 100svh; min-height: 600px; }
 @media (max-width: 860px) {
   .hero { min-height: max(100svh, 720px); }
   .hero-content { justify-content: flex-start; padding-block: 22px 0; }
@@ -576,10 +578,10 @@ footer { background: #112f2f; color: white; padding-block: 45px; }
   .story-steps li span { display: none; }
   .story-steps li [aria-pressed="true"] + span { display: block; }
   .story-tags b { font-size: .78rem; padding: 6px 10px; }
+  .hero-track > .hero { min-height: 700px; top: min(0px, calc(100svh - 700px)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .story-stage canvas, .story-poster, .story-tags b { transition: none; }
-  .story-steps li em[data-running="true"] { animation: none; width: 100%; }
 }
 
 /* Full-width pictures with one short message. */

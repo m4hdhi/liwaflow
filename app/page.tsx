@@ -31,9 +31,11 @@ const leakWorkflow = [
 export default function Home() {
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
-    <div className="hero" id="home">
-      <Navigation />
-      <WaterStory />
+    <div className="hero-track" id="home">
+      <div className="hero">
+        <Navigation />
+        <WaterStory />
+      </div>
     </div>
     <ReadingNavigation />
     <main id="main" className="reading-page">
